@@ -196,10 +196,14 @@ def test_next_steps_prioritise_booking_and_test():
 
 # ── Retrieval ───────────────────────────────────────────────────────────
 def test_retrieval_finds_specific_course_and_refuses_off_topic():
-    hits = search("What is the tuition for MSc Data Science at UCL?")
+    q = "What is the tuition for MSc Data Science at UCL?"
+    hits = search(q)
     assert hits[0].chunk.id == "course:ucl:msc-data-science"
     assert is_grounded(hits, settings.RETRIEVAL_MIN_SCORE)
-    assert not is_grounded(search("Can I take my pet dog with me to Ireland?"), settings.RETRIEVAL_MIN_SCORE)
+    both = "I'm comparing UCL and the University of Edinburgh for an MSc Computer Science, what are the deadlines?"
+    assert is_grounded(search(both, intent="course_inquiry", countries=["UK"]), settings.RETRIEVAL_MIN_SCORE)
+    dog = "Can I take my pet dog with me to Ireland?"
+    assert not is_grounded(search(dog), settings.RETRIEVAL_MIN_SCORE)
 
 
 def test_best_lines_returns_readable_relevant_text():

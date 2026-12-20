@@ -18,7 +18,7 @@ from app import live
 from app.ai import llm
 from app.ai.matching import recommend_universities
 from app.ai.nlu import PERSONAS, TurnFacts, classify_intent, detect_persona, detect_sentiment, extract_facts
-from app.ai.retrieval import Hit, best_lines, is_grounded, search
+from app.ai.retrieval import Hit, best_lines, is_grounded, most_relevant, passages_for, search
 from app.ai.scoring import ALL_FIELDS, PROFILE_FIELDS, completeness, empty_profile, months_until, score_lead
 from app.config import settings
 from app.core import iso, now
@@ -288,8 +288,9 @@ def fallback_reply(
             "Sessions page, and they'll have this conversation's notes ready."
         )
     if informational and passages:
-        snippet = best_lines(passages[0], text, 200 if phone else 360)
-        title = passages[0].chunk.title.split(" › ")[0]
+        best = most_relevant(passages, text)
+        snippet = best_lines(best, text, 200 if phone else 360)
+        title = best.chunk.title.split(" › ")[0]
         if title.endswith("?"):  # an FAQ: its answer reads on its own, the source chip shows where it's from
             return f"{snippet}{follow}"
         return f"Here's what we have on {title}: {snippet}{follow}"
@@ -402,7 +403,7 @@ async def handle_turn(db, conv: dict, text: str) -> dict:
         query = f"{user_texts[-2]} {text}"  # short follow-ups ("and in Dublin?") inherit the previous topic
     hits = search(query, k=4, intent=intent, countries=lead.get("target_countries"))
     grounded = is_grounded(hits, settings.RETRIEVAL_MIN_SCORE)
-    passages = [h for h in hits if h.score >= settings.RETRIEVAL_MIN_SCORE * 0.75][:3] if grounded else []
+    passages = passages_for(hits, settings.RETRIEVAL_MIN_SCORE) if grounded else []
     if informational and not grounded:
         await _log_gap(db, text, lead, conv)
 

@@ -27,8 +27,9 @@ STOPWORDS = set(
     "hai hain ka ki ke ko se mein me kya kaise kab aur bhi toh na ho hoga mujhe main hum aap "
     "problem issue okay ok good better best possible allowed affect matter really buy find take go going help "
     "way thing things someone anyone yes still there's what's i'm while during after before since until within "
-    "without between again ever every".split()
+    "without between again ever every m s ll ve re".split()
 )
+
 
 # Phrase-level rewrites applied before tokenising (multi-word Hinglish / slang → KB vocabulary).
 PHRASES = {
@@ -42,6 +43,7 @@ PHRASES = {
     "show money": "maintenance funds financial requirements",
     "kitna kharcha": "cost total",
     "kitne paise": "cost fees",
+    "lakh": "budget cost total",
 }
 
 # Token-level expansions (added at half weight).
@@ -215,6 +217,11 @@ class Index:
         return covered / total
 
 
+# Conversational words that still help ranking but say nothing about what is being asked, so they don't
+# count towards coverage ("my family can arrange maybe 18 lakhs, is that enough?").
+FILLER = {stem(w) for w in "maybe arrange arranged enough compare comparing think planning family".split()}
+
+
 def parse_query(query: str, index: Index) -> Query:
     q = query.lower()
     for phrase, repl in PHRASES.items():
@@ -222,13 +229,17 @@ def parse_query(query: str, index: Index) -> Query:
             q = q + " " + repl
     terms: dict[str, float] = {}
     distinctive: dict[str, list[str]] = {}
+    # When the message asks something, only the question sentences decide coverage; the rest is context
+    # ("What is the IELTS requirement for Trinity? I scored 7").
+    asked = " ".join(re.findall(r"[^.?!]*\?", query)) or query
+    asked_tokens = tokenize(asked.lower())
     for t in tokenize(query.lower()) + [x for x in tokenize(q) if x not in tokenize(query.lower())]:
         is_number = t.replace(".", "").isdigit()
         terms[t] = max(terms.get(t, 0), 0.3 if is_number else 1.0)
         syns = [stem(s) for s in SYNONYMS.get(t, [])]
         for st in syns:
             terms[st] = max(terms.get(st, 0), 0.5)
-        if not is_number and not index.is_generic(t) and t in tokenize(query.lower()):
+        if not is_number and t not in FILLER and not index.is_generic(t) and t in asked_tokens:
             distinctive[t] = [t, *syns]
     return Query(terms, distinctive)
 
@@ -284,9 +295,28 @@ def search(query: str, k: int = 5, intent: str | None = None, countries: list[st
     return hits[:k]
 
 
+def _vocab(chunk: Chunk) -> set[str]:
+    index = get_index()
+    return index.vocab[index.chunks.index(chunk)]  # ponytail: linear lookup, fine for a few hundred chunks
+
+
+def passages_for(hits: list[Hit], min_score: float) -> list[Hit]:
+    """The passages handed to the model: the strong hits, at most three."""
+    return [h for h in hits if h.score >= min_score * 0.75][:3]
+
+
 def is_grounded(hits: list[Hit], min_score: float) -> bool:
-    """A question counts as answerable when the best passage scores well AND covers most of what was asked."""
-    return bool(hits) and hits[0].score >= min_score and hits[0].coverage >= MIN_COVERAGE
+    """Answerable when a strong passage covers most of what was asked. A passage near-tied with the first counts
+    too: intent and country boosts can rank a narrower passage just above the one that answers the question."""
+    if not hits or hits[0].score < min_score:
+        return False
+    return any(h.score >= 0.85 * hits[0].score and h.coverage >= MIN_COVERAGE for h in hits[:3])
+
+
+def most_relevant(passages: list[Hit], query: str) -> Hit:
+    """The highest-ranked passage containing the most of the query's words (for quoting a single snippet)."""
+    words = set(tokenize(query))
+    return max(passages, key=lambda h: len(words & _vocab(h.chunk)))
 
 
 def best_lines(hit: Hit, query: str, max_chars: int) -> str:
@@ -309,7 +339,8 @@ def best_lines(hit: Hit, query: str, max_chars: int) -> str:
         lines.append(f"{header}: {line}" if header and indented else line)
         if not indented:
             header = ""
-    sentences = [s.strip() for line in lines for s in re.split(r"(?<=[.!?])\s+(?=[A-Z])", line) if s.strip()]
+    split = (s.strip() for line in lines for s in re.split(r"(?<=[.!?])\s+(?=[A-Z])", line))
+    sentences = list(dict.fromkeys(s for s in split if s))  # tables repeat cells; say each once
     if not sentences:
         return ""
     qterms = set(parse_query(query, get_index()).terms)

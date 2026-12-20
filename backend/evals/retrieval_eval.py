@@ -58,6 +58,16 @@ CASES: list[tuple[str, list[str] | None]] = [
     ("Do I need a police clearance certificate?", ["faq:police_clearance_certificate"]),
     ("What is the genuine student interview?", ["guide:genuine_student_assessment*"]),
     ("Can I bring my wife to the UK while I study?", ["faq:can_i_bring_family_to_uk"]),
+    # Conversational messages with context around the question (found in demo-seed gaps; tuning set)
+    ("What is the IELTS requirement for Trinity College Dublin? I scored IELTS 7", ["uni:trinity_college_dublin"]),
+    (
+        "My family can arrange maybe 18 lakhs, is that enough for the UK?",
+        ["faq:total_cost_first_year_uk_outside_london", "faq:total_cost_first_year_uk_london"],
+    ),
+    (
+        "I'm comparing UCL and the University of Edinburgh for an MSc Computer Science, what are the deadlines?",
+        ["course:ucl:msc-computer-science", "course:university_of_edinburgh:msc-computer-science"],
+    ),
     # Work & careers
     ("Can I work part time while studying in the UK?", ["faq:can_i_work_part_time_uk", "faq:work_rights_during_study"]),
     (
