@@ -5,6 +5,13 @@ import type { Analytics as A } from "@/lib/types";
 import { date } from "@/lib/format";
 import { ErrorState, PageHeader, Panel, PanelHeader, Segmented, Skeleton } from "@/components/ui";
 
+const INTENT_LABELS: Record<string, string> = {
+  cost_inquiry: "Costs", university_inquiry: "Universities", visa_inquiry: "Visas", ielts_pte_inquiry: "IELTS / PTE",
+  scholarship_inquiry: "Scholarships", post_study_work: "Post-study work", course_inquiry: "Courses",
+  ireland_inquiry: "Ireland", document_inquiry: "Documents", loan_inquiry: "Education loans",
+  accommodation_inquiry: "Accommodation", booking: "Booking a counsellor", greeting: "Greetings", other: "Other",
+};
+
 /** Daily activity as paired columns. A visually hidden table carries the same numbers for screen readers. */
 function DailyChart({ data }: { data: A["daily"] }) {
   const max = Math.max(1, ...data.flatMap((d) => [d.conversations, d.leads]));
@@ -15,7 +22,7 @@ function DailyChart({ data }: { data: A["daily"] }) {
   return (
     <figure>
       <svg viewBox={`0 0 ${W} ${H}`} className="h-auto w-full" role="img" aria-label={`Conversations and new leads per day over the last ${data.length} days. Peak ${max}. Full figures in the table below.`}>
-        {[0, 0.5, 1].map((f) => (
+        {(max > 1 ? [0, 0.5, 1] : [0, 1]).filter((f) => Number.isInteger(max * f)).map((f) => (
           <g key={f}>
             <line x1={pad} x2={W} y1={y(max * f)} y2={y(max * f)} stroke="var(--color-line)" strokeDasharray={f ? "3 3" : undefined} />
             <text x={0} y={y(max * f) + 4} fontSize="10" fill="var(--color-faint)">{Math.round(max * f)}</text>
@@ -54,7 +61,7 @@ function Bars({ rows, color = "bg-ink-3", label }: { rows: { label: string; valu
     <dl className="space-y-2.5" aria-label={label}>
       {rows.map((r) => (
         <div key={r.label} className="grid grid-cols-[7rem_1fr_3rem] items-center gap-3 text-sm sm:grid-cols-[9rem_1fr_3rem]">
-          <dt className="truncate capitalize text-muted" title={r.label}>{r.label}</dt>
+          <dt className="truncate text-muted" title={r.label}>{r.label.charAt(0).toUpperCase() + r.label.slice(1)}</dt>
           <div className="h-2.5 overflow-hidden rounded-full bg-stock" aria-hidden><div className={`h-full rounded-full ${color}`} style={{ width: `${(r.value / max) * 100}%` }} /></div>
           <dd className="num text-right">{r.value}</dd>
         </div>
@@ -96,7 +103,7 @@ export default function Analytics() {
             <Panel><PanelHeader title="Lead classification" /><div className="px-5 py-5"><Split parts={[{ label: "Hot", value: q.data.classification.hot, color: "bg-brick" }, { label: "Warm", value: q.data.classification.warm, color: "bg-brass" }, { label: "Cold", value: q.data.classification.cold, color: "bg-line-strong" }]} /></div></Panel>
             <Panel><PanelHeader title="Channel" /><div className="px-5 py-5"><Split parts={[{ label: "Phone", value: q.data.channels.phone, color: "bg-ink" }, { label: "Web", value: q.data.channels.web, color: "bg-ink-3" }]} /></div></Panel>
             <Panel><PanelHeader title="Pipeline" description="Leads at each status." /><div className="px-5 py-5"><Bars label="Leads by status" rows={q.data.funnel.map((f) => ({ label: f.stage, value: f.count }))} /></div></Panel>
-            <Panel><PanelHeader title="What students ask about" /><div className="px-5 py-5"><Bars label="Questions by topic" color="bg-brass" rows={q.data.intents.slice(0, 8).map((i) => ({ label: i.intent.replace(/_/g, " "), value: i.count }))} /></div></Panel>
+            <Panel><PanelHeader title="What students ask about" /><div className="px-5 py-5"><Bars label="Questions by topic" color="bg-brass" rows={q.data.intents.slice(0, 8).map((i) => ({ label: INTENT_LABELS[i.intent] ?? i.intent.replace(/_/g, " "), value: i.count }))} /></div></Panel>
             <Panel><PanelHeader title="Target countries" /><div className="px-5 py-5"><Bars label="Leads by country" color="bg-moss" rows={q.data.countries.map((c) => ({ label: c.country, value: c.count }))} /></div></Panel>
           </div>
         )}

@@ -43,8 +43,8 @@ export default function Appointments() {
                   <ul className="divide-y divide-line/70">
                     {list.map((a) => (
                       <li key={a.id} className="flex flex-wrap items-center gap-4 px-5 py-3.5">
-                        <span className="num w-16 font-display text-xl">{time(a.starts_at)}</span>
-                        <div className="min-w-0 flex-1">
+                        <span className="num w-20 shrink-0 whitespace-nowrap font-display text-xl">{time(a.starts_at)}</span>
+                        <div className="min-w-0 flex-1 basis-48">
                           <p className="font-medium">{a.lead_id ? <Link to={`/console/leads/${a.lead_id}`} className="hover:underline">{a.student?.name ?? "Student"}</Link> : a.student?.name ?? "Student"}</p>
                           <p className="text-[13px] text-muted">{a.topic}</p>
                         </div>

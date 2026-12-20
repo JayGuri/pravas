@@ -208,7 +208,7 @@ export default function Knowledge() {
       <div role="tablist" aria-label="Knowledge sections" className="mb-4 flex gap-1 overflow-x-auto border-b border-line">
         {TABS.map((t) => (
           <button key={t.value} role="tab" id={`tab-${t.value}`} aria-selected={tab === t.value} aria-controls={`panel-${t.value}`} onClick={() => setParams(t.value === "gaps" ? {} : { tab: t.value })}
-            className={cn("-mb-px whitespace-nowrap border-b-2 px-3 py-2.5 text-sm font-medium transition-colors", tab === t.value ? "border-ink text-ink" : "border-transparent text-muted hover:text-ink")}>
+            className={cn("whitespace-nowrap border-b-2 px-3 py-2.5 text-sm font-medium transition-colors", tab === t.value ? "border-ink text-ink" : "border-transparent text-muted hover:text-ink")}>
             {t.label}
           </button>
         ))}
