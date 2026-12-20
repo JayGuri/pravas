@@ -452,6 +452,11 @@ async def test_spoofed_caller_cannot_overwrite_or_hear_account_data(client, stud
     assert "Aarav" not in r.text
     lead = await db.leads.find_one({"user_id": student["_id"]})
     assert lead["budget_lakh"] == 40  # the confirmed value survives
+    await client.post("/webhooks/twilio/status", data={"CallSid": "CA77", "CallStatus": "completed"})
+    conv = await db.conversations.find_one({"external_id": "CA77"})
+    assert conv["status"] == "completed" and conv["brief"]["summary"]
+    lead = await db.leads.find_one({"user_id": student["_id"]})
+    assert not lead.get("memory_summary")  # the call's brief stays on the conversation
 
 
 async def test_unknown_call_hangs_up_politely(client):

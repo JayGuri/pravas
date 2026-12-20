@@ -207,7 +207,8 @@ def build_system_prompt(lead: dict, conv: dict, passages: list[Hit], next_q: tup
     known = _profile_brief(lead)
     privacy = ""
     if phone:  # caller ID is unverifiable: use stored facts to avoid re-asking, never to disclose them
-        known.pop("email", None)
+        # An account's web-entered profile never reaches a phone prompt; phone-only leads keep their call facts.
+        known = {} if lead.get("user_id") else {k: v for k, v in known.items() if k != "email"}
         memory = ""
         privacy = (
             "\n- The caller's identity is not verified. Never read back stored personal details (name, budget, "
@@ -277,11 +278,8 @@ def fallback_reply(
     """Deterministic reply used when no LLM is configured or reachable. Facts only come from KB passages."""
     phone = conv["channel"] == "phone"
     follow = f" {next_q[1]}" if next_q else ""
-    first = lead["name"].split()[0] if lead.get("name") else ""
-    said = " ".join(t["text"] for t in conv["turns"] if t["role"] == "user") + " " + text
-    if phone and first.lower() not in said.lower():
-        first = ""  # caller ID is spoofable: only use a name the caller gave on this call
-    name = f", {first}" if first else ""
+    # Caller ID is spoofable, so the phone never says the stored name.
+    name = f", {lead['name'].split()[0]}" if lead.get("name") and not phone else ""
     if intent == "booking" or re.search(r"\b(counsell?or|call me|human|person)\b", text, re.I):
         if phone:
             return "Of course. I've noted that, and a Fateh counsellor will call you back shortly."
@@ -695,7 +693,10 @@ async def end_conversation(db, conv: dict) -> dict:
         {"_id": conv["_id"]}, {"$set": {"status": "completed", "ended_at": ended, "brief": brief}}
     )
     lead_set = {k: lead.get(k) for k in (*ALL_FIELDS, "field_meta", "score")}
-    lead_set.update(persona=brief["persona"], memory_summary=brief["summary"], last_contact_at=ended)
+    lead_set["last_contact_at"] = ended
+    if not (conv["channel"] == "phone" and lead.get("user_id")):
+        # An unverified caller must not rewrite the account's memory, which feeds later web-chat prompts.
+        lead_set.update(persona=brief["persona"], memory_summary=brief["summary"])
     await db.leads.update_one({"_id": lead["_id"]}, {"$set": lead_set})
     conv.update(status="completed", ended_at=ended, brief=brief)
 
