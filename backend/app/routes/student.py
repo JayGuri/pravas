@@ -236,7 +236,7 @@ async def book(body: BookIn, user: dict = Depends(require_student)):
         raise ApiError(422, "invalid_slot", "Pick one of the listed time slots.", {"starts_at": "Not a valid slot"})
     if starts <= now() + timedelta(hours=1):
         raise ApiError(422, "invalid_slot", "Slots must be at least an hour from now.")
-    if body.mode == "phone" and not user.get("phone"):
+    if body.mode == "phone" and not (user.get("phone") and user.get("phone_verified")):
         raise ApiError(422, "phone_required", "Add and verify your phone number for a phone session, or choose video.")
     upcoming = await db.appointments.count_documents(
         {"student_id": user["_id"], "status": "booked", "starts_at": {"$gte": now()}}

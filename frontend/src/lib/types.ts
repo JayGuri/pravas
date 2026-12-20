@@ -15,6 +15,7 @@ export interface User {
   role: Role;
   phone: string | null;
   phone_verified: boolean;
+  pending_phone?: string | null;
   created_at: string;
 }
 

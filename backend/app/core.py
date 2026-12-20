@@ -148,6 +148,7 @@ def public_user(doc: dict) -> dict:
         "role": doc.get("role", "student"),
         "phone": doc.get("phone"),
         "phone_verified": bool(doc.get("phone_verified")),
+        "pending_phone": doc.get("pending_phone"),
         "created_at": iso(doc.get("created_at")),
     }
 

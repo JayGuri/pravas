@@ -57,7 +57,7 @@ export const FIELD_LABELS: Record<string, string> = {
   phone: "Phone",
   location: "City",
   education_level: "Wants to study",
-  field: "Studied",
+  field: "Field of interest",
   institution: "Institution",
   gpa_percent: "Academic score (%)",
   target_countries: "Target countries",

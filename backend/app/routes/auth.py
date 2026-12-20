@@ -32,7 +32,7 @@ class SignupIn(BaseModel):
     name: str = Field(min_length=2, max_length=80)
     email: EmailStr
     password: str = Field(min_length=8, max_length=128)
-    phone: str | None = Field(None, max_length=20)  # stored unverified; verifying it links phone-call history
+    phone: str | None = Field(None, max_length=20)  # kept as pending_phone until verified by SMS
 
 
 class LoginIn(BaseModel):
@@ -57,7 +57,8 @@ async def signup(body: SignupIn, response: Response, request: Request):
         "email": body.email.lower(),
         "password_hash": hash_password(body.password),
         "role": "student",
-        "phone": phone,
+        "phone": None,
+        "pending_phone": phone,  # only a verified number is trusted (it links phone-call history)
         "phone_verified": False,
         "created_at": now(),
     }
@@ -125,7 +126,9 @@ async def phone_verify(body: PhoneVerifyIn, user: dict = Depends(current_user)):
         raise ApiError(400, "invalid_code", "That code is incorrect or has expired.", {"code": "Incorrect code"})
     db = get_db()
     try:
-        await db.users.update_one({"_id": user["_id"]}, {"$set": {"phone": phone, "phone_verified": True}})
+        await db.users.update_one(
+            {"_id": user["_id"]}, {"$set": {"phone": phone, "phone_verified": True}, "$unset": {"pending_phone": ""}}
+        )
     except DuplicateKeyError as e:
         raise ApiError(409, "phone_taken", "That number is already verified on another account.") from e
     await link_phone_lead(db, user, phone)

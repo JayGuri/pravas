@@ -47,7 +47,7 @@ function diff(f: Form, p: ProfileT): Partial<ProfileT> {
 function PhoneVerify() {
   const { user, setUser } = useAuth();
   const toast = useToast();
-  const [phone, setPhone] = useState(user?.phone ?? "");
+  const [phone, setPhone] = useState(user?.phone ?? user?.pending_phone ?? "");
   const [code, setCode] = useState("");
   const [sentTo, setSentTo] = useState<string | null>(null);
   const [devCode, setDevCode] = useState<string | null>(null);

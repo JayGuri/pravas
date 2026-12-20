@@ -63,7 +63,13 @@ async def test_signup_keeps_an_unverified_phone(client):
         json={"name": "Dev Rao", "email": "dev@example.com", "password": "longenough1", "phone": "98765 11111"},
     )
     assert r.status_code == 201
-    assert (r.json()["user"]["phone"], r.json()["user"]["phone_verified"]) == ("+919876511111", False)
+    user = r.json()["user"]
+    assert (user["phone"], user["pending_phone"], user["phone_verified"]) == (None, "+919876511111", False)
+    profile = await client.get("/api/me/profile")  # an unverified number never reaches the lead
+    assert profile.status_code == 200
+    from app.db import get_db
+
+    assert (await get_db().leads.find_one({}))["phone"] is None
     bad = await client.post(
         "/api/auth/signup",
         json={"name": "Dev Rao", "email": "dev2@example.com", "password": "longenough1", "phone": "12"},

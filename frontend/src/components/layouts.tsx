@@ -195,8 +195,8 @@ function Shell({ nav, area }: { nav: NavItem[]; area: string }) {
 
   const items = nav.filter((n) => !n.roles || (user && n.roles.includes(user.role)));
   const onLogout = async () => {
+    navigate("/", { replace: true }); // leave signed-in pages first so their queries don't refetch into 401s
     await logout();
-    navigate("/login", { replace: true });
   };
 
   const sidebar = (
