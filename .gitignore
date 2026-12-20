@@ -28,7 +28,7 @@ backend/.env
 # OS files
 .DS_Store
 Thumbs.db
-ai/
+/ai/
 # ─── Dependencies ─────────────────────────────────────────
 node_modules/
 
@@ -79,6 +79,6 @@ Desktop.ini
 *.swp
 *.swo
 *~
-ai/
+/ai/
 .playwright-mcp/
 .local-mongo/

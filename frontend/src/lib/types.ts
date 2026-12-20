@@ -358,5 +358,6 @@ export interface LiveEvent {
   conversation_id: string;
   lead_id: string;
   channel: "phone" | "web";
+  lead_name?: string | null;
   turn?: Turn;
 }

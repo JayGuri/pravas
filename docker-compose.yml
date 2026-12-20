@@ -1,0 +1,36 @@
+# Production-like local stack: the app (API + built frontend) and MongoDB.
+#   JWT_SECRET=$(python -c "import secrets;print(secrets.token_urlsafe(48))") docker compose up --build
+# Optional integrations (LLM keys, Twilio, Sarvam) are read from backend/.env if it exists.
+
+services:
+  mongo:
+    image: mongo:8
+    restart: unless-stopped
+    volumes:
+      - mongo-data:/data/db
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping').ok"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  app:
+    build: .
+    restart: unless-stopped
+    depends_on:
+      mongo:
+        condition: service_healthy
+    env_file:
+      - path: backend/.env
+        required: false
+    environment:
+      ENV: production
+      MONGODB_URI: mongodb://mongo:27017/fateh
+      JWT_SECRET: ${JWT_SECRET:?Set JWT_SECRET to a random string of 32+ characters}
+      PUBLIC_URL: ${PUBLIC_URL:-http://localhost:8000}
+      COOKIE_SECURE: ${COOKIE_SECURE:-false}  # true behind HTTPS
+    ports:
+      - "${APP_PORT:-8000}:8000"
+
+volumes:
+  mongo-data:

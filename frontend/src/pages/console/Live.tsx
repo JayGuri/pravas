@@ -8,7 +8,7 @@ import { Badge, EmptyState, PageHeader, Panel, PanelHeader } from "@/components/
 import { ChannelBadge, TurnBubble } from "@/components/domain";
 
 type Status = "connecting" | "open" | "closed" | "denied";
-interface LiveConv { id: string; lead_id: string; channel: "phone" | "web"; turns: Turn[]; ended: boolean; updated: number }
+interface LiveConv { id: string; lead_id: string; name: string | null; channel: "phone" | "web"; turns: Turn[]; ended: boolean; updated: number }
 
 /** Subscribes to the console event stream and reconnects with backoff (1s, 2s, 4s… up to 30s). */
 function useLiveFeed() {
@@ -29,8 +29,8 @@ function useLiveFeed() {
         // The server also sends "hello" and keep-alive "ping" frames; only conversation events matter here.
         if (!ev.type?.startsWith("conversation.") || !ev.conversation_id) return;
         setConvs((prev) => {
-          const cur = prev[ev.conversation_id] ?? { id: ev.conversation_id, lead_id: ev.lead_id, channel: ev.channel, turns: [], ended: false, updated: 0 };
-          const next = { ...cur, updated: Date.now() };
+          const cur = prev[ev.conversation_id] ?? { id: ev.conversation_id, lead_id: ev.lead_id, name: null, channel: ev.channel, turns: [], ended: false, updated: 0 };
+          const next = { ...cur, name: ev.lead_name ?? cur.name, updated: Date.now() };
           if (ev.type === "conversation.turn" && ev.turn) next.turns = [...cur.turns, ev.turn].slice(-20);
           if (ev.type === "conversation.ended") next.ended = true;
           return { ...prev, [ev.conversation_id]: next };
@@ -77,7 +77,7 @@ export default function Live() {
             {convs.map((c) => (
               <Panel key={c.id} className={c.ended ? "opacity-70" : ""}>
                 <PanelHeader
-                  title={<span className="inline-flex items-center gap-2"><ChannelBadge channel={c.channel} />{c.ended ? <Badge tone="outline">Ended</Badge> : <Badge tone="moss">Live</Badge>}</span>}
+                  title={<span className="inline-flex items-center gap-2"><span className="font-medium">{c.name ?? "New visitor"}</span><ChannelBadge channel={c.channel} />{c.ended ? <Badge tone="outline">Ended</Badge> : <Badge tone="moss">Live</Badge>}</span>}
                   description={`Updated ${relative(new Date(c.updated).toISOString())}`}
                   action={<div className="flex gap-3 text-sm"><Link to={`/console/conversations/${c.id}`} className="link">Conversation</Link><Link to={`/console/leads/${c.lead_id}`} className="link">Lead</Link></div>}
                 />
