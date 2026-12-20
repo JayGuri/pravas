@@ -80,3 +80,5 @@ Desktop.ini
 *.swo
 *~
 ai/
+.playwright-mcp/
+.local-mongo/
