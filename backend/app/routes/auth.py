@@ -32,6 +32,7 @@ class SignupIn(BaseModel):
     name: str = Field(min_length=2, max_length=80)
     email: EmailStr
     password: str = Field(min_length=8, max_length=128)
+    phone: str | None = Field(None, max_length=20)  # stored unverified; verifying it links phone-call history
 
 
 class LoginIn(BaseModel):
@@ -50,12 +51,13 @@ class PhoneVerifyIn(PhoneStartIn):
 @router.post("/signup", status_code=201)
 async def signup(body: SignupIn, response: Response, request: Request):
     login_limiter.check(f"signup:{client_key(request)}")
+    phone = _phone_or_422(body.phone) if body.phone and body.phone.strip() else None
     user = {
         "name": body.name.strip(),
         "email": body.email.lower(),
         "password_hash": hash_password(body.password),
         "role": "student",
-        "phone": None,
+        "phone": phone,
         "phone_verified": False,
         "created_at": now(),
     }

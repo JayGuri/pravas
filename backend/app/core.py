@@ -157,9 +157,12 @@ async def user_from_token(token: str | None) -> dict | None:
     if not claims:
         return None
     try:
-        return await get_db().users.find_one({"_id": ObjectId(claims["sub"])})
+        user = await get_db().users.find_one({"_id": ObjectId(claims["sub"])})
     except (InvalidId, KeyError):
         return None
+    if user and user.get("active") is False:
+        return None  # deactivation ends existing sessions immediately
+    return user
 
 
 async def current_user(request: Request) -> dict:

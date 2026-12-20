@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import re
 import secrets
 from datetime import UTC, date, datetime, timedelta, timezone
 from typing import Literal
@@ -318,7 +319,8 @@ async def cancel(appt_id: str, user: dict = Depends(current_user)):
 
 
 def _ics_escape(text: str) -> str:
-    return text.replace("\\", "\\\\").replace(";", "\\;").replace(",", "\\,").replace("\n", "\\n")
+    text = text.replace("\\", "\\\\").replace(";", "\\;").replace(",", "\\,").replace("\n", "\\n")
+    return re.sub(r"[\x00-\x1f\x7f]", " ", text)  # no raw CR/LF: they would inject iCalendar properties
 
 
 @router.get("/appointments/{appt_id}/ics")

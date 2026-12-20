@@ -57,6 +57,51 @@ async def test_signup_login_me_logout(client):
     ).status_code == 200
 
 
+async def test_signup_keeps_an_unverified_phone(client):
+    r = await client.post(
+        "/api/auth/signup",
+        json={"name": "Dev Rao", "email": "dev@example.com", "password": "longenough1", "phone": "98765 11111"},
+    )
+    assert r.status_code == 201
+    assert (r.json()["user"]["phone"], r.json()["user"]["phone_verified"]) == ("+919876511111", False)
+    bad = await client.post(
+        "/api/auth/signup",
+        json={"name": "Dev Rao", "email": "dev2@example.com", "password": "longenough1", "phone": "12"},
+    )
+    assert bad.status_code == 422 and bad.json()["error"]["fields"]["phone"]
+
+
+async def test_staff_cannot_use_student_endpoints(staff_client, db):
+    assert (await staff_client.get("/api/me/profile")).status_code == 403
+    assert (await staff_client.post("/api/chat/conversations")).status_code == 403
+    assert await db.leads.count_documents({}) == 0
+
+
+async def test_deactivation_ends_existing_sessions(staff_client, admin_client, counsellor):
+    assert (await staff_client.get("/api/console/overview")).status_code == 200
+    await admin_client.patch(f"/api/console/team/{counsellor['_id']}", json={"active": False})
+    assert (await staff_client.get("/api/console/overview")).status_code == 401
+
+
+async def test_ics_strips_injected_lines(client, student, counsellor):
+    r = await client.post(
+        "/api/appointments",
+        json={"starts_at": next_slot().isoformat(), "topic": "Visa\r\nATTENDEE:mailto:evil@example.com"},
+    )
+    ics = (await client.get(f"/api/appointments/{r.json()['id']}/ics")).text
+    assert "\r\nATTENDEE" not in ics and all(not line.startswith("ATTENDEE") for line in ics.splitlines())
+
+
+async def test_phone_greeting_does_not_reveal_a_known_caller(client, db):
+    from app.ai.engine import new_lead
+
+    lead = new_lead(phone="+919833333333")
+    lead.update(name="Aarav Mehta", course_interest="MSc Data Science")
+    await db.leads.insert_one(lead)
+    r = await client.post("/webhooks/twilio/language", data={"Digits": "1", "From": "+919833333333", "CallSid": "CA9"})
+    assert "Aarav" not in r.text and "Data Science" not in r.text
+
+
 async def test_validation_errors_name_fields(client):
     r = await client.post("/api/auth/signup", json={"name": "R", "email": "not-an-email", "password": "short"})
     assert r.status_code == 422
