@@ -1,0 +1,112 @@
+@import "@fontsource-variable/dm-sans/wght.css";
+@import "@fontsource/cormorant-garamond/500.css";
+@import "@fontsource/cormorant-garamond/600.css";
+@import "@fontsource/cormorant-garamond/500-italic.css";
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "DM Sans Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Cormorant Garamond", "Iowan Old Style", Georgia, serif;
+
+  /* Ink and paper: an admissions dossier, not a dashboard template. */
+  --color-ink: #14213a;
+  --color-ink-2: #22355a;
+  --color-ink-3: #34486e;
+  --color-paper: #f5f0e6;
+  --color-card: #fcfaf5;
+  --color-stock: #ece3d2;
+  --color-line: #ddd3c0;
+  --color-line-strong: #c4b79e;
+  --color-muted: #586174;
+  --color-faint: #7c8496;
+  --color-brass: #a87b2f;
+  --color-brass-deep: #7e5a1c;
+  --color-brass-light: #e7cf9b;
+  --color-moss: #3f6b4e;
+  --color-moss-soft: #e2ebe0;
+  --color-brick: #9a3b2e;
+  --color-brick-soft: #f3e1dc;
+  --color-amber-soft: #f4e7c9;
+
+  --radius-control: 6px;
+  --radius-panel: 10px;
+
+  --shadow-lift: 0 1px 0 rgb(20 33 58 / 0.04), 0 8px 24px -12px rgb(20 33 58 / 0.18);
+
+  --animate-rise: rise 420ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  --animate-fade: fade 200ms ease both;
+
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes fade {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+  }
+  body {
+    @apply bg-paper font-sans text-[15px] leading-relaxed text-ink antialiased;
+    font-feature-settings: "ss01", "cv11";
+  }
+  h1, h2, h3 {
+    @apply font-display font-semibold tracking-tight text-ink;
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  ::selection {
+    background: var(--color-brass-light);
+    color: var(--color-ink);
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-brass);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+  button, [role="button"], a, summary, label[for] {
+    cursor: pointer;
+  }
+  button:disabled {
+    cursor: not-allowed;
+  }
+  input, select, textarea {
+    font: inherit;
+  }
+  dialog::backdrop {
+    background: rgb(20 33 58 / 0.45);
+    backdrop-filter: blur(2px);
+  }
+}
+
+@layer components {
+  /* Tabular figures for anything numeric that lines up. */
+  .num {
+    font-variant-numeric: tabular-nums;
+  }
+  .link {
+    @apply text-ink underline decoration-brass/60 decoration-1 underline-offset-[3px] transition-colors hover:decoration-brass;
+  }
+  .rule {
+    background-image: linear-gradient(to right, var(--color-line) 0 100%);
+    background-size: 100% 1px;
+    background-repeat: no-repeat;
+    background-position: bottom;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

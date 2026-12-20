@@ -1,0 +1,94 @@
+import { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
+import { Radio } from "lucide-react";
+import { wsUrl } from "@/lib/api";
+import type { LiveEvent, Turn } from "@/lib/types";
+import { relative } from "@/lib/format";
+import { Badge, EmptyState, PageHeader, Panel, PanelHeader } from "@/components/ui";
+import { ChannelBadge, TurnBubble } from "@/components/domain";
+
+type Status = "connecting" | "open" | "closed" | "denied";
+interface LiveConv { id: string; lead_id: string; channel: "phone" | "web"; turns: Turn[]; ended: boolean; updated: number }
+
+/** Subscribes to the console event stream and reconnects with backoff (1s, 2s, 4s… up to 30s). */
+function useLiveFeed() {
+  const [status, setStatus] = useState<Status>("connecting");
+  const [convs, setConvs] = useState<Record<string, LiveConv>>({});
+  useEffect(() => {
+    let ws: WebSocket | null = null;
+    let tries = 0;
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    let stopped = false;
+    const connect = () => {
+      setStatus("connecting");
+      ws = new WebSocket(wsUrl("/console/live"));
+      ws.onopen = () => { tries = 0; setStatus("open"); };
+      ws.onmessage = (m) => {
+        let ev: LiveEvent;
+        try { ev = JSON.parse(m.data); } catch { return; }
+        // The server also sends "hello" and keep-alive "ping" frames; only conversation events matter here.
+        if (!ev.type?.startsWith("conversation.") || !ev.conversation_id) return;
+        setConvs((prev) => {
+          const cur = prev[ev.conversation_id] ?? { id: ev.conversation_id, lead_id: ev.lead_id, channel: ev.channel, turns: [], ended: false, updated: 0 };
+          const next = { ...cur, updated: Date.now() };
+          if (ev.type === "conversation.turn" && ev.turn) next.turns = [...cur.turns, ev.turn].slice(-20);
+          if (ev.type === "conversation.ended") next.ended = true;
+          return { ...prev, [ev.conversation_id]: next };
+        });
+      };
+      ws.onclose = (e) => {
+        if (stopped) return;
+        if (e.code === 4401 || e.code === 4403) { setStatus("denied"); return; } // not allowed; retrying won't help
+        setStatus("closed");
+        timer = setTimeout(connect, Math.min(30_000, 1000 * 2 ** tries++));
+      };
+    };
+    connect();
+    return () => { stopped = true; clearTimeout(timer); ws?.close(); };
+  }, []);
+  return { status, convs: Object.values(convs).sort((a, b) => Number(a.ended) - Number(b.ended) || b.updated - a.updated) };
+}
+
+export default function Live() {
+  const { status, convs } = useLiveFeed();
+  const active = convs.filter((c) => !c.ended).length;
+  return (
+    <div>
+      <PageHeader
+        title="Live"
+        description="Conversations as they happen, by phone and on the web. New messages appear without refreshing."
+        actions={
+          <span role="status" className="inline-flex items-center gap-2 text-sm">
+            <span className={`size-2 rounded-full ${status === "open" ? "bg-moss" : status === "connecting" ? "animate-pulse bg-brass" : "bg-brick"}`} aria-hidden />
+            {status === "open" ? "Connected" : status === "connecting" ? "Connecting" : status === "denied" ? "Not allowed, sign in again" : "Disconnected, retrying"}
+          </span>
+        }
+      />
+      {convs.length === 0 ? (
+        <Panel>
+          <EmptyState icon={<Radio className="size-5" />} title="Nothing live right now">
+            {status === "open" ? "When a student starts a chat or calls in, it shows up here. Conversations that started before you opened this page aren't shown." : "Waiting for the connection to the server."}
+          </EmptyState>
+        </Panel>
+      ) : (
+        <>
+          <p className="mb-3 text-sm text-muted" aria-live="polite">{active} in progress</p>
+          <div className="grid gap-4 xl:grid-cols-2">
+            {convs.map((c) => (
+              <Panel key={c.id} className={c.ended ? "opacity-70" : ""}>
+                <PanelHeader
+                  title={<span className="inline-flex items-center gap-2"><ChannelBadge channel={c.channel} />{c.ended ? <Badge tone="outline">Ended</Badge> : <Badge tone="moss">Live</Badge>}</span>}
+                  description={`Updated ${relative(new Date(c.updated).toISOString())}`}
+                  action={<div className="flex gap-3 text-sm"><Link to={`/console/conversations/${c.id}`} className="link">Conversation</Link><Link to={`/console/leads/${c.lead_id}`} className="link">Lead</Link></div>}
+                />
+                <ol className="max-h-96 space-y-3 overflow-y-auto px-4 py-4" aria-live="polite">
+                  {c.turns.length === 0 ? <li className="text-sm text-muted">Started. Waiting for the first message.</li> : c.turns.map((t, i) => <li key={`${t.at}-${i}`}><TurnBubble turn={t} /></li>)}
+                </ol>
+              </Panel>
+            ))}
+          </div>
+        </>
+      )}
+    </div>
+  );
+}
