@@ -443,6 +443,17 @@ async def test_phone_call_end_to_end(client, db):
     assert conv["status"] == "completed" and conv["brief"]["headline"]
 
 
+async def test_spoofed_caller_cannot_overwrite_or_hear_account_data(client, student, db, monkeypatch):
+    await client.patch("/api/me/profile", json={"budget_lakh": 40})
+    await db.users.update_one({"_id": student["_id"]}, {"$set": {"phone": "+919844444444", "phone_verified": True}})
+    await db.leads.update_one({"user_id": student["_id"]}, {"$set": {"phone": "+919844444444"}})
+    await client.post("/webhooks/twilio/language", data={"Digits": "1", "From": "+919844444444", "CallSid": "CA77"})
+    r = await client.post("/webhooks/twilio/turn", data={"CallSid": "CA77", "SpeechResult": "my budget is 5 lakh"})
+    assert "Aarav" not in r.text
+    lead = await db.leads.find_one({"user_id": student["_id"]})
+    assert lead["budget_lakh"] == 40  # the confirmed value survives
+
+
 async def test_unknown_call_hangs_up_politely(client):
     r = await client.post("/webhooks/twilio/turn", data={"CallSid": "CA-unknown", "SpeechResult": "hello"})
     assert "<Hangup" in r.text

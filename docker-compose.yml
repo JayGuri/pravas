@@ -29,6 +29,7 @@ services:
       JWT_SECRET: ${JWT_SECRET:?Set JWT_SECRET to a random string of 32+ characters}
       PUBLIC_URL: ${PUBLIC_URL:-http://localhost:8000}
       COOKIE_SECURE: ${COOKIE_SECURE:-false}  # true behind HTTPS
+      FORWARDED_ALLOW_IPS: ${FORWARDED_ALLOW_IPS:-127.0.0.1}  # your reverse proxy's IP, if any
     ports:
       - "${APP_PORT:-8000}:8000"
 

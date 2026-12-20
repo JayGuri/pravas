@@ -277,7 +277,11 @@ def fallback_reply(
     """Deterministic reply used when no LLM is configured or reachable. Facts only come from KB passages."""
     phone = conv["channel"] == "phone"
     follow = f" {next_q[1]}" if next_q else ""
-    name = f", {lead['name'].split()[0]}" if lead.get("name") else ""
+    first = lead["name"].split()[0] if lead.get("name") else ""
+    said = " ".join(t["text"] for t in conv["turns"] if t["role"] == "user") + " " + text
+    if phone and first.lower() not in said.lower():
+        first = ""  # caller ID is spoofable: only use a name the caller gave on this call
+    name = f", {first}" if first else ""
     if intent == "booking" or re.search(r"\b(counsell?or|call me|human|person)\b", text, re.I):
         if phone:
             return "Of course. I've noted that, and a Fateh counsellor will call you back shortly."
@@ -378,6 +382,10 @@ async def handle_turn(db, conv: dict, text: str) -> dict:
     last_assistant = next((t["text"] for t in reversed(conv["turns"]) if t["role"] == "assistant"), "")
     intent, _ = classify_intent(text)
     facts = extract_facts(text, last_assistant)
+    if source == "phone" and lead.get("user_id"):
+        # An unverified caller can't overwrite what the account holder confirmed: their facts stay "inferred".
+        for ex in facts.fields.values():
+            ex.confidence = "inferred"
     updated = apply_turn_facts(lead, facts, source)
     for flag, value in facts.flags.items():
         lead["flags"][flag] = lead["flags"].get(flag) or value
