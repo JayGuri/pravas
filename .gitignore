@@ -82,3 +82,6 @@ Desktop.ini
 /ai/
 .playwright-mcp/
 .local-mongo/
+
+# Local-only notes and planning docs (not published)
+.local-notes/
