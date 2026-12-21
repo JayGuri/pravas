@@ -164,7 +164,7 @@ from the retrieved passages. The chain tries Anthropic `claude-opus-5-5` first, 
 refusal fallbacks enabled, then Groq, Gemini, Featherless and Ollama. A failing provider cools
 down for 60 seconds. With no provider at all, Priya runs in **rules mode**: she quotes the most
 relevant passage, choosing it by IDF-weighted overlap that counts title matches twice, and still
-extracts, scores and writes briefs. The live demo runs in rules mode.
+extracts, scores and writes briefs. The live demo uses the free Gemini and Groq tiers.
 
 **Explainable scoring.** Every point comes with a sentence a counsellor can read:
 

@@ -20,7 +20,7 @@ from app.ai import llm
 from app.ai.matching import recommend_universities
 from app.ai.nlu import PERSONAS, TurnFacts, classify_intent, detect_persona, detect_sentiment, extract_facts
 from app.ai.retrieval import Hit, best_lines, is_grounded, most_relevant, passages_for, search
-from app.ai.scoring import ALL_FIELDS, PROFILE_FIELDS, completeness, empty_profile, months_until, score_lead
+from app.ai.scoring import ALL_FIELDS, PROFILE_FIELDS, budget_fit, completeness, empty_profile, months_until, score_lead
 from app.config import settings
 from app.core import iso, now
 from app.integrations import fx_rates, send_whatsapp
@@ -212,6 +212,10 @@ def build_system_prompt(lead: dict, conv: dict, passages: list[Hit], next_q: tup
     )
     memory = f"\nSummary of earlier conversations: {lead['memory_summary']}" if lead.get("memory_summary") else ""
     known = _profile_brief(lead)
+    budget = ""
+    if lead.get("budget_lakh"):  # the model can't do FX maths reliably, so it gets the scorer's verdict
+        verdict = budget_fit(lead["budget_lakh"], lead.get("target_countries") or [])[1]
+        budget = f"\nBudget check (from current first-year costs, trust it): {verdict}"
     privacy = ""
     if phone:  # caller ID is unverifiable: use stored facts to avoid re-asking, never to disclose them
         # An account's web-entered profile never reaches a phone prompt; phone-only leads keep their call facts.
@@ -226,8 +230,8 @@ helping Indian students plan studies in the UK, Ireland and Dubai.
 
 Rules:
 - Base every factual claim (fees, visa rules, deadlines, rankings, scholarship amounts, salaries) on the
-  KNOWLEDGE passages. If they don't cover the question, say you'll confirm with a Pravas counsellor.
-  Never invent numbers.
+  KNOWLEDGE passages and the budget check. If they don't cover the question, say so and offer a Pravas
+  counsellor to confirm. Never invent numbers, and never say you'll look something up or get back to them.
 - Length: {style}
 - Ask at most one question per reply. {ask}
 - {_language_rule(conv.get("language", "en-IN"))}
@@ -236,7 +240,7 @@ Rules:
 - Don't repeat questions about things already known.{privacy}
 
 Student persona: {PERSONAS.get(lead.get("persona", "explorer"))}
-Known about the student: {json.dumps(known, ensure_ascii=False, default=str)}{memory}
+Known about the student: {json.dumps(known, ensure_ascii=False, default=str)}{budget}{memory}
 
 KNOWLEDGE:
 {knowledge}"""

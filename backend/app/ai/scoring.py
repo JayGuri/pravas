@@ -78,7 +78,7 @@ def classify(total: int) -> str:
     return "Hot" if total >= 70 else "Warm" if total >= 40 else "Cold"
 
 
-def _budget_fit(budget: float, targets: list[str]) -> tuple[int, str]:
+def budget_fit(budget: float, targets: list[str]) -> tuple[int, str]:
     """Compare the budget with what a first year really costs in the student's target countries."""
     from app import integrations  # lazy: scoring stays importable without the app's I/O layer
     from app.ai.matching import first_year_costs_lakh
@@ -136,7 +136,7 @@ def score_lead(
     budget = profile.get("budget_lakh")
     if _filled(budget):
         add(financial, 8, f"budget shared (₹{budget:g} L)")
-        pts, why = _budget_fit(budget, profile.get("target_countries") or [])
+        pts, why = budget_fit(budget, profile.get("target_countries") or [])
         add(financial, pts, why)
     if profile.get("scholarship_interest"):
         add(financial, 3, "exploring scholarships")

@@ -367,3 +367,12 @@ def test_rules_mode_quotes_the_passage_about_the_question():
     assert (
         "Manchester" in most_relevant(hits[:3], "How much does it cost to live in Manchester for a year?").chunk.title
     )
+
+
+def test_prompt_carries_the_budget_verdict_and_no_get_back_promise():
+    lead = {"budget_lakh": 25, "target_countries": ["UK"]}
+    conv = {"channel": "web", "language": "en-IN", "turns": []}
+    prompt = engine.build_system_prompt(lead, conv, [], None)
+    assert "Budget check" in prompt and "below the cheapest UK options" in prompt
+    assert "never say you'll look something up" in prompt
+    assert "Budget check" not in engine.build_system_prompt({}, conv, [], None)
