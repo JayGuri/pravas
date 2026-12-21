@@ -1,91 +1,91 @@
 # Pravas
 
-An AI counselling platform for a study-abroad consultancy that sends Indian students to the UK,
-Ireland and the UAE. **Priya**, an AI counsellor, talks to students on the **phone** (Twilio, in
-English, Hindi or Marathi) or in **web chat**. She answers from a curated knowledge base and
-cites her sources. When she doesn't know an answer, she says so and passes the question to a
-counsellor. As she talks, she builds a structured lead profile. Every lead gets an **explainable
-Hot/Warm/Cold score**. Human counsellors work those leads from a **console** with AI briefs,
-transcripts, a live feed, appointments, a knowledge-gap queue and analytics.
+**Pravas** (प्रवास, "journey") is an AI study-abroad counsellor for Indian students heading to the
+UK, Ireland and Dubai. **Priya**, the AI counsellor, talks to students on the **phone** (English,
+Hindi or Marathi) or in **web chat**. She answers from a curated knowledge base and cites her
+sources. When she doesn't know, she says so and passes the question to a human. As she talks,
+she builds a structured profile and an **explainable Hot/Warm/Cold lead score**. Counsellors work
+those leads from a **console** with AI briefs, transcripts, a live feed, appointments, a
+knowledge-gap queue and analytics.
 
-It started as a hackathon project for a study-abroad counselling problem statement. That build
-didn't start, its auth lived in the browser, and the AI never read its own knowledge base. This
-is a full rebuild of the same idea.
+It started as a hackathon project for a study-abroad counselling problem statement and was rebuilt
+end to end.
 
-## What it does
+## Features
 
-### Students
+**For students**
+- Browse 28 universities, courses, scholarships and city living costs, with rupee conversion at
+  live ECB rates. No account needed.
+- Chat with Priya by text or voice. Answers carry source chips. Questions she can't answer go to a
+  counsellor instead of being guessed.
+- A personal plan: profile completeness, a readiness score with reasons, reach/match/safe
+  university fit with first-year costs, matched scholarships and next steps.
+- Book, cancel and add to calendar (ICS) a free 30-minute counsellor session.
+- Sign in with email and password or **Google**. **Reset a forgotten password** by email. Verify
+  a phone number by OTP to link earlier calls. **Delete the account** and its data at any time.
 
-- Browse 28 universities, their courses, scholarships and city living costs, with INR conversion
-  at live ECB rates. This part is public.
-- Chat with Priya by text, or by voice in the browser. Answers come with source chips, and
-  questions Priya can't answer are queued for a counsellor instead of guessed.
-- See a personal plan: profile completeness, a readiness score with reasons, university fit
-  (reach/match/safe) with first-year costs, matched scholarships with caveats, and next steps.
-- Book, cancel and download (ICS) a 30-minute session with a counsellor.
-- Verify a phone number by OTP to link earlier phone calls to the account.
-
-### Counsellors and admins
-
+**For counsellors and admins**
 - Pipeline overview, plus a lead table with search, filters and sorting.
-- Lead detail: the AI brief, the score breakdown, the profile with per-field provenance
-  (said on the phone, typed by the student, or set by a counsellor), transcripts, notes, status,
-  assignment, WhatsApp messages and appointments.
-- A live feed of conversations as they happen (WebSocket).
-- Knowledge: answer a gap and Priya can use the answer on her next turn, add entries, or test
-  retrieval.
-- Appointments agenda, analytics computed from real data, and team management (admin only).
+- Lead detail: AI brief, score breakdown, per-field provenance (said on a call, typed by the
+  student, or set by a counsellor), transcripts, notes, status, assignment, WhatsApp follow-ups
+  and appointments.
+- A live feed of conversations as they happen.
+- A knowledge queue: answer a gap and Priya uses the answer on her next turn.
+- Appointments, analytics from real data, team management (admin), and an account page for
+  changing passwords.
+
+**For everyone**
+- Privacy policy and terms that describe what the code actually stores and shares.
+- A 404 page and an error boundary (it reloads once by itself after a deploy).
+- Per-page SEO tags, a sitemap and robots.txt, social share cards and installable icons.
 
 ## How the AI works
 
-- **Retrieval, not prompt-stuffing.** The knowledge base is split into 347 chunks and indexed
-  with BM25F, with domain and Hinglish synonyms. A coverage gate refuses questions the sources
-  don't actually address. Measured on labelled sets: recall@5 is 1.00 on the tuning set and
-  0.90 on a held-out set, and 80% of off-topic held-out questions are refused.
-- **Deterministic first.** Rule-based extraction (English and Hinglish) runs on every turn. On
-  the held-out set it reaches precision 1.00 and recall 0.97. Scoring is explainable: intent 40,
-  financial 30, timeline 30. The financial part compares the budget with real first-year costs
-  for the student's target countries.
-- **An LLM chain with an honest fallback.** The engine tries Anthropic
-  (`claude-opus-5-5`, with server-side refusal fallbacks) first, then Groq, Gemini, Featherless
-  and Ollama. A provider that fails cools down for 60 s. With no provider reachable, Priya runs
-  in **rules mode**: she quotes the matching knowledge-base passage and still extracts, scores
-  and writes briefs.
-- **The phone is treated as an untrusted identity.** Caller ID can be spoofed, so phone calls
-  never read back stored profile data. Facts from calls on an account-linked lead can't overwrite
-  confirmed fields.
+- **Retrieval, not prompt-stuffing.** The knowledge base is split into 347 chunks and indexed with
+  BM25F, with domain and Hinglish synonyms. A coverage gate refuses questions the sources don't
+  address. On a held-out set: recall@5 0.90, and 80% of off-topic questions are refused.
+- **Deterministic first.** Rule-based extraction (English and Hinglish) runs on every turn
+  (held-out precision 1.00, recall 0.97). Scoring is explainable: intent 40, financial 30,
+  timeline 30. The budget is compared with real first-year costs for each target country.
+- **An LLM chain with an honest fallback.** The chain tries Anthropic `claude-opus-5-5` first,
+  with server-side refusal fallbacks enabled, then Groq, Gemini, Featherless and Ollama. A
+  provider that fails cools down for 60 s. With no provider configured, Priya runs in **rules
+  mode**: she quotes the best passage and still extracts, scores and writes briefs.
+- **The phone is an untrusted identity.** Caller ID can be spoofed, so calls never read back
+  stored profile data. Facts from a call can't overwrite fields the student confirmed.
 
 ## Stack
 
 | Layer | Choice |
 |---|---|
-| Backend | Python 3.12, FastAPI, PyMongo async, pydantic-settings, bcrypt + JWT in an httpOnly cookie |
-| AI | In-process BM25F retrieval, rule NLU, Anthropic SDK + OpenAI-compatible HTTP providers |
-| Integrations | Twilio (voice, Verify, WhatsApp), Sarvam TTS, Frankfurter (ECB) FX |
+| Backend | Python 3.12, FastAPI, PyMongo async, bcrypt + JWT in an httpOnly cookie, Google OAuth 2.0 (PKCE) |
+| AI | In-process BM25F retrieval, rule NLU, Anthropic SDK + OpenAI-compatible providers |
+| Integrations | Twilio (voice, Verify, WhatsApp), Sarvam TTS, Resend email, Frankfurter (ECB) FX |
 | Frontend | React 19, TypeScript, Vite, Tailwind v4, TanStack Query |
-| Data | MongoDB 8 |
-| Quality | pytest (real Mongo), Vitest, Playwright, ruff, ESLint, GitHub Actions |
+| Data | MongoDB 8 (Atlas in production) |
+| Hosting | Vercel (web app) + Render (API, Docker) |
+| Quality | pytest against real Mongo, Vitest, Playwright, ruff, ESLint, GitHub Actions |
 
 ## Run it locally
 
 You need Python 3.12, Node 20 and MongoDB on `127.0.0.1:27017`.
 
 ```bash
-# Backend
+# API
 cd backend
-python -m venv .venv && . .venv/Scripts/activate     # on macOS/Linux: . .venv/bin/activate
+python -m venv .venv && . .venv/Scripts/activate     # macOS/Linux: . .venv/bin/activate
 pip install -e ".[dev]"
 cp .env.example .env                                  # works as-is for development
-python -m scripts.seed --demo                         # staff accounts plus 9 demo students
+python -m scripts.seed --demo                         # staff accounts + 9 demo students
 uvicorn app.main:app --port 8000
 
-# Frontend (second terminal)
+# Web app (second terminal)
 cd frontend
 npm ci
 npm run dev                                           # http://localhost:5173
 ```
 
-Development sign-ins after seeding:
+Sign-ins after seeding:
 
 | Role | Email | Password |
 |---|---|---|
@@ -93,51 +93,80 @@ Development sign-ins after seeding:
 | Counsellor | arjun@pravas.example | PravasCounsel#2026 |
 | Student | student@pravas.example | PravasStudent#2026 |
 
-These defaults are refused when `ENV=production`. There, set `SEED_ADMIN_PASSWORD`,
-`SEED_COUNSELLOR_PASSWORD` and `SEED_STUDENT_PASSWORD`.
+With `DEMO_MODE=true`, the sign-in page also shows one-click "Try as a student / counsellor"
+buttons. In development, password-reset links and phone OTPs appear on screen instead of being
+sent. Every setting is documented in [backend/.env.example](backend/.env.example).
 
-**LLM (optional).** Without a key, Priya runs in rules mode. To use a model, set one or more of
-`ANTHROPIC_API_KEY`, `GROQ_API_KEY`, `GEMINI_API_KEY`, `FEATHERLESS_API_KEY`, or
-`OLLAMA_BASE_URL` (for example `http://127.0.0.1:11434` with `ollama pull qwen2.5:3b`). In
-development, phone verification shows the OTP on screen; with Twilio Verify credentials, it
-sends a real SMS. Every variable is documented in
-[backend/.env.example](backend/.env.example).
+## Deploy (Vercel + Render + MongoDB Atlas)
 
-## Run it with Docker
+The web app is static, so it goes on Vercel. The API keeps a live WebSocket feed, a background
+exchange-rate refresher and Twilio webhooks with a 15-second budget, so it runs as a long-lived
+container on Render. Vercel proxies `/api` to Render, which keeps sign-in cookies first-party on
+your site's domain.
 
-```bash
-JWT_SECRET=$(openssl rand -hex 32) docker compose up --build -d
-docker compose exec -e SEED_ADMIN_PASSWORD=... -e SEED_COUNSELLOR_PASSWORD=... \
-  -e SEED_STUDENT_PASSWORD=... app python -m scripts.seed --demo
-```
+1. **Database.** Create a free MongoDB Atlas cluster. Add a database user. Under Network Access,
+   allow `0.0.0.0/0` (Render's free tier has no fixed IP). Copy the connection string and add
+   the database name, e.g. `mongodb+srv://user:pass@cluster.xxxxx.mongodb.net/pravas`.
+2. **API on Render.** New → Blueprint → choose this repository. [render.yaml](render.yaml)
+   creates `pravas-api` from the Dockerfile. When asked, fill in:
+   - `MONGODB_URI`: the string from step 1
+   - `PUBLIC_URL`: `https://pravas-api.onrender.com` (the service's URL)
+   - `APP_URL`: your Vercel URL, e.g. `https://pravas.vercel.app` (you can set it after step 3)
 
-One container serves the API and the built frontend on `http://localhost:8000` (set `APP_PORT`
-to change it). It runs as a non-root user with a health check and production settings. Those
-settings mean strict security headers, no API docs, and Twilio webhooks that return 503 when the
-credentials are missing.
-Behind HTTPS, set `COOKIE_SECURE=true`. Behind a reverse proxy, set `FORWARDED_ALLOW_IPS` to the
-proxy's address so that rate limits see real client IPs. For a public deployment, set
-`PUBLIC_URL`. Twilio's voice webhook is `POST {PUBLIC_URL}/webhooks/twilio/voice`.
+   `JWT_SECRET` and `SEED_ADMIN_PASSWORD` are generated for you; the admin password is under
+   the service's Environment tab. With `DEMO_MODE=true` (the default in the blueprint), the
+   first boot seeds the demo accounts and sample data. Check
+   `https://pravas-api.onrender.com/api/health/ready`.
+3. **Web app on Vercel.** Import the repository and set **Root Directory** to `frontend`. Vite is
+   detected, and [frontend/vercel.json](frontend/vercel.json) adds the API proxy, security
+   headers and caching. Optional environment variables:
+   - `VITE_SITE_URL`: your Vercel URL (absolute links on social share cards)
+   - `VITE_LIVE_ORIGIN`: `wss://pravas-api.onrender.com` (Vercel can't proxy WebSockets, so
+     the console's live feed connects to the API directly)
+
+   If Render gave your service a different URL, change the three `destination`s in
+   `frontend/vercel.json` to match.
+4. **Optional extras** (set on Render, then redeploy):
+   - *Priya's language model:* `ANTHROPIC_API_KEY` (or `GROQ_API_KEY`, `GEMINI_API_KEY`).
+     Without one, Priya runs in rules mode.
+   - *Google sign-in:* create an OAuth client ("Web application") in Google Cloud Console. Add
+     `{APP_URL}/api/auth/google/callback` as an authorised redirect URI, then set
+     `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET`.
+   - *Password-reset email:* a [Resend](https://resend.com) API key in `RESEND_API_KEY`. Also
+     set `EMAIL_FROM` once you have verified a sending domain. Until then, "Forgot password" is
+     hidden in production.
+   - *Phone, SMS and WhatsApp:* Twilio credentials (see `.env.example`). Point the number's voice
+     webhook at `POST {PUBLIC_URL}/webhooks/twilio/voice`.
+5. **Going live with real students:** set `DEMO_MODE=false`, so visitors can't sign in to the
+   shared counsellor account. Then change the seeded staff passwords from the console's
+   account page.
+
+Render's free plan sleeps after 15 idle minutes, so the first request after a pause takes about
+a minute. A paid instance removes that.
+
+**One container instead:** `JWT_SECRET=$(openssl rand -hex 32) docker compose up --build -d` serves
+the API and the built web app together on `http://localhost:8000` (production settings, non-root,
+health-checked). Seed it with
+`docker compose exec -e SEED_ADMIN_PASSWORD=... -e SEED_COUNSELLOR_PASSWORD=... -e SEED_STUDENT_PASSWORD=... app python -m scripts.seed --demo`.
 
 ## Tests and evals
 
 ```bash
 cd backend
-pytest                                   # 59 tests: units + API against a real Mongo test database
+pytest                                   # 74 tests: units + API against a real Mongo test database
 python -m evals.retrieval_eval           # recall@5, MRR, answer/refuse rates (tuning + held-out)
 python -m evals.extraction_eval          # field precision/recall (dev + held-out)
-OLLAMA_BASE_URL=http://127.0.0.1:11434 pytest -m llm   # live model test (optional)
 ruff check . && ruff format --check .
 
 cd ../frontend
 npm run typecheck && npm run lint && npm test && npm run build
-npm run e2e                              # 4 Playwright journeys against the running backend
+npm run e2e                              # Playwright journeys against a running, seeded API
 ```
 
 Tests use the `pravas_test` database (`TEST_MONGODB_URI` overrides it) and refuse to run against
-any database whose name doesn't contain "test". CI ([.github/workflows/ci.yml](.github/workflows/ci.yml))
-runs the backend lint, tests and eval reports against a Mongo service. It also runs the frontend
-checks and builds the Docker image.
+any database whose name lacks "test". Google, Resend and Twilio calls are mocked at the HTTP
+layer. CI ([.github/workflows/ci.yml](.github/workflows/ci.yml)) runs lint, tests, eval reports,
+the frontend checks and a Docker build.
 
 ## Repository layout
 
@@ -145,17 +174,17 @@ checks and builds the Docker image.
 backend/    FastAPI app (app/), knowledge base (data/kb/), seed script, evals, tests
 frontend/   React app: public site, student app (/app), staff console (/console), e2e tests
 scraper/    the one-off tool that built the knowledge base JSON (not part of the runtime)
+render.yaml Render blueprint for the API; frontend/vercel.json configures the web app
 ```
 
 ## Known limitations
 
-- **No live calls tested.** The Twilio voice, Verify and WhatsApp paths, and Sarvam TTS, are
-  covered by tests with signed requests and mocked HTTP. They have not been run against real
-  accounts.
-- **Rules mode answers are plain.** Without an LLM, replies quote the best passage verbatim. A
-  question comparing two options gets a table excerpt, not a synthesis.
+- **Live integrations not exercised against real accounts.** Twilio voice, Verify and WhatsApp,
+  Sarvam TTS, Google sign-in and Resend email are covered by tests with signed requests and
+  mocked HTTP.
+- **Rules-mode answers are plain.** Without an LLM, replies quote the best passage verbatim.
 - **Retrieval is lexical.** Paraphrases far from the knowledge base's wording can miss.
-- **One instance.** The live feed, rate limiter and TTS cache are in-process. Scaling out
-  would need Redis pub/sub.
-- **Knowledge base figures** (fees, deadlines, visa costs) are from the original 2025–26 data
-  collection and need periodic review. Exchange rates are live.
+- **One API instance.** The live feed, rate limiter and TTS cache are in-process. Scaling out
+  would need Redis.
+- **Knowledge base figures** (fees, deadlines, visa costs) come from the 2025–26 data collection
+  and need periodic review. Exchange rates are live.
