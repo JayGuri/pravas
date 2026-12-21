@@ -1,3 +1,4 @@
+import { useEffect } from "react";
 import { Link, useParams } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
 import { ArrowLeft, ExternalLink } from "lucide-react";
@@ -12,6 +13,21 @@ export default function UniversityDetail() {
   const { user } = useAuth();
   const { data: u, isPending, error, refetch } = useQuery({ queryKey: ["university", id], queryFn: () => api.catalog.university(id) });
 
+  // Name the page after the university. The timeout runs after App's route-level meta effect, which
+  // would otherwise overwrite this with the generic "University" title when the data is already cached.
+  useEffect(() => {
+    if (!u) return;
+    const t = setTimeout(() => {
+      const title = `${u.name} · Pravas`;
+      const description = `${u.name}, ${u.city}: courses, entry requirements and first-year costs in rupees for Indian students.`;
+      document.title = title;
+      document.querySelector('meta[property="og:title"]')?.setAttribute("content", title);
+      document.querySelector('meta[name="description"]')?.setAttribute("content", description);
+      document.querySelector('meta[property="og:description"]')?.setAttribute("content", description);
+    });
+    return () => clearTimeout(t);
+  }, [u]);
+
   if (error instanceof ApiError && error.status === 404) {
     return (
       <div className="mx-auto max-w-6xl px-5 py-16">
@@ -23,7 +39,7 @@ export default function UniversityDetail() {
   }
 
   return (
-    <div className="mx-auto max-w-6xl px-5 py-10 lg:py-14">
+    <div className="mx-auto min-h-[85vh] max-w-6xl px-5 py-10 lg:py-14">
       <Link to="/universities" className="mb-6 inline-flex items-center gap-1.5 text-sm text-muted hover:text-ink">
         <ArrowLeft className="size-4" aria-hidden /> All universities
       </Link>
