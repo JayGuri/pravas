@@ -22,6 +22,7 @@ from app import integrations
 from app.ai.scoring import ALL_FIELDS
 from app.config import settings
 from app.core import (
+    DEMO_ACCOUNTS,
     ApiError,
     clear_session_cookie,
     client_key,
@@ -29,6 +30,7 @@ from app.core import (
     current_user,
     decode_purpose_token,
     hash_password,
+    is_demo_account,
     login_limiter,
     normalize_phone,
     now,
@@ -356,7 +358,6 @@ async def delete_account(body: DeleteAccountIn, response: Response, user: dict =
 
 
 # ── Demo sign-in ────────────────────────────────────────────────────────
-DEMO_ACCOUNTS = {"student": "student@pravas.example", "counsellor": "arjun@pravas.example"}
 
 
 class DemoIn(BaseModel):
@@ -376,7 +377,7 @@ async def demo_sign_in(body: DemoIn, response: Response, request: Request):
 
 
 def _refuse_demo_account(user: dict) -> None:
-    if settings.DEMO_MODE and user.get("email") in DEMO_ACCOUNTS.values():
+    if is_demo_account(user):
         raise ApiError(403, "demo_account", "Demo accounts are shared, so their password can't be changed or deleted.")
 
 

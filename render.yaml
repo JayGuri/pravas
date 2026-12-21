@@ -23,7 +23,10 @@ services:
         value: "true"
       - key: TRUSTED_PROXY_HOPS # Render's proxy appends the caller's IP; anything left of it is forgeable
         value: "1"
-      - key: DEMO_MODE # one-click demo accounts + sample data on first boot; set false for real students
+      # Public demo: one-click shared accounts + sample data on first boot. The shared accounts can't send
+      # messages, edit the knowledge base or change non-demo leads, but they can SEE every lead, so set
+      # this to "false" before real students sign up.
+      - key: DEMO_MODE
         value: "true"
       - key: SEED_ADMIN_PASSWORD # admin@pravas.example; read it in the Render dashboard
         generateValue: true

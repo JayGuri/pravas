@@ -94,7 +94,8 @@ Sign-ins after seeding:
 | Student | student@pravas.example | PravasStudent#2026 |
 
 With `DEMO_MODE=true`, the sign-in page also shows one-click "Try as a student / counsellor"
-buttons. In development, password-reset links and phone OTPs appear on screen instead of being
+buttons. Those shared accounts are read-only where it matters: they can't send messages, edit the
+knowledge base or change leads that aren't demo data. They can still see every lead. In development, password-reset links and phone OTPs appear on screen instead of being
 sent. Every setting is documented in [backend/.env.example](backend/.env.example).
 
 ## Deploy (Vercel + Render + MongoDB Atlas)

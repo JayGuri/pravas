@@ -23,8 +23,10 @@ from app.core import (
     COOKIE_NAME,
     ApiError,
     create_purpose_token,
+    demo_read_only,
     escape_regex,
     hash_password,
+    is_demo_account,
     iso,
     not_found,
     now,
@@ -32,6 +34,7 @@ from app.core import (
     public_user,
     require_admin,
     require_staff,
+    require_staff_writer,
     user_from_ticket,
     user_from_token,
 )
@@ -162,10 +165,16 @@ class LeadPatch(ProfilePatch):
     assigned_to: str | None = None  # user id, or null to unassign
 
 
+def _demo_scope(user: dict, lead: dict) -> None:
+    if is_demo_account(user) and not lead.get("demo"):
+        raise demo_read_only("change a real student's lead")
+
+
 @router.patch("/leads/{lead_id}")
-async def update_lead(lead_id: str, body: LeadPatch, _: dict = Depends(require_staff)):
+async def update_lead(lead_id: str, body: LeadPatch, user: dict = Depends(require_staff)):
     db = get_db()
     lead = await _lead(lead_id)
+    _demo_scope(user, lead)
     values = body.model_dump(exclude_unset=True)
     update: dict = {}
     if "status" in values:
@@ -204,6 +213,7 @@ class NoteIn(BaseModel):
 @router.post("/leads/{lead_id}/notes", status_code=201)
 async def add_note(lead_id: str, body: NoteIn, user: dict = Depends(require_staff)):
     lead = await _lead(lead_id)
+    _demo_scope(user, lead)
     note = {
         "id": secrets.token_hex(6),
         "text": body.text.strip(),
@@ -220,7 +230,7 @@ class OutboundIn(BaseModel):
 
 
 @router.post("/leads/{lead_id}/messages", status_code=201)
-async def message_lead(lead_id: str, body: OutboundIn, _: dict = Depends(require_staff)):
+async def message_lead(lead_id: str, body: OutboundIn, _: dict = Depends(require_staff_writer)):
     db = get_db()
     lead = await _lead(lead_id)
     if not lead.get("phone"):
@@ -344,7 +354,7 @@ class GapAnswerIn(BaseModel):
 
 
 @router.post("/kb/gaps/{gap_id}/answer")
-async def answer_gap(gap_id: str, body: GapAnswerIn, user: dict = Depends(require_staff)):
+async def answer_gap(gap_id: str, body: GapAnswerIn, user: dict = Depends(require_staff_writer)):
     db = get_db()
     gap = await db.kb_gaps.find_one({"_id": oid(gap_id, "Gap")})
     if not gap:
@@ -370,7 +380,7 @@ async def answer_gap(gap_id: str, body: GapAnswerIn, user: dict = Depends(requir
 
 
 @router.post("/kb/gaps/{gap_id}/dismiss")
-async def dismiss_gap(gap_id: str, user: dict = Depends(require_staff)):
+async def dismiss_gap(gap_id: str, user: dict = Depends(require_staff_writer)):
     db = get_db()
     gap = await db.kb_gaps.find_one({"_id": oid(gap_id, "Gap")})
     if not gap:
@@ -395,7 +405,7 @@ class EntryIn(BaseModel):
 
 
 @router.post("/kb/entries", status_code=201)
-async def create_entry(body: EntryIn, user: dict = Depends(require_staff)):
+async def create_entry(body: EntryIn, user: dict = Depends(require_staff_writer)):
     db = get_db()
     entry = {
         "title": body.title.strip(),
@@ -410,7 +420,7 @@ async def create_entry(body: EntryIn, user: dict = Depends(require_staff)):
 
 
 @router.delete("/kb/entries/{entry_id}", status_code=204)
-async def delete_entry(entry_id: str, _: dict = Depends(require_staff)):
+async def delete_entry(entry_id: str, _: dict = Depends(require_staff_writer)):
     db = get_db()
     result = await db.kb_entries.delete_one({"_id": oid(entry_id, "Entry")})
     if not result.deleted_count:

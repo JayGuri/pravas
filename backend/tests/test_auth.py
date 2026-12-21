@@ -197,3 +197,20 @@ async def test_robots_and_sitemap(client):
     sitemap = await client.get("/sitemap.xml")
     assert sitemap.headers["content-type"].startswith("application/xml")
     assert f"<loc>{settings.app_url}/universities/" in sitemap.text and "/privacy</loc>" in sitemap.text
+
+
+async def test_demo_counsellor_cannot_cause_real_side_effects(db, client, monkeypatch):
+    monkeypatch.setattr(settings, "DEMO_MODE", True)
+    await make_user(db, "counsellor", "arjun@pravas.example")
+    await client.post("/api/auth/demo", json={"role": "counsellor"})
+    demo_lead = (await db.leads.insert_one({"name": "Demo", "demo": True, "notes": [], "phone": "+919800000001"})).inserted_id
+    real_lead = (await db.leads.insert_one({"name": "Real", "notes": [], "phone": "+919800000002"})).inserted_id
+
+    assert (await client.post(f"/api/console/leads/{demo_lead}/notes", json={"text": "hi"})).status_code == 201
+    real = await client.post(f"/api/console/leads/{real_lead}/notes", json={"text": "hi"})
+    assert real.status_code == 403 and real.json()["error"]["code"] == "demo_read_only"
+    assert (await client.patch(f"/api/console/leads/{real_lead}", json={"status": "lost"})).status_code == 403
+    sent = await client.post(f"/api/console/leads/{demo_lead}/messages", json={"body": "spam"})
+    assert sent.status_code == 403
+    kb = await client.post("/api/console/kb/entries", json={"title": "Fake fact", "text": "x" * 30, "tags": []})
+    assert kb.status_code == 403

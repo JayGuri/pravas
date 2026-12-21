@@ -221,6 +221,26 @@ require_staff = require_role("counsellor", "admin")
 require_admin = require_role("admin")
 require_student = require_role("student")
 
+# Shared one-click accounts in DEMO_MODE. Anyone on the internet can be them, so they may look around but
+# not cause effects outside the demo: no messages to real phones, no knowledge-base edits that Priya would
+# repeat to every student, and no changes to leads that aren't demo data.
+DEMO_ACCOUNTS = {"student": "student@pravas.example", "counsellor": "arjun@pravas.example"}
+
+
+def is_demo_account(user: dict) -> bool:
+    return settings.DEMO_MODE and user.get("email") in DEMO_ACCOUNTS.values()
+
+
+def demo_read_only(what: str) -> ApiError:
+    return ApiError(403, "demo_read_only", f"The shared demo account can't {what}. Sign up or deploy your own copy.")
+
+
+async def require_staff_writer(user: dict = Depends(require_staff)) -> dict:
+    """Staff who may change shared state (messages, knowledge base); demo accounts may not."""
+    if is_demo_account(user):
+        raise demo_read_only("send messages or change the knowledge base")
+    return user
+
 
 # ── Rate limiting ───────────────────────────────────────────────────────
 class RateLimiter:
