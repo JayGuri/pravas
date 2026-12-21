@@ -376,3 +376,5 @@ def test_prompt_carries_the_budget_verdict_and_no_get_back_promise():
     assert "Budget check" in prompt and "below the cheapest UK options" in prompt
     assert "never say you'll look something up" in prompt
     assert "Budget check" not in engine.build_system_prompt({}, conv, [], None)
+    phone = {"channel": "phone", "language": "en-IN", "turns": []}
+    assert "Budget check" not in engine.build_system_prompt({**lead, "user_id": "u1"}, phone, [], None)

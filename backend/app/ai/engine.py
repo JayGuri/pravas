@@ -220,6 +220,7 @@ def build_system_prompt(lead: dict, conv: dict, passages: list[Hit], next_q: tup
     if phone:  # caller ID is unverifiable: use stored facts to avoid re-asking, never to disclose them
         # An account's web-entered profile never reaches a phone prompt; phone-only leads keep their call facts.
         known = {} if lead.get("user_id") else {k: v for k, v in known.items() if k != "email"}
+        budget = "" if lead.get("user_id") else budget
         memory = ""
         privacy = (
             "\n- The caller's identity is not verified. Never read back stored personal details (name, budget, "
