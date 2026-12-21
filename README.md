@@ -4,7 +4,7 @@
 
 **An AI study-abroad counsellor that answers from sources, knows when to stop, and hands every lead to a human with the reasoning attached.**
 
-[![CI](https://github.com/JayGuri/pyTorture_CSXII/actions/workflows/ci.yml/badge.svg)](https://github.com/JayGuri/pyTorture_CSXII/actions/workflows/ci.yml)
+[![CI](https://github.com/JayGuri/pravas/actions/workflows/ci.yml/badge.svg)](https://github.com/JayGuri/pravas/actions/workflows/ci.yml)
 [![Live site](https://img.shields.io/badge/live-pravas--study.vercel.app-14213a)](https://pravas-study.vercel.app)
 ![Python](https://img.shields.io/badge/python-3.12-3776ab)
 ![React](https://img.shields.io/badge/react-19-149eca)
