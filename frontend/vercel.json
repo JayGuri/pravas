@@ -5,9 +5,9 @@
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
   "rewrites": [
-    { "source": "/api/:path*", "destination": "https://pravas-api.onrender.com/api/:path*" },
-    { "source": "/robots.txt", "destination": "https://pravas-api.onrender.com/robots.txt" },
-    { "source": "/sitemap.xml", "destination": "https://pravas-api.onrender.com/sitemap.xml" },
+    { "source": "/api/:path*", "destination": "https://pravas-api-8leg.onrender.com/api/:path*" },
+    { "source": "/robots.txt", "destination": "https://pravas-api-8leg.onrender.com/robots.txt" },
+    { "source": "/sitemap.xml", "destination": "https://pravas-api-8leg.onrender.com/sitemap.xml" },
     { "source": "/(.*)", "destination": "/index.html" }
   ],
   "headers": [
