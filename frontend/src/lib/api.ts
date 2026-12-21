@@ -81,7 +81,7 @@ const del = (p: string) => request<void>("DELETE", p);
 
 export const api = {
   auth: {
-    me: () => get<{ user: User }>("/auth/me").then((r) => r.user),
+    session: () => get<{ user: User | null }>("/auth/session").then((r) => r.user),
     login: (email: string, password: string) => post<{ user: User }>("/auth/login", { email, password }).then((r) => r.user),
     signup: (b: { name: string; email: string; password: string; phone?: string }) =>
       post<{ user: User }>("/auth/signup", b).then((r) => r.user),

@@ -22,6 +22,7 @@ from app import integrations
 from app.ai.scoring import ALL_FIELDS
 from app.config import settings
 from app.core import (
+    COOKIE_NAME,
     DEMO_ACCOUNTS,
     ApiError,
     clear_session_cookie,
@@ -37,6 +38,7 @@ from app.core import (
     phone_limiter,
     public_user,
     set_session_cookie,
+    user_from_token,
     verify_password,
 )
 from app.db import get_db
@@ -111,6 +113,13 @@ async def logout(response: Response):
 @router.get("/me")
 async def me(user: dict = Depends(current_user)):
     return {"user": public_user(user)}
+
+
+@router.get("/session")
+async def session(request: Request):
+    """Who is signed in, if anyone. 200 either way, so a signed-out page load doesn't log a failed request."""
+    user = await user_from_token(request.cookies.get(COOKIE_NAME))
+    return {"user": public_user(user) if user else None}
 
 
 @router.get("/options")

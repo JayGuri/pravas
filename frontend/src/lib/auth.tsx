@@ -1,6 +1,6 @@
 import { createContext, useContext, type ReactNode } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { api, ApiError } from "./api";
+import { api } from "./api";
 import type { AuthOptions, User } from "./types";
 
 interface AuthState {
@@ -16,14 +16,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const qc = useQueryClient();
   const me = useQuery({
     queryKey: ["me"],
-    queryFn: async () => {
-      try {
-        return await api.auth.me();
-      } catch (e) {
-        if (e instanceof ApiError && e.status === 401) return null;
-        throw e;
-      }
-    },
+    queryFn: api.auth.session,
     staleTime: 5 * 60_000,
     retry: false,
   });

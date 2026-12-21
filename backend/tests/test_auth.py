@@ -251,3 +251,10 @@ async def test_only_admins_toggle_demo_mode(db, client):
     await make_user(db, "counsellor", "c@pravas.example")
     await login(client, "c@pravas.example")
     assert (await client.put("/api/console/site/demo-mode", json={"enabled": True})).status_code == 403
+
+
+async def test_session_check_is_200_whether_or_not_signed_in(db, client):
+    assert (await client.get("/api/auth/session")).json() == {"user": None}
+    await make_user(db, "student", "s@pravas.example")
+    await login(client, "s@pravas.example")
+    assert (await client.get("/api/auth/session")).json()["user"]["email"] == "s@pravas.example"
