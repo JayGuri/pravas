@@ -11,6 +11,9 @@ knowledge-gap queue and analytics.
 It started as a hackathon project for a study-abroad counselling problem statement and was rebuilt
 end to end.
 
+**Live:** [pravas-study.vercel.app](https://pravas-study.vercel.app). It runs on free plans, so the
+first request after a quiet spell can take about a minute while the API wakes up.
+
 ## Features
 
 **For students**
@@ -114,7 +117,8 @@ your site's domain.
 2. **API on Render.** New → Blueprint → choose this repository. [render.yaml](render.yaml)
    creates `pravas-api` from the Dockerfile. When asked, fill in:
    - `MONGODB_URI`: the string from step 1
-   - `PUBLIC_URL`: `https://pravas-api.onrender.com` (the service's URL)
+   - `PUBLIC_URL`: the service's URL as Render shows it, e.g. `https://pravas-api.onrender.com`
+     (Render adds a suffix such as `-8leg` when the name is taken)
    - `APP_URL`: your Vercel URL, e.g. `https://pravas.vercel.app` (you can set it after step 3)
 
    `JWT_SECRET` and `SEED_ADMIN_PASSWORD` are generated for you; the admin password is under
