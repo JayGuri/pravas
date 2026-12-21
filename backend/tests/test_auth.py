@@ -238,8 +238,13 @@ async def test_admin_demo_toggle_seeds_persists_and_turns_off(db, client, monkey
     await load_site_settings(db)
     assert settings.DEMO_MODE is True
 
-    assert (await client.put("/api/console/site/demo-mode", json={"enabled": False})).status_code == 200
-    assert (await client.post("/api/auth/demo", json={"role": "student"})).status_code != 200
+    from app.main import app  # noqa: PLC0415
+
+    async with httpx.AsyncClient(transport=httpx.ASGITransport(app=app), base_url="http://test") as visitor:
+        assert (await visitor.post("/api/auth/demo", json={"role": "counsellor"})).status_code == 200
+        assert (await client.put("/api/console/site/demo-mode", json={"enabled": False})).status_code == 200
+        assert (await visitor.get("/api/console/leads")).status_code == 401  # the shared session ended with the demo
+        assert (await visitor.post("/api/auth/demo", json={"role": "student"})).status_code != 200
 
 
 async def test_only_admins_toggle_demo_mode(db, client):

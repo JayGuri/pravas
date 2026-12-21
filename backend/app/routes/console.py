@@ -22,6 +22,7 @@ from app.ai.scoring import score_lead
 from app.config import settings
 from app.core import (
     COOKIE_NAME,
+    DEMO_ACCOUNTS,
     ApiError,
     create_purpose_token,
     demo_read_only,
@@ -601,6 +602,8 @@ async def set_demo_mode(body: DemoModeIn, user: dict = Depends(require_admin)):
         upsert=True,
     )
     settings.DEMO_MODE = body.enabled
+    if not body.enabled:  # sign out anyone still in a shared account, or they'd keep it without the demo limits
+        await db.users.update_many({"email": {"$in": list(DEMO_ACCOUNTS.values())}}, {"$inc": {"session_version": 1}})
     return {"demo_mode": body.enabled}
 
 
