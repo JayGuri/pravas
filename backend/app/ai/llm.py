@@ -121,6 +121,8 @@ async def _call_openai_compat(
     }
     if json_mode:
         body["response_format"] = {"type": "json_object"}
+    if "gpt-oss" in model:  # reasoning model: its thinking counts against max_tokens, keep it short
+        body["reasoning_effort"] = "low"
     try:
         r = await _http_client().post(f"{base}/chat/completions", json=body, headers={"Authorization": f"Bearer {key}"})
     except httpx.HTTPError as e:

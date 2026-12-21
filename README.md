@@ -329,7 +329,7 @@ most:
 | `PUBLIC_URL` / `APP_URL` | The API's own URL (webhooks) and the web app's URL (redirects, allowed origins) |
 | `DEMO_MODE` | Default for the public demo switch. The console's switch overrides it |
 | `TRUSTED_PROXY_HOPS` | How many proxies append to `X-Forwarded-For` (1 on Render) |
-| `ANTHROPIC_API_KEY` | Turns on LLM answers and briefs. Others: `GROQ_API_KEY`, `GEMINI_API_KEY` |
+| `ANTHROPIC_API_KEY` | Turns on LLM answers and briefs. Free alternatives: `GEMINI_API_KEY` (Gemini 3.5 Flash-Lite), `GROQ_API_KEY` (gpt-oss-120b) |
 | `GOOGLE_CLIENT_ID` / `GOOGLE_CLIENT_SECRET` | Turns on Google sign-in |
 | `RESEND_API_KEY` / `EMAIL_FROM` | Turns on password-reset email |
 | `TWILIO_*` | Turns on phone calls, SMS verification and WhatsApp |
@@ -361,7 +361,7 @@ The live site runs on free plans: Vercel for the web app, Render for the API and
    host. If Render's URL differs from the one in `vercel.json`, update the three `destination`s.
    Pushes to `main` then deploy both services automatically.
 4. **Optional extras**, set on Render:
-   - *Language model:* `ANTHROPIC_API_KEY`. Without one, Priya runs in rules mode.
+   - *Language model:* `ANTHROPIC_API_KEY`, or a free `GEMINI_API_KEY` / `GROQ_API_KEY`. Without any, Priya runs in rules mode.
    - *Google sign-in:* create a "Web application" OAuth client in Google Cloud Console, add
      `{APP_URL}/api/auth/google/callback` as an authorised redirect URI, and set
      `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET`.

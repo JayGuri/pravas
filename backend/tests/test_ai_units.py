@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import json
 from datetime import date
 
 import httpx
@@ -261,6 +262,18 @@ async def test_falls_back_to_next_provider_and_cools_down(providers):
     assert (r.text, r.provider) == ("Namaste!", "gemini")
     await llm.complete("sys", [{"role": "user", "content": "hi again"}])
     assert groq.call_count == 1 and gemini.call_count == 2  # groq skipped while cooling down
+
+
+@respx.mock
+async def test_reasoning_models_get_low_effort_others_untouched(providers):
+    providers("groq,gemini", GROQ_API_KEY="k1", GEMINI_API_KEY="k2", GROQ_MODEL="openai/gpt-oss-120b")
+    groq = respx.post("https://api.groq.com/openai/v1/chat/completions").mock(return_value=httpx.Response(503))
+    gemini = respx.post("https://generativelanguage.googleapis.com/v1beta/openai/chat/completions").mock(
+        return_value=_openai_reply("ok")
+    )
+    await llm.complete("sys", [{"role": "user", "content": "hi"}])
+    assert json.loads(groq.calls[0].request.content)["reasoning_effort"] == "low"
+    assert "reasoning_effort" not in json.loads(gemini.calls[0].request.content)
 
 
 @respx.mock

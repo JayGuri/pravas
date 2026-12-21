@@ -49,9 +49,9 @@ class Settings(BaseSettings):
     ANTHROPIC_MODEL: str = "claude-opus-5-5"
     ANTHROPIC_EFFORT: str = "low"
     GROQ_API_KEY: str = ""
-    GROQ_MODEL: str = "llama-3.3-70b-versatile"
+    GROQ_MODEL: str = "openai/gpt-oss-120b"  # free tier; llama-3.3-70b was retired 2026-08-16
     GEMINI_API_KEY: str = ""
-    GEMINI_MODEL: str = "gemini-2.5-flash"
+    GEMINI_MODEL: str = "gemini-3.5-flash-lite"  # free tier; 2.5-flash was retired 2026-12-01
     FEATHERLESS_API_KEY: str = ""
     FEATHERLESS_MODEL: str = "google/gemma-3-27b-it"
     OLLAMA_BASE_URL: str = ""  # e.g. http://127.0.0.1:11434 ; empty = disabled

@@ -31,7 +31,9 @@ services:
         generateValue: true
       - key: ANTHROPIC_API_KEY # optional; without any LLM key Priya runs in rules mode
         sync: false
-      - key: GROQ_API_KEY
+      - key: GEMINI_API_KEY # free: aistudio.google.com/apikey
+        sync: false
+      - key: GROQ_API_KEY # free: console.groq.com/keys
         sync: false
       - key: GOOGLE_CLIENT_ID # optional: Google sign-in
         sync: false
