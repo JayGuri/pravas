@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { normalizePhone, validateLogin, validateProfile, validateSignup } from "./validation";
+import { validateNewPassword } from "./validation";
 
 const emptyProfile = { gpa_percent: "", test_score: "", test_type: "", budget_lakh: "", work_experience_years: "", email: "" };
 
@@ -43,4 +44,12 @@ describe("validateProfile", () => {
     expect(Object.keys(e).sort()).toEqual(["budget_lakh", "gpa_percent", "work_experience_years"]);
   });
   it("rejects non-numeric input", () => expect(validateProfile({ ...emptyProfile, gpa_percent: "seventy" }).gpa_percent).toBeDefined());
+});
+
+describe("validateNewPassword", () => {
+  it("needs 8+ characters and a matching confirmation", () => {
+    expect(validateNewPassword("short", "short")).toEqual({ password: "Use at least 8 characters." });
+    expect(validateNewPassword("long-enough", "different")).toEqual({ confirm: "The passwords don't match." });
+    expect(validateNewPassword("long-enough", "long-enough")).toEqual({});
+  });
 });

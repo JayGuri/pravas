@@ -53,3 +53,15 @@ export function validateProfile(v: {
   if (v.email.trim() && !EMAIL.test(v.email.trim())) e.email = "Enter a valid email address.";
   return e;
 }
+
+export function validateEmail(v: string): string | undefined {
+  return EMAIL.test(v.trim()) ? undefined : "Enter a valid email address.";
+}
+
+export function validateNewPassword(password: string, confirm: string): Errors {
+  const e: Errors = {};
+  if (password.length < 8) e.password = "Use at least 8 characters.";
+  else if (password.length > 128) e.password = "Use 128 characters or fewer.";
+  if (!e.password && confirm !== password) e.confirm = "The passwords don't match.";
+  return e;
+}

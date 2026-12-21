@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { Radio } from "lucide-react";
-import { wsUrl } from "@/lib/api";
+import { api, ApiError, wsUrl } from "@/lib/api";
 import type { LiveEvent, Turn } from "@/lib/types";
 import { relative } from "@/lib/format";
 import { Badge, EmptyState, PageHeader, Panel, PanelHeader } from "@/components/ui";
@@ -19,9 +19,21 @@ function useLiveFeed() {
     let tries = 0;
     let timer: ReturnType<typeof setTimeout> | undefined;
     let stopped = false;
-    const connect = () => {
+    const retry = () => { timer = setTimeout(connect, Math.min(30_000, 1000 * 2 ** tries++)); };
+    const connect = async () => {
       setStatus("connecting");
-      ws = new WebSocket(wsUrl("/console/live"));
+      let ticket: string;
+      try {
+        ticket = await api.console.liveTicket(); // authenticates the socket even when the API is on another origin
+      } catch (e) {
+        if (stopped) return;
+        if (e instanceof ApiError && (e.status === 401 || e.status === 403)) { setStatus("denied"); return; }
+        setStatus("closed");
+        retry();
+        return;
+      }
+      if (stopped) return;
+      ws = new WebSocket(wsUrl("/console/live", ticket));
       ws.onopen = () => { tries = 0; setStatus("open"); };
       ws.onmessage = (m) => {
         let ev: LiveEvent;
@@ -40,10 +52,10 @@ function useLiveFeed() {
         if (stopped) return;
         if (e.code === 4401 || e.code === 4403) { setStatus("denied"); return; } // not allowed; retrying won't help
         setStatus("closed");
-        timer = setTimeout(connect, Math.min(30_000, 1000 * 2 ** tries++));
+        retry();
       };
     };
-    connect();
+    void connect();
     return () => { stopped = true; clearTimeout(timer); ws?.close(); };
   }, []);
   return { status, convs: Object.values(convs).sort((a, b) => Number(a.ended) - Number(b.ended) || b.updated - a.updated) };

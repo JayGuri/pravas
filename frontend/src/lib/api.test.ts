@@ -55,5 +55,6 @@ describe("api client", () => {
 
   it("derives the websocket URL from the page origin", () => {
     expect(wsUrl("/console/live")).toBe(`ws://${window.location.host}/api/console/live`);
+    expect(wsUrl("/console/live", "a b")).toBe(`ws://${window.location.host}/api/console/live?ticket=a%20b`);
   });
 });

@@ -9,6 +9,7 @@ import { useAuth } from "@/lib/auth";
 import { Badge, Button, ErrorState, Field, FormError, Input, PageHeader, Panel, PanelHeader, Select, Skeleton } from "@/components/ui";
 import { ProvenanceBadge } from "@/components/domain";
 import { useToast } from "@/components/Toast";
+import { AccountSecurity } from "@/components/AccountSecurity";
 
 type Form = {
   name: string; email: string; location: string;
@@ -241,6 +242,7 @@ export default function Profile() {
           <PanelHeader title="Phone verification" description="Counsellors call verified numbers first." />
           <PhoneVerify />
         </Panel>
+        <AccountSecurity allowDelete />
       </div>
     </div>
   );

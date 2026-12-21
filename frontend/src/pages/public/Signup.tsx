@@ -2,10 +2,10 @@ import { useState, type FormEvent } from "react";
 import { Link, Navigate, useNavigate } from "react-router-dom";
 import { Check } from "lucide-react";
 import { api, ApiError } from "@/lib/api";
-import { homeFor, useAuth } from "@/lib/auth";
+import { homeFor, useAuth, useAuthOptions } from "@/lib/auth";
 import { normalizePhone, validateSignup, type Errors } from "@/lib/validation";
 import { Button, Field, FormError, Input } from "@/components/ui";
-import { AuthCard } from "./AuthCard";
+import { AuthCard, GoogleButton, OrDivider } from "./AuthCard";
 
 const PERKS = [
   "A shortlist sorted into reach, match and safe for your marks",
@@ -17,6 +17,7 @@ const PERKS = [
 export default function Signup() {
   const { user, setUser } = useAuth();
   const navigate = useNavigate();
+  const options = useAuthOptions();
   const [form, setForm] = useState({ name: "", email: "", password: "", phone: "" });
   const [errors, setErrors] = useState<Errors>({});
   const [formError, setFormError] = useState<unknown>(null);
@@ -68,6 +69,17 @@ export default function Signup() {
         </>
       }
     >
+      {options.demo && (
+        <p className="mb-6 rounded-[10px] border border-brass/30 bg-amber-soft/60 p-3 text-sm text-ink">
+          This is a public demo. Anyone using the demo counsellor account can see what you enter, so please don't use real personal details.
+        </p>
+      )}
+      {options.google && (
+        <>
+          <GoogleButton label="Sign up with Google" next="/app/chat" />
+          <OrDivider />
+        </>
+      )}
       <form onSubmit={submit} noValidate className="space-y-5">
         <FormError error={formError} />
         <Field label="Full name" error={errors.name}>
@@ -83,6 +95,9 @@ export default function Signup() {
           {(p) => <Input {...p} type="tel" inputMode="tel" autoComplete="tel" placeholder="98765 43210" value={form.phone} onChange={set("phone")} />}
         </Field>
         <Button type="submit" size="lg" className="w-full" loading={busy}>Create account</Button>
+        <p className="text-center text-[12.5px] text-faint">
+          By creating an account you agree to the <Link to="/terms" className="link">terms</Link> and the <Link to="/privacy" className="link">privacy policy</Link>.
+        </p>
       </form>
     </AuthCard>
   );

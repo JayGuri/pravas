@@ -1,0 +1,15 @@
+{
+  "name": "Pravas: AI study-abroad counsellor",
+  "short_name": "Pravas",
+  "description": "Plan a degree in the UK, Ireland or Dubai with Priya, an AI counsellor.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#f5f0e6",
+  "theme_color": "#14213a",
+  "icons": [
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml" }
+  ]
+}

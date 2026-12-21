@@ -1,15 +1,26 @@
 import { useState, type FormEvent } from "react";
-import { Link, Navigate, useLocation, useNavigate } from "react-router-dom";
+import { Link, Navigate, useLocation, useNavigate, useSearchParams } from "react-router-dom";
 import { api, ApiError } from "@/lib/api";
-import { homeFor, useAuth } from "@/lib/auth";
+import { homeFor, useAuth, useAuthOptions } from "@/lib/auth";
 import { validateLogin, type Errors } from "@/lib/validation";
 import { Button, Field, FormError, Input } from "@/components/ui";
-import { AuthCard } from "./AuthCard";
+import { AuthCard, DemoSignIn, GoogleButton, OrDivider } from "./AuthCard";
+
+const OAUTH_ERRORS: Record<string, string> = {
+  google_cancelled: "Google sign-in was cancelled. You can try again or use your email.",
+  google_failed: "Google sign-in didn't complete. Please try again.",
+  google_unverified: "Your Google account's email address isn't verified, so we can't use it to sign you in.",
+  google_unavailable: "Google sign-in isn't available on this site right now. Use your email instead.",
+  account_disabled: "This account has been deactivated. Contact an administrator if you think that's a mistake.",
+};
 
 export default function Login() {
   const { user, setUser } = useAuth();
   const navigate = useNavigate();
   const from = (useLocation().state as { from?: string } | null)?.from;
+  const options = useAuthOptions();
+  const [params] = useSearchParams();
+  const oauthError = OAUTH_ERRORS[params.get("error") ?? ""];
   const [form, setForm] = useState({ email: "", password: "" });
   const [errors, setErrors] = useState<Errors>({});
   const [formError, setFormError] = useState<unknown>(null);
@@ -49,6 +60,14 @@ export default function Login() {
         </>
       }
     >
+      {options.demo && <DemoSignIn />}
+      {oauthError && <div className="mb-5"><FormError error={new Error(oauthError)} /></div>}
+      {options.google && (
+        <>
+          <GoogleButton label="Continue with Google" next={from} />
+          <OrDivider />
+        </>
+      )}
       <form onSubmit={submit} noValidate className="space-y-5">
         <FormError error={formError} />
         <Field label="Email" error={errors.email}>
@@ -57,6 +76,9 @@ export default function Login() {
         <Field label="Password" error={errors.password}>
           {(p) => <Input {...p} type="password" autoComplete="current-password" value={form.password} onChange={(e) => setForm({ ...form, password: e.target.value })} />}
         </Field>
+        {options.password_reset && (
+          <p className="-mt-2 text-right text-sm"><Link to="/forgot-password" className="link">Forgot your password?</Link></p>
+        )}
         <Button type="submit" size="lg" className="w-full" loading={busy}>Sign in</Button>
       </form>
     </AuthCard>

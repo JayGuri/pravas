@@ -13,6 +13,7 @@ import re
 from typing import Any
 
 from loguru import logger
+from pymongo.errors import DuplicateKeyError
 
 from app import live
 from app.ai import llm
@@ -107,7 +108,10 @@ async def get_or_create_lead_for_user(db, user: dict) -> dict:
         return lead
     lead = new_lead(user=user)
     lead["assigned_to"] = await least_loaded_counsellor(db)
-    lead["_id"] = (await db.leads.insert_one(lead)).inserted_id
+    try:
+        lead["_id"] = (await db.leads.insert_one(lead)).inserted_id
+    except DuplicateKeyError:  # a parallel request (e.g. the dashboard's first load) created it first
+        return await db.leads.find_one({"user_id": user["_id"]})
     return lead
 
 
@@ -117,7 +121,10 @@ async def get_or_create_lead_for_phone(db, phone: str) -> dict:
         return lead
     lead = new_lead(phone=phone)
     lead["assigned_to"] = await least_loaded_counsellor(db)
-    lead["_id"] = (await db.leads.insert_one(lead)).inserted_id
+    try:
+        lead["_id"] = (await db.leads.insert_one(lead)).inserted_id
+    except DuplicateKeyError:  # a concurrent webhook for the same caller created it first
+        return await db.leads.find_one({"phone": phone}, sort=[("last_contact_at", -1)])
     return lead
 
 

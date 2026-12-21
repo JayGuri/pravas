@@ -1,5 +1,5 @@
 import type {
-  Analytics, Appointment, ChatReply, CityCost, Conversation, ConversationSummary, Estimate, Fx,
+  Analytics, AuthOptions, Appointment, ChatReply, CityCost, Conversation, ConversationSummary, Estimate, Fx,
   KbEntry, KbGap, KbSearchResult, Language, Lead, LeadSummary, OutboundMessage, Overview, Paged,
   Profile, ProfileResponse, Recommendations, Scholarship, Slot, University, User,
 } from "./types";
@@ -88,6 +88,16 @@ export const api = {
     logout: () => post<void>("/auth/logout"),
     phoneStart: (phone: string) => post<{ sent: boolean; channel: "sms" | "dev"; dev_code?: string }>("/auth/phone/start", { phone }),
     phoneVerify: (phone: string, code: string) => post<{ user: User }>("/auth/phone/verify", { phone, code }).then((r) => r.user),
+    options: () => get<AuthOptions>("/auth/options"),
+    /** Full-page navigation target: the backend redirects to Google and back. */
+    googleStartUrl: (next?: string) => `/api/auth/google/start${next ? `?next=${encodeURIComponent(next)}` : ""}`,
+    forgotPassword: (email: string) => post<{ sent: boolean; dev_link?: string }>("/auth/password/forgot", { email }),
+    resetPassword: (token: string, password: string) =>
+      post<{ user: User }>("/auth/password/reset", { token, password }).then((r) => r.user),
+    changePassword: (b: { current_password?: string; new_password: string }) =>
+      post<{ user: User }>("/auth/password/change", b).then((r) => r.user),
+    deleteAccount: (password?: string) => post<void>("/auth/delete-account", { password }),
+    demo: (role: "student" | "counsellor") => post<{ user: User }>("/auth/demo", { role }).then((r) => r.user),
   },
   me: {
     profile: () => get<ProfileResponse>("/me/profile"),
@@ -121,6 +131,7 @@ export const api = {
   },
   console: {
     overview: () => get<Overview>("/console/overview"),
+    liveTicket: () => get<{ ticket: string }>("/console/live/ticket").then((r) => r.ticket),
     leads: (q: Query) => get<Paged<LeadSummary>>("/console/leads", q),
     lead: (id: string) =>
       get<{ lead: Lead; conversations: ConversationSummary[]; appointments: Appointment[]; messages: OutboundMessage[] }>(`/console/leads/${id}`),
@@ -144,8 +155,13 @@ export const api = {
   },
 };
 
-/** WebSocket URL for a backend path, derived from the page origin (works behind the Vite proxy and in prod). */
-export function wsUrl(path: string): string {
+/**
+ * WebSocket URL for a backend path. Same origin by default (Vite proxy, or one container serving both);
+ * set VITE_LIVE_ORIGIN (e.g. wss://api.example.com) when the app is hosted apart from the API, since
+ * static hosts like Vercel can't proxy WebSockets. A ticket authenticates the socket across origins.
+ */
+export function wsUrl(path: string, ticket?: string): string {
   const proto = window.location.protocol === "https:" ? "wss:" : "ws:";
-  return `${proto}//${window.location.host}/api${path}`;
+  const origin = (import.meta.env.VITE_LIVE_ORIGIN as string | undefined)?.replace(/\/$/, "") || `${proto}//${window.location.host}`;
+  return `${origin}/api${path}${ticket ? `?ticket=${encodeURIComponent(ticket)}` : ""}`;
 }

@@ -6,7 +6,7 @@ import {
 } from "lucide-react";
 import { Brand } from "./Brand";
 import { Spinner } from "./ui";
-import { useAuth, homeFor } from "@/lib/auth";
+import { useAuth, useAuthOptions, homeFor } from "@/lib/auth";
 import type { Role } from "@/lib/types";
 import { cn } from "@/lib/cn";
 import { initials } from "@/lib/format";
@@ -144,6 +144,8 @@ function Footer() {
           <ul className="space-y-1.5">
             <li><Link className="hover:text-ink" to="/signup">Create an account</Link></li>
             <li><Link className="hover:text-ink" to="/login">Sign in</Link></li>
+            <li><Link className="hover:text-ink" to="/privacy">Privacy</Link></li>
+            <li><Link className="hover:text-ink" to="/terms">Terms</Link></li>
           </ul>
         </nav>
       </div>
@@ -182,8 +184,10 @@ const consoleNav: NavItem[] = [
 
 function Shell({ nav, area }: { nav: NavItem[]; area: string }) {
   const { user, logout } = useAuth();
+  const { demo } = useAuthOptions();
   const navigate = useNavigate();
   const [open, setOpen] = useState(false);
+  const accountPath = user?.role === "student" ? "/app/profile" : "/console/account";
   useCloseOnNavigate(setOpen);
   useEffect(() => {
     document.body.style.overflow = open ? "hidden" : "";
@@ -226,14 +230,16 @@ function Shell({ nav, area }: { nav: NavItem[]; area: string }) {
         </ul>
       </nav>
       <div className="border-t border-white/10 p-3">
-        <div className="flex items-center gap-3 rounded-md px-2 py-2">
-          <span className="grid size-8 place-items-center rounded-full bg-brass/90 text-[12px] font-semibold text-white" aria-hidden>
-            {initials(user?.name)}
-          </span>
-          <div className="min-w-0 flex-1">
-            <p className="truncate text-sm text-paper">{user?.name}</p>
-            <p className="truncate text-[12px] capitalize text-paper/50">{user?.role}</p>
-          </div>
+        <div className="flex items-center gap-1 rounded-md">
+          <Link to={accountPath} className="flex min-w-0 flex-1 items-center gap-3 rounded-md px-2 py-2 hover:bg-white/5" title="Your account">
+            <span className="grid size-8 shrink-0 place-items-center rounded-full bg-brass/90 text-[12px] font-semibold text-white" aria-hidden>
+              {initials(user?.name)}
+            </span>
+            <span className="min-w-0 flex-1">
+              <span className="block truncate text-sm text-paper">{user?.name}</span>
+              <span className="block truncate text-[12px] capitalize text-paper/50">{user?.role} · account</span>
+            </span>
+          </Link>
           <button type="button" onClick={onLogout} className="rounded p-1.5 text-paper/60 hover:bg-white/10 hover:text-paper" aria-label="Sign out" title="Sign out">
             <LogOut className="size-4" />
           </button>
@@ -264,6 +270,11 @@ function Shell({ nav, area }: { nav: NavItem[]; area: string }) {
         </div>
       )}
       <main id="main" className="min-w-0 px-4 py-6 sm:px-6 lg:px-10 lg:py-9">
+        {demo && (
+          <p className="mx-auto mb-5 max-w-6xl rounded-md border border-brass/30 bg-amber-soft/60 px-3 py-2 text-[13px] text-ink">
+            Public demo: shared accounts and sample data. Other visitors can see what you enter here.
+          </p>
+        )}
         <div className="mx-auto max-w-6xl">
           <Outlet />
         </div>

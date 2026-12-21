@@ -486,3 +486,10 @@ async def test_twilio_signature_is_enforced_when_configured(client, twilio_creds
 async def test_telephony_refuses_unsigned_traffic_in_production_without_creds(client, monkeypatch):
     monkeypatch.setattr(settings, "ENV", "production")
     assert (await client.post("/webhooks/twilio/voice", data={"CallSid": "CA8"})).status_code == 503
+
+
+async def test_first_dashboard_load_creates_one_lead(db, client, student):
+    # The dashboard asks for the profile and recommendations at once; both create the lead on first use.
+    results = await asyncio.gather(*(client.get(p) for p in ("/api/me/profile", "/api/me/recommendations") * 3))
+    assert [r.status_code for r in results] == [200] * 6
+    assert await db.leads.count_documents({"user_id": student["_id"]}) == 1

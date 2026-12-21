@@ -16,7 +16,16 @@ export interface User {
   phone: string | null;
   phone_verified: boolean;
   pending_phone?: string | null;
+  has_password?: boolean;
+  google_linked?: boolean;
   created_at: string;
+}
+
+/** Sign-in features the server offers (GET /auth/options). */
+export interface AuthOptions {
+  google: boolean;
+  password_reset: boolean;
+  demo: boolean;
 }
 
 export interface FieldMeta {

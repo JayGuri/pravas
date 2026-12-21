@@ -1,13 +1,18 @@
 /// <reference types="vitest/config" />
-import { defineConfig } from "vite";
+import { defineConfig, loadEnv, type Plugin } from "vite";
 import react from "@vitejs/plugin-react";
 import tailwindcss from "@tailwindcss/vite";
 import { fileURLToPath, URL } from "node:url";
 
 const backend = "http://127.0.0.1:8000";
 
-export default defineConfig({
-  plugins: [react(), tailwindcss()],
+/** Absolute URLs in index.html (social cards need them); empty VITE_SITE_URL keeps them relative. */
+function siteUrl(url: string): Plugin {
+  return { name: "site-url", transformIndexHtml: (html) => html.replaceAll("__SITE_URL__", url.replace(/\/$/, "")) };
+}
+
+export default defineConfig(({ mode }) => ({
+  plugins: [react(), tailwindcss(), siteUrl(loadEnv(mode, process.cwd(), "VITE_").VITE_SITE_URL ?? "")],
   resolve: { alias: { "@": fileURLToPath(new URL("./src", import.meta.url)) } },
   server: {
     port: 5173,
@@ -15,6 +20,8 @@ export default defineConfig({
       "/api": { target: backend, ws: true, changeOrigin: false },
       "/webhooks": backend,
       "/tts": backend,
+      "/robots.txt": backend,
+      "/sitemap.xml": backend,
     },
   },
   test: {
@@ -24,4 +31,4 @@ export default defineConfig({
     include: ["src/**/*.test.{ts,tsx}"],
     css: false,
   },
-});
+}));

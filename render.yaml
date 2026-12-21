@@ -1,0 +1,39 @@
+# Render blueprint for the Pravas API (https://render.com/docs/blueprint-spec).
+# New > Blueprint > pick this repo. Render asks for the values marked sync: false.
+services:
+  - type: web
+    name: pravas-api
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    plan: free
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: ENV
+        value: production
+      - key: JWT_SECRET
+        generateValue: true
+      - key: MONGODB_URI # MongoDB Atlas connection string, with the database name, e.g. .../pravas
+        sync: false
+      - key: PUBLIC_URL # this service's URL, e.g. https://pravas-api.onrender.com (Twilio webhooks)
+        sync: false
+      - key: APP_URL # the Vercel site's URL, e.g. https://pravas.vercel.app
+        sync: false
+      - key: COOKIE_SECURE
+        value: "true"
+      - key: FORWARDED_ALLOW_IPS # only Render's proxy can reach the container, so trust its forwarded IPs
+        value: "*"
+      - key: DEMO_MODE # one-click demo accounts + sample data on first boot; set false for real students
+        value: "true"
+      - key: SEED_ADMIN_PASSWORD # admin@pravas.example; read it in the Render dashboard
+        generateValue: true
+      - key: ANTHROPIC_API_KEY # optional; without any LLM key Priya runs in rules mode
+        sync: false
+      - key: GROQ_API_KEY
+        sync: false
+      - key: GOOGLE_CLIENT_ID # optional: Google sign-in
+        sync: false
+      - key: GOOGLE_CLIENT_SECRET
+        sync: false
+      - key: RESEND_API_KEY # optional: password-reset emails
+        sync: false

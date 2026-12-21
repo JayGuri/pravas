@@ -18,6 +18,11 @@ os.environ.update(
     TWILIO_WHATSAPP_FROM="",
     TWILIO_VERIFY_SERVICE_SID="",
     SARVAM_API_KEY="",
+    DEMO_MODE="false",  # tests must not inherit a developer's backend/.env choices
+    APP_URL="",
+    GOOGLE_CLIENT_ID="",
+    GOOGLE_CLIENT_SECRET="",
+    RESEND_API_KEY="",
 )
 
 import httpx  # noqa: E402
