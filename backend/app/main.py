@@ -34,8 +34,8 @@ async def lifespan(_: FastAPI):
     db = await database.connect()
     await console.reload_custom_entries(db)
     get_index()  # build the retrieval index before the first request
-    if settings.DEMO_MODE:
-        await _seed_demo_if_empty(db)
+    await console.load_site_settings(db)
+    await _bootstrap_if_empty(db)
     await integrations.load_saved_fx(db)
     fx_task = asyncio.create_task(integrations.fx_loop(db)) if settings.FX_ENABLED else None
     logger.info(
@@ -53,18 +53,20 @@ async def lifespan(_: FastAPI):
     await database.disconnect()
 
 
-async def _seed_demo_if_empty(db) -> None:
-    """A public demo deploys onto an empty database: create the staff and demo data once."""
+async def _bootstrap_if_empty(db) -> None:
+    """A fresh deploy has an empty database: create the admin (and, in demo mode, the demo data) once."""
     if await db.users.count_documents({}):
         return
-    from scripts.seed import seed_demo, seed_staff  # noqa: PLC0415 - only needed on a demo's first boot
+    if settings.DEMO_MODE:
+        await console.ensure_demo_data(db)
+        return
+    from scripts.seed import seed_staff  # noqa: PLC0415 - only needed on first boot
 
     try:
-        await seed_demo(db, await seed_staff(db))
-        await console.reload_custom_entries(db)
-        logger.info("Demo mode: seeded staff accounts and demo students")
+        await seed_staff(db, admin_only=True)
+        logger.info("First boot: created admin@pravas.example")
     except SystemExit as e:  # the seed refuses to run without SEED_ADMIN_PASSWORD in production
-        logger.error("Demo seed skipped: {}", e)
+        logger.error("Admin not created: {}", e)
 
 
 app = FastAPI(

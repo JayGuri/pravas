@@ -190,9 +190,11 @@ def _password(role: str) -> str:
     return DEV_PASSWORDS[role]
 
 
-async def seed_staff(db) -> dict[str, dict]:
+async def seed_staff(db, *, admin_only: bool = False) -> dict[str, dict]:
     out = {}
     for name, email, role in STAFF:
+        if admin_only and role != "admin":
+            continue
         existing = await db.users.find_one({"email": email})
         if existing:
             out[email] = existing
@@ -249,7 +251,15 @@ async def seed_demo(db, staff: dict[str, dict]) -> None:
     if await db.leads.count_documents({"demo": True}):
         print("  demo data already present (use --reset-demo to rebuild)")
         return
+    providers = settings.LLM_PROVIDERS
     settings.LLM_PROVIDERS = ""  # deterministic rules mode for reproducible demo data
+    try:
+        await _seed_demo(db, staff)
+    finally:
+        settings.LLM_PROVIDERS = providers  # this also runs inside the live server, which keeps its LLM
+
+
+async def _seed_demo(db, staff: dict[str, dict]) -> None:
     counsellors = [u for u in staff.values() if u["role"] == "counsellor"]
     student_pw = hash_password(_password("student"))
     for i, (name, email, phone, channel, language, days_ago, status, messages) in enumerate(DEMO):

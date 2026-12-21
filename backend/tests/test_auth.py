@@ -203,7 +203,9 @@ async def test_demo_counsellor_cannot_cause_real_side_effects(db, client, monkey
     monkeypatch.setattr(settings, "DEMO_MODE", True)
     await make_user(db, "counsellor", "arjun@pravas.example")
     await client.post("/api/auth/demo", json={"role": "counsellor"})
-    demo_lead = (await db.leads.insert_one({"name": "Demo", "demo": True, "notes": [], "phone": "+919800000001"})).inserted_id
+    demo_lead = (
+        await db.leads.insert_one({"name": "Demo", "demo": True, "notes": [], "phone": "+919800000001"})
+    ).inserted_id
     real_lead = (await db.leads.insert_one({"name": "Real", "notes": [], "phone": "+919800000002"})).inserted_id
 
     assert (await client.post(f"/api/console/leads/{demo_lead}/notes", json={"text": "hi"})).status_code == 201
@@ -214,3 +216,33 @@ async def test_demo_counsellor_cannot_cause_real_side_effects(db, client, monkey
     assert sent.status_code == 403
     kb = await client.post("/api/console/kb/entries", json={"title": "Fake fact", "text": "x" * 30, "tags": []})
     assert kb.status_code == 403
+
+
+async def test_admin_demo_toggle_seeds_persists_and_turns_off(db, client, monkeypatch):
+    monkeypatch.setattr(settings, "DEMO_MODE", False)
+    monkeypatch.setattr(settings, "LLM_PROVIDERS", "anthropic")
+    await make_user(db, "admin", "boss@pravas.example")
+    await login(client, "boss@pravas.example")
+    assert (await client.get("/api/auth/options")).json()["demo"] is False
+
+    on = await client.put("/api/console/site/demo-mode", json={"enabled": True})
+    assert on.status_code == 200 and settings.DEMO_MODE is True
+    assert settings.LLM_PROVIDERS == "anthropic"  # seeding at runtime must not switch the live server's LLM off
+    assert await db.users.find_one({"email": "arjun@pravas.example"})
+    assert await db.leads.count_documents({"demo": True}) > 0
+    assert (await db.site_settings.find_one({"_id": "site"}))["demo_mode"] is True
+
+    settings.DEMO_MODE = False  # a restart reads the saved choice back
+    from app.routes.console import load_site_settings  # noqa: PLC0415
+
+    await load_site_settings(db)
+    assert settings.DEMO_MODE is True
+
+    assert (await client.put("/api/console/site/demo-mode", json={"enabled": False})).status_code == 200
+    assert (await client.post("/api/auth/demo", json={"role": "student"})).status_code != 200
+
+
+async def test_only_admins_toggle_demo_mode(db, client):
+    await make_user(db, "counsellor", "c@pravas.example")
+    await login(client, "c@pravas.example")
+    assert (await client.put("/api/console/site/demo-mode", json={"enabled": True})).status_code == 403

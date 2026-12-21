@@ -1,10 +1,11 @@
 import { Link } from "react-router-dom";
-import { useQuery } from "@tanstack/react-query";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Flame } from "lucide-react";
 import { api } from "@/lib/api";
-import { useAuth } from "@/lib/auth";
+import { useAuth, useAuthOptions } from "@/lib/auth";
 import { relative } from "@/lib/format";
-import { EmptyState, ErrorState, PageHeader, Panel, PanelHeader, Skeleton } from "@/components/ui";
+import { EmptyState, ErrorState, errorMessage, PageHeader, Panel, PanelHeader, Skeleton } from "@/components/ui";
+import { useToast } from "@/components/Toast";
 import { ClassificationBadge, StatusBadge } from "@/components/domain";
 
 function Stat({ label, value, to, detail }: { label: string; value: number | string; to?: string; detail?: string }) {
@@ -22,12 +23,52 @@ function Stat({ label, value, to, detail }: { label: string; value: number | str
   );
 }
 
+/** Admin-only switch for the public demo: one-click shared accounts and sample students. Off by default. */
+function DemoModeToggle() {
+  const qc = useQueryClient();
+  const toast = useToast();
+  const { demo } = useAuthOptions();
+  const set = useMutation({
+    mutationFn: api.console.setDemoMode,
+    onSuccess: (r) => {
+      qc.invalidateQueries({ queryKey: ["auth-options"] });
+      qc.invalidateQueries({ queryKey: ["overview"] });
+      toast(r.demo_mode ? "Demo mode is on" : "Demo mode is off", "success");
+    },
+    onError: (e) => toast(errorMessage(e), "error"),
+  });
+  return (
+    <Panel className="mb-6 flex flex-wrap items-center gap-x-6 gap-y-3 px-5 py-4">
+      <div className="min-w-0 flex-1">
+        <p id="demo-mode-label" className="font-medium">Public demo mode</p>
+        <p className="text-[13px] text-muted">
+          {demo
+            ? "On: anyone can sign in as the shared demo student or counsellor. They can't send messages or edit the knowledge base, but they can see every lead."
+            : "Off: only real accounts can sign in. Turn it on to add one-click demo sign-ins and sample students."}
+        </p>
+      </div>
+      <button
+        type="button"
+        role="switch"
+        aria-checked={demo}
+        aria-labelledby="demo-mode-label"
+        disabled={set.isPending}
+        onClick={() => set.mutate(!demo)}
+        className={`relative h-7 w-12 shrink-0 rounded-full transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 disabled:opacity-60 ${demo ? "bg-ink" : "bg-line-strong"}`}
+      >
+        <span className={`absolute top-1 left-1 size-5 rounded-full bg-card shadow transition-transform ${demo ? "translate-x-5" : ""}`} />
+      </button>
+    </Panel>
+  );
+}
+
 export default function Overview() {
   const { user } = useAuth();
   const q = useQuery({ queryKey: ["overview"], queryFn: api.console.overview, refetchInterval: 60_000 });
   return (
     <div>
       <PageHeader title={`Good ${new Date().getHours() < 12 ? "morning" : new Date().getHours() < 17 ? "afternoon" : "evening"}, ${user?.name.split(" ")[0] ?? ""}`} description="Where things stand across leads, conversations and the knowledge base." />
+      {user?.role === "admin" && <DemoModeToggle />}
       {q.isPending ? (
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">{[0, 1, 2, 3].map((i) => <Skeleton key={i} className="h-28" />)}</div>
       ) : q.error ? (

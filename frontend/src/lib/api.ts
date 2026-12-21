@@ -132,6 +132,7 @@ export const api = {
   console: {
     overview: () => get<Overview>("/console/overview"),
     liveTicket: () => get<{ ticket: string }>("/console/live/ticket").then((r) => r.ticket),
+    setDemoMode: (enabled: boolean) => request<{ demo_mode: boolean }>("PUT", "/console/site/demo-mode", { enabled }),
     leads: (q: Query) => get<Paged<LeadSummary>>("/console/leads", q),
     lead: (id: string) =>
       get<{ lead: Lead; conversations: ConversationSummary[]; appointments: Appointment[]; messages: OutboundMessage[] }>(`/console/leads/${id}`),

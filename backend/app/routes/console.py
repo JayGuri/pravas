@@ -11,6 +11,7 @@ from typing import Literal
 
 from fastapi import APIRouter, Depends, Query, WebSocket, WebSocketDisconnect
 from fastapi.responses import Response
+from loguru import logger
 from pydantic import BaseModel, EmailStr, Field
 from pymongo.errors import DuplicateKeyError
 
@@ -560,6 +561,47 @@ async def messages(page: int = Query(1, ge=1), limit: int = Query(30, ge=1, le=1
         **_page(total, page, limit),
         "whatsapp_configured": integrations.whatsapp_configured(),
     }
+
+
+# ── Site settings ───────────────────────────────────────────────────────
+# ponytail: the toggle lives in this process's settings, which is right for the single uvicorn worker the
+# Dockerfile runs; with several workers or instances, read it from the database per request instead.
+async def load_site_settings(db) -> None:
+    """A demo-mode choice saved from the console outlives restarts and overrides the DEMO_MODE env default."""
+    doc = await db.site_settings.find_one({"_id": "site"})
+    if doc and "demo_mode" in doc:
+        settings.DEMO_MODE = doc["demo_mode"]
+
+
+async def ensure_demo_data(db) -> bool:
+    """Create the demo accounts and sample students if they're missing. False if the seed refused."""
+    from scripts.seed import seed_demo, seed_staff  # noqa: PLC0415 - only needed when demo mode turns on
+
+    try:
+        await seed_demo(db, await seed_staff(db))
+    except SystemExit as e:  # the seed refuses to run without SEED_ADMIN_PASSWORD in production
+        logger.error("Demo data not created: {}", e)
+        return False
+    await reload_custom_entries(db)
+    return True
+
+
+class DemoModeIn(BaseModel):
+    enabled: bool
+
+
+@router.put("/site/demo-mode")
+async def set_demo_mode(body: DemoModeIn, user: dict = Depends(require_admin)):
+    db = get_db()
+    if body.enabled and not await ensure_demo_data(db):
+        raise ApiError(503, "demo_seed_failed", "The demo accounts couldn't be created. Check the server log.")
+    await db.site_settings.update_one(
+        {"_id": "site"},
+        {"$set": {"demo_mode": body.enabled, "updated_at": now(), "updated_by": user["_id"]}},
+        upsert=True,
+    )
+    settings.DEMO_MODE = body.enabled
+    return {"demo_mode": body.enabled}
 
 
 @router.get("/team")

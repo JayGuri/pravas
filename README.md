@@ -93,9 +93,12 @@ Sign-ins after seeding:
 | Counsellor | arjun@pravas.example | PravasCounsel#2026 |
 | Student | student@pravas.example | PravasStudent#2026 |
 
-With `DEMO_MODE=true`, the sign-in page also shows one-click "Try as a student / counsellor"
-buttons. Those shared accounts are read-only where it matters: they can't send messages, edit the
-knowledge base or change leads that aren't demo data. They can still see every lead. In development, password-reset links and phone OTPs appear on screen instead of being
+**Demo mode** is off by default. An admin turns it on with the switch at the top of the console
+(or the `DEMO_MODE` env default). It adds one-click "Try as a student / counsellor" buttons to
+the sign-in page and creates the sample students if they're missing. The shared accounts are
+read-only where it matters: they can't send messages, edit the knowledge base or change leads
+that aren't demo data. They can still see every lead, so leave demo mode off once real students
+use the site. In development, password-reset links and phone OTPs appear on screen instead of being
 sent. Every setting is documented in [backend/.env.example](backend/.env.example).
 
 ## Deploy (Vercel + Render + MongoDB Atlas)
@@ -115,8 +118,8 @@ your site's domain.
    - `APP_URL`: your Vercel URL, e.g. `https://pravas.vercel.app` (you can set it after step 3)
 
    `JWT_SECRET` and `SEED_ADMIN_PASSWORD` are generated for you; the admin password is under
-   the service's Environment tab. With `DEMO_MODE=true` (the default in the blueprint), the
-   first boot seeds the demo accounts and sample data. Check
+   the service's Environment tab. The first boot creates `admin@pravas.example` with it. Sign in
+   and use the switch at the top of the console to turn on the public demo. Check
    `https://pravas-api.onrender.com/api/health/ready`.
 3. **Web app on Vercel.** Import the repository and set **Root Directory** to `frontend`. Vite is
    detected, and [frontend/vercel.json](frontend/vercel.json) adds the API proxy, security
@@ -138,9 +141,8 @@ your site's domain.
      hidden in production.
    - *Phone, SMS and WhatsApp:* Twilio credentials (see `.env.example`). Point the number's voice
      webhook at `POST {PUBLIC_URL}/webhooks/twilio/voice`.
-5. **Going live with real students:** set `DEMO_MODE=false`, so visitors can't sign in to the
-   shared counsellor account. Then change the seeded staff passwords from the console's
-   account page.
+5. **Going live with real students:** turn demo mode off from the console, so visitors can't
+   sign in to the shared counsellor account.
 
 Render's free plan sleeps after 15 idle minutes, so the first request after a pause takes about
 a minute. A paid instance removes that.

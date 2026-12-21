@@ -9,6 +9,10 @@ services:
     healthCheckPath: /api/health
     autoDeploy: true
     envVars:
+      # Public demo (one-click shared accounts + sample students). Off by default. An admin can flip it
+      # any time from the switch at the top of the console; that saved choice overrides this value.
+      - key: DEMO_MODE
+        value: "false"
       - key: ENV
         value: production
       - key: JWT_SECRET
@@ -23,12 +27,7 @@ services:
         value: "true"
       - key: TRUSTED_PROXY_HOPS # Render's proxy appends the caller's IP; anything left of it is forgeable
         value: "1"
-      # Public demo: one-click shared accounts + sample data on first boot. The shared accounts can't send
-      # messages, edit the knowledge base or change non-demo leads, but they can SEE every lead, so set
-      # this to "false" before real students sign up.
-      - key: DEMO_MODE
-        value: "true"
-      - key: SEED_ADMIN_PASSWORD # admin@pravas.example; read it in the Render dashboard
+      - key: SEED_ADMIN_PASSWORD # admin@pravas.example, created on first boot; read it in the Render dashboard
         generateValue: true
       - key: ANTHROPIC_API_KEY # optional; without any LLM key Priya runs in rules mode
         sync: false

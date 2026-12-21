@@ -45,6 +45,7 @@ COLLECTIONS = (
     "outbound_messages",
     "live_metrics",
     "password_resets",
+    "site_settings",
 )
 PASSWORD = "Sup3r-secret-pass"
 
