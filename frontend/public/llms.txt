@@ -1,0 +1,17 @@
+# Pravas
+
+> Pravas is an AI study-abroad counsellor for Indian students planning a degree in the UK, Ireland or Dubai. Its counsellor, Priya, answers from a curated knowledge base, cites sources, builds a student profile and hands decisions to human counsellors.
+
+Fees, visa rules and exchange rates change, so figures on this site are guidance; students should confirm them with a counsellor before paying anything.
+
+## Public pages
+
+- [Home](https://pravas-study.vercel.app/): what Pravas does and how Priya works
+- [Universities](https://pravas-study.vercel.app/universities): universities in the UK, Ireland and Dubai, with courses, fees and entry requirements
+- [Scholarships](https://pravas-study.vercel.app/scholarships): scholarships open to Indian students
+- [Cost calculator](https://pravas-study.vercel.app/costs): tuition plus living costs, converted to rupees at current rates
+
+## Policies
+
+- [Privacy policy](https://pravas-study.vercel.app/privacy)
+- [Terms of use](https://pravas-study.vercel.app/terms)
