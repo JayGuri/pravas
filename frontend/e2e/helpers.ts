@@ -2,8 +2,8 @@ import { expect, type Page } from "@playwright/test";
 
 /** Seeded staff accounts. Override with env vars if the seed prints different ones. */
 export const COUNSELLOR = {
-  email: process.env.E2E_COUNSELLOR_EMAIL ?? "arjun@fateh.example",
-  password: process.env.E2E_COUNSELLOR_PASSWORD ?? "FatehCounsel#2026",
+  email: process.env.E2E_COUNSELLOR_EMAIL ?? "arjun@pravas.example",
+  password: process.env.E2E_COUNSELLOR_PASSWORD ?? "PravasCounsel#2026",
 };
 
 export const uniqueEmail = (tag: string) => `e2e-${tag}-${Date.now()}-${Math.floor(Math.random() * 1e4)}@example.com`;

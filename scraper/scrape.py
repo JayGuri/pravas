@@ -1,6 +1,6 @@
 """
 =============================================================================
-FATEH EDUCATION — DEEP UNIVERSITY DATA SCRAPER v2
+PRAVAS — UNIVERSITY DATA SCRAPER v2
 =============================================================================
 
 WHAT THIS SOLVES:
@@ -1365,7 +1365,7 @@ def get_uk_scholarships() -> list[dict]:
 
 def run_all():
     log.info("=" * 70)
-    log.info("FATEH EDUCATION — DEEP SCRAPER v2")
+    log.info("PRAVAS — UNIVERSITY DATA SCRAPER v2")
     log.info(f"Started: {SCRAPE_TIMESTAMP}")
     log.info("=" * 70)
 

@@ -262,7 +262,7 @@ async def book(body: BookIn, user: dict = Depends(require_student)):
             "student_id": user["_id"],
             "student": {"id": user["_id"], "name": user["name"]},
             "lead_id": lead["_id"],
-            "meeting_link": f"https://meet.jit.si/FatehCounselling-{secrets.token_urlsafe(9)}"
+            "meeting_link": f"https://meet.jit.si/PravasCounselling-{secrets.token_urlsafe(9)}"
             if body.mode == "video"
             else None,
             "created_at": now(),
@@ -329,20 +329,20 @@ async def ics(appt_id: str, user: dict = Depends(current_user)):
     fmt = "%Y%m%dT%H%M%SZ"
     start = appt["starts_at"].astimezone(UTC)
     end = start + timedelta(minutes=appt.get("duration_min", 30))
-    where = appt.get("meeting_link") or "Phone call from your Fateh counsellor"
+    where = appt.get("meeting_link") or "Phone call from your Pravas counsellor"
     desc = f"Counselling session with {appt['counsellor']['name']}. Topic: {appt.get('topic') or 'General'}"
     body = "\r\n".join(
         [
             "BEGIN:VCALENDAR",
             "VERSION:2.0",
-            "PRODID:-//Fateh AI//Counselling//EN",
+            "PRODID:-//Pravas//Counselling//EN",
             "METHOD:PUBLISH",
             "BEGIN:VEVENT",
-            f"UID:{appt['_id']}@fateh-ai",
+            f"UID:{appt['_id']}@pravas",
             f"DTSTAMP:{now().strftime(fmt)}",
             f"DTSTART:{start.strftime(fmt)}",
             f"DTEND:{end.strftime(fmt)}",
-            f"SUMMARY:{_ics_escape('Fateh Education counselling session')}",
+            f"SUMMARY:{_ics_escape('Pravas counselling session')}",
             f"DESCRIPTION:{_ics_escape(desc)}",
             f"LOCATION:{_ics_escape(where)}",
             f"STATUS:{'CANCELLED' if appt['status'] == 'cancelled' else 'CONFIRMED'}",
@@ -354,5 +354,5 @@ async def ics(appt_id: str, user: dict = Depends(current_user)):
     return Response(
         body,
         media_type="text/calendar",
-        headers={"Content-Disposition": f'attachment; filename="fateh-session-{appt["_id"]}.ics"'},
+        headers={"Content-Disposition": f'attachment; filename="pravas-session-{appt["_id"]}.ics"'},
     )

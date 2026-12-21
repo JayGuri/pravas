@@ -27,11 +27,11 @@ from app.integrations import fx_rates, send_whatsapp
 LANG_NAMES = {"en-IN": "English", "hi-IN": "Hindi", "mr-IN": "Marathi"}
 
 GREETINGS = {
-    "en-IN": "Hi, I'm Priya, Fateh Education's study-abroad advisor. I can help with universities, costs, visas "
+    "en-IN": "Hi, I'm Priya, the study-abroad advisor at Pravas. I can help with universities, costs, visas "
     "and scholarships for the UK, Ireland and Dubai. What should I call you?",
-    "hi-IN": "Namaste! Main Priya hoon, Fateh Education ki study-abroad advisor. UK, Ireland aur Dubai ki "
+    "hi-IN": "Namaste! Main Priya hoon, Pravas ki study-abroad advisor. UK, Ireland aur Dubai ki "
     "universities, kharche, visa aur scholarships mein main aapki madad kar sakti hoon. Aapka naam kya hai?",
-    "mr-IN": "Namaskar! Mi Priya, Fateh Education chi study-abroad advisor. UK, Ireland ani Dubai madhil "
+    "mr-IN": "Namaskar! Mi Priya, Pravas chi study-abroad advisor. UK, Ireland ani Dubai madhil "
     "universities, kharcha, visa ani scholarships baddal mi madat karu shakte. Tumcha naav kay?",
 }
 
@@ -190,9 +190,9 @@ def build_system_prompt(lead: dict, conv: dict, passages: list[Hit], next_q: tup
         else "2 to 4 sentences, plain text. Use a short list only when comparing options."
     )
     human = (
-        "confirm that a Fateh counsellor will call them back"
+        "confirm that a Pravas counsellor will call them back"
         if phone
-        else "suggest booking a free session with a Fateh counsellor on the Sessions page"
+        else "suggest booking a free session with a Pravas counsellor on the Sessions page"
     )
     ask = (
         f'If it fits naturally, end by asking: "{next_q[1]}"'
@@ -214,12 +214,12 @@ def build_system_prompt(lead: dict, conv: dict, passages: list[Hit], next_q: tup
             "\n- The caller's identity is not verified. Never read back stored personal details (name, budget, "
             "grades, test scores, earlier conversations); only use them to avoid asking again."
         )
-    return f"""You are Priya, a warm and knowledgeable study-abroad counsellor at Fateh Education,
+    return f"""You are Priya, a warm and knowledgeable study-abroad counsellor at Pravas,
 helping Indian students plan studies in the UK, Ireland and Dubai.
 
 Rules:
 - Base every factual claim (fees, visa rules, deadlines, rankings, scholarship amounts, salaries) on the
-  KNOWLEDGE passages. If they don't cover the question, say you'll confirm with a Fateh counsellor.
+  KNOWLEDGE passages. If they don't cover the question, say you'll confirm with a Pravas counsellor.
   Never invent numbers.
 - Length: {style}
 - Ask at most one question per reply. {ask}
@@ -282,9 +282,9 @@ def fallback_reply(
     name = f", {lead['name'].split()[0]}" if lead.get("name") and not phone else ""
     if intent == "booking" or re.search(r"\b(counsell?or|call me|human|person)\b", text, re.I):
         if phone:
-            return "Of course. I've noted that, and a Fateh counsellor will call you back shortly."
+            return "Of course. I've noted that, and a Pravas counsellor will call you back shortly."
         return (
-            "I'd be glad to set that up. You can pick a free 30-minute slot with a Fateh counsellor on the "
+            "I'd be glad to set that up. You can pick a free 30-minute slot with a Pravas counsellor on the "
             "Sessions page, and they'll have this conversation's notes ready."
         )
     if informational and passages:
@@ -591,7 +591,7 @@ def rules_brief(lead: dict, conv: dict, shortlist: list[str]) -> dict:
     if flags.get("loan_interest"):
         actions.append("Introduce education-loan partners")
     if flags.get("competitor_mentioned"):
-        actions.append("They are comparing consultancies; explain how Fateh supports them end to end")
+        actions.append("They are comparing consultancies; explain how Pravas supports them end to end")
     key_facts = [
         {
             "label": PROFILE_FIELDS.get(f, f.replace("_", " ").capitalize()),
@@ -618,7 +618,7 @@ def rules_brief(lead: dict, conv: dict, shortlist: list[str]) -> dict:
     }
 
 
-BRIEF_PROMPT = """You write counsellor briefs for Fateh Education, a study-abroad consultancy (UK, Ireland, Dubai).
+BRIEF_PROMPT = """You write counsellor briefs for Pravas, a study-abroad counselling service (UK, Ireland, Dubai).
 Read the conversation between the student and Priya (the AI advisor) and return ONLY a JSON object:
 {"summary": "2-3 sentences: who the student is, what they want, where they stand",
  "sentiment": "positive" | "neutral" | "anxious" | "frustrated",
@@ -679,7 +679,7 @@ async def build_brief(db, conv: dict, lead: dict) -> dict:
 
 
 FOLLOW_UP = (
-    "Hi {name}, thanks for chatting with Priya from Fateh Education! {line}"
+    "Hi {name}, thanks for chatting with Priya from Pravas! {line}"
     "A counsellor will be in touch soon. Reply here anytime with questions."
 )
 

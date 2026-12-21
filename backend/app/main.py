@@ -36,7 +36,7 @@ async def lifespan(_: FastAPI):
     await integrations.load_saved_fx(db)
     fx_task = asyncio.create_task(integrations.fx_loop(db)) if settings.FX_ENABLED else None
     logger.info(
-        "Fateh AI ready: {} KB chunks, LLM providers: {}",
+        "Pravas ready: {} KB chunks, LLM providers: {}",
         len(kb.chunks),
         llm.configured_providers() or "none (deterministic mode)",
     )
@@ -51,7 +51,7 @@ async def lifespan(_: FastAPI):
 
 
 app = FastAPI(
-    title="Fateh AI",
+    title="Pravas",
     version="2.0.0",
     lifespan=lifespan,
     docs_url="/api/docs" if not settings.is_production else None,

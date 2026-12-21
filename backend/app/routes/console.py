@@ -6,7 +6,7 @@ from __future__ import annotations
 import asyncio
 import math
 import secrets
-from datetime import timedelta
+from datetime import UTC, datetime, timedelta, timezone
 from typing import Literal
 
 from fastapi import APIRouter, Depends, Query, WebSocket, WebSocketDisconnect
@@ -55,11 +55,20 @@ def _page(total: int, page: int, limit: int) -> dict:
     return {"total": total, "page": page, "pages": max(1, math.ceil(total / limit))}
 
 
+IST = timezone(timedelta(hours=5, minutes=30))  # counsellors work in India, so "today" is an IST day
+
+
+def ist_midnight(days_ago: int = 0) -> datetime:
+    """Start of an IST calendar day, as a UTC datetime for querying."""
+    local = now().astimezone(IST).replace(hour=0, minute=0, second=0, microsecond=0) - timedelta(days=days_ago)
+    return local.astimezone(UTC)
+
+
 # ── Overview ─────────────────────────────────────────────────────────────
 @router.get("/overview")
 async def overview(user: dict = Depends(require_staff)):
     db = get_db()
-    week_ago, day_start = now() - timedelta(days=7), now().replace(hour=0, minute=0, second=0, microsecond=0)
+    week_ago, day_start = now() - timedelta(days=7), ist_midnight()
     counts = {c: await db.leads.count_documents({"score.classification": c}) for c in ("Hot", "Warm", "Cold")}
     convs_today = await db.conversations.count_documents({"started_at": {"$gte": day_start}})
     active = await db.conversations.count_documents({"status": "active"})
@@ -427,7 +436,7 @@ async def kb_search(q: str = Query(min_length=2, max_length=300), _: dict = Depe
 @router.get("/analytics")
 async def analytics(days: int = Query(30, ge=7, le=180), _: dict = Depends(require_staff)):
     db = get_db()
-    since = (now() - timedelta(days=days - 1)).replace(hour=0, minute=0, second=0, microsecond=0)
+    since = ist_midnight(days - 1)
 
     async def agg(coll, pipeline):
         return await (await coll.aggregate(pipeline)).to_list(1000)
@@ -455,8 +464,7 @@ async def analytics(days: int = Query(30, ge=7, le=180), _: dict = Depends(requi
             ],
         )
     }
-    ist = timedelta(hours=5, minutes=30)
-    dates = [((since + ist) + timedelta(days=i)).strftime("%Y-%m-%d") for i in range(days)]
+    dates = [(since.astimezone(IST) + timedelta(days=i)).strftime("%Y-%m-%d") for i in range(days)]
     daily = [{"date": d, "conversations": conv_days.get(d, 0), "leads": lead_days.get(d, 0)} for d in dates]
 
     cls = {

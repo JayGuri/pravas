@@ -2,7 +2,7 @@
   "_meta": {
     "version": "1.0",
     "last_updated": "April 2026",
-    "description": "University data for UK, Ireland, and Dubai \u2014 structured for easy filtering and retrieval by the Fateh Education AI counselling bot.",
+    "description": "University data for UK, Ireland, and Dubai \u2014 structured for easy filtering and retrieval by the Pravas AI counsellor.",
     "primary_audience": "Indian students",
     "filter_keys": [
       "country",

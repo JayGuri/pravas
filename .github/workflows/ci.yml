@@ -36,7 +36,7 @@ jobs:
         run: ruff check . && ruff format --check .
       - name: Tests (API against MongoDB, AI units, retrieval and extraction evals)
         env:
-          TEST_MONGODB_URI: mongodb://127.0.0.1:27017/fateh_test
+          TEST_MONGODB_URI: mongodb://127.0.0.1:27017/pravas_test
         run: pytest
       - name: Eval report
         run: |
@@ -67,4 +67,4 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Build the production image
-        run: docker build -t fateh-ai:ci .
+        run: docker build -t pravas:ci .

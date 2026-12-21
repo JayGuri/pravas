@@ -25,20 +25,20 @@ from app.core import hash_password, now
 from app.routes.console import reload_custom_entries
 
 IST = timezone(timedelta(hours=5, minutes=30))
-DEV_PASSWORDS = {"admin": "FatehAdmin#2026", "counsellor": "FatehCounsel#2026", "student": "FatehStudent#2026"}
+DEV_PASSWORDS = {"admin": "PravasAdmin#2026", "counsellor": "PravasCounsel#2026", "student": "PravasStudent#2026"}
 
 STAFF = [
-    ("Meera Kapoor", "admin@fateh.example", "admin"),
-    ("Arjun Desai", "arjun@fateh.example", "counsellor"),
-    ("Nisha Verma", "nisha@fateh.example", "counsellor"),
-    ("Imran Qureshi", "imran@fateh.example", "counsellor"),
+    ("Meera Kapoor", "admin@pravas.example", "admin"),
+    ("Arjun Desai", "arjun@pravas.example", "counsellor"),
+    ("Nisha Verma", "nisha@pravas.example", "counsellor"),
+    ("Imran Qureshi", "imran@pravas.example", "counsellor"),
 ]
 
 # (name, email or None for phone-only, phone, channel, language, days_ago, status, messages)
 DEMO = [
     (
         "Aarav Mehta",
-        "student@fateh.example",
+        "student@pravas.example",
         "+919820011001",
         "web",
         "en-IN",
@@ -55,7 +55,7 @@ DEMO = [
     ),
     (
         "Sneha Iyer",
-        "sneha.iyer@fateh.example",
+        "sneha.iyer@pravas.example",
         "+919845022002",
         "web",
         "en-IN",
@@ -86,7 +86,7 @@ DEMO = [
     ),
     (
         "Fatima Shaikh",
-        "fatima.shaikh@fateh.example",
+        "fatima.shaikh@pravas.example",
         "+919867044004",
         "web",
         "en-IN",
@@ -102,7 +102,7 @@ DEMO = [
     ),
     (
         "Karan Singh",
-        "karan.singh@fateh.example",
+        "karan.singh@pravas.example",
         "+919811055005",
         "web",
         "en-IN",
@@ -117,7 +117,7 @@ DEMO = [
     ),
     (
         "Priyanka Nair",
-        "priyanka.nair@fateh.example",
+        "priyanka.nair@pravas.example",
         "+919847066006",
         "web",
         "en-IN",
@@ -162,7 +162,7 @@ DEMO = [
     ),
     (
         "Ananya Gupta",
-        "ananya.gupta@fateh.example",
+        "ananya.gupta@pravas.example",
         "+919810099009",
         "web",
         "en-IN",
@@ -281,9 +281,9 @@ async def seed_demo(db, staff: dict[str, dict]) -> None:
         lead = await db.leads.find_one({"_id": lead["_id"]})
         print(f"  {name:<16} {channel:<5} {lead['score']['classification']:<4} {lead['score']['total']:>3}/100")
 
-    aarav = await db.users.find_one({"email": "student@fateh.example"})
+    aarav = await db.users.find_one({"email": "student@pravas.example"})
     aarav_lead = await db.leads.find_one({"user_id": aarav["_id"]})
-    priyanka = await db.users.find_one({"email": "priyanka.nair@fateh.example"})
+    priyanka = await db.users.find_one({"email": "priyanka.nair@pravas.example"})
     priyanka_lead = await db.leads.find_one({"user_id": priyanka["_id"]})
     for student, lead, starts, topic in [
         (aarav, aarav_lead, _next_weekday_slot(1, 11), "Shortlist and application plan for MSc Data Science"),
@@ -302,7 +302,7 @@ async def seed_demo(db, staff: dict[str, dict]) -> None:
                 "student_id": student["_id"],
                 "student": {"id": student["_id"], "name": student["name"]},
                 "lead_id": lead["_id"],
-                "meeting_link": f"https://meet.jit.si/FatehCounselling-demo-{str(lead['_id'])[-8:]}",
+                "meeting_link": f"https://meet.jit.si/PravasCounselling-demo-{str(lead['_id'])[-8:]}",
                 "created_at": now(),
                 "demo": True,
             }
@@ -347,10 +347,10 @@ async def main() -> None:
             await seed_demo(db, staff)
         if not settings.is_production and not any(os.environ.get(f"SEED_{r.upper()}_PASSWORD") for r in DEV_PASSWORDS):
             print("\nDevelopment sign-ins (change these for any shared deployment):")
-            print(f"  admin      admin@fateh.example   / {DEV_PASSWORDS['admin']}")
-            print(f"  counsellor arjun@fateh.example   / {DEV_PASSWORDS['counsellor']}")
+            print(f"  admin      admin@pravas.example   / {DEV_PASSWORDS['admin']}")
+            print(f"  counsellor arjun@pravas.example   / {DEV_PASSWORDS['counsellor']}")
             if args.demo:
-                print(f"  student    student@fateh.example / {DEV_PASSWORDS['student']}")
+                print(f"  student    student@pravas.example / {DEV_PASSWORDS['student']}")
     finally:
         await database.disconnect()
 

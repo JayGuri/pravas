@@ -264,7 +264,7 @@ def next_steps(profile: dict, has_appointment: bool) -> list[dict]:
         add(
             "book",
             "Book a free counselling session",
-            "A Fateh counsellor will review your shortlist and plan applications with you."
+            "A Pravas counsellor will review your shortlist and plan applications with you."
             + (" Your intake is close, so it's worth doing this week." if urgent else ""),
             "high" if urgent else "medium",
             "Pick a slot",

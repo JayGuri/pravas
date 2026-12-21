@@ -1,7 +1,7 @@
 [project]
-name = "fateh-ai-backend"
+name = "pravas-backend"
 version = "3.0.0"
-description = "Fateh AI — AI counselling platform backend (FastAPI + MongoDB)"
+description = "Pravas — AI study-abroad counselling backend (FastAPI + MongoDB)"
 requires-python = ">=3.11"
 dependencies = [
   "fastapi>=0.115,<1",

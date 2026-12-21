@@ -1,6 +1,6 @@
 """Explainable lead scoring: Intent (40) + Financial (30) + Timeline (30) = 100.
 
-Hot ≥ 70, Warm 40–69, Cold < 40 (the Fateh problem statement's tiers). Every point awarded carries a
+Hot ≥ 70, Warm 40–69, Cold < 40 (the original problem statement's tiers). Every point awarded carries a
 human-readable reason so counsellors can see *why* a lead is hot, and the rubric is unit-tested.
 """
 

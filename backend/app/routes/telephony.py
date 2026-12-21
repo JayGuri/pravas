@@ -24,7 +24,7 @@ from app.db import get_db
 router = APIRouter(tags=["telephony"])
 
 LANG_BY_DIGIT = {"1": "en-IN", "2": "hi-IN", "3": "mr-IN"}
-MENU = "Welcome to Fateh Education. For English, press 1. Hindi ke liye, 2 dabaiye. Marathi sathi, 3 daba."
+MENU = "Welcome to Pravas. For English, press 1. Hindi ke liye, 2 dabaiye. Marathi sathi, 3 daba."
 REPROMPT = {
     "en-IN": "Sorry, I didn't catch that. Could you say it again?",
     "hi-IN": "Maaf kijiye, main sun nahi paayi. Kya aap phir se bol sakte hain?",
@@ -36,9 +36,9 @@ HOLDING = {
     "mr-IN": "Ek kshan, mi tapasun sangte.",
 }
 GOODBYE = {
-    "en-IN": "Thank you for calling Fateh Education. A counsellor will follow up with you soon. Goodbye!",
-    "hi-IN": "Fateh Education ko call karne ke liye dhanyavaad. Hamare counsellor jald hi aapse sampark karenge.",
-    "mr-IN": "Fateh Education la call kelyabaddal dhanyavaad. Aamche counsellor lavkarach samparka kartil.",
+    "en-IN": "Thank you for calling Pravas. A counsellor will follow up with you soon. Goodbye!",
+    "hi-IN": "Pravas ko call karne ke liye dhanyavaad. Hamare counsellor jald hi aapse sampark karenge.",
+    "mr-IN": "Pravas la call kelyabaddal dhanyavaad. Aamche counsellor lavkarach samparka kartil.",
 }
 _BYE = re.compile(
     r"\b(bye|goodbye|that's all|thats all|nothing else|no thanks|bas itna|bas|rakhti|rakhta|thank you bye)\b", re.I

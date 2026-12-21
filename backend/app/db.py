@@ -17,7 +17,7 @@ _db: AsyncDatabase | None = None
 
 
 def _db_name(uri: str) -> str:
-    return urlparse(uri).path.strip("/") or "fateh"
+    return urlparse(uri).path.strip("/") or "pravas"
 
 
 async def connect(uri: str | None = None) -> AsyncDatabase:

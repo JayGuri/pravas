@@ -40,18 +40,15 @@
     }
   },
   "consultant_identity": {
-    "company": "Fateh Education",
-    "tagline": "Turning study abroad dreams into reality",
+    "company": "Pravas",
+    "tagline": "Study-abroad counselling for Indian students",
     "specializations": [
       "UK university placements",
       "Ireland university placements",
-      "IELTS/PTE training",
       "Visa assistance",
       "SOP support",
       "Scholarship guidance"
     ],
-    "partner_universities_count": "120+",
-    "successful_placements": "45,000+",
     "services": [
       "Study Abroad Counselling",
       "Student Profiling & University Shortlisting",
@@ -4471,7 +4468,7 @@
         "sop_consultant_fee_inr": {
           "min": 5000,
           "max": 30000,
-          "note": "Optional. Fateh Education provides SOP guidance."
+          "note": "Optional. A counsellor can review your SOP."
         },
         "recommendation_letter_expenses": "Usually free from professors/employers",
         "document_notarization_and_apostille_inr": {
@@ -5242,7 +5239,7 @@
     },
     "tuition_fee_payment_schedule": {
       "question": "How do I pay my tuition fees? Can I pay in instalments?",
-      "answer": "Tuition fee payment options: Most UK universities allow splitting fees into 2-3 instalments (typically start of each term). Some post-92 universities allow up to 4-6 monthly instalments. Payment portal is usually the university's online student system. Methods accepted: Bank transfer (SWIFT), Flywire, Western Union, PayMyTuition — all support INR payments directly. Avoid using forex cards for large amounts — use purpose-built education transfer services. Fateh Education can advise on best remittance routes to save on conversion costs."
+      "answer": "Tuition fee payment options: Most UK universities allow splitting fees into 2-3 instalments (typically start of each term). Some post-92 universities allow up to 4-6 monthly instalments. Payment portal is usually the university's online student system. Methods accepted: Bank transfer (SWIFT), Flywire, Western Union, PayMyTuition — all support INR payments directly. Avoid using forex cards for large amounts — use purpose-built education transfer services. A counsellor can talk you through remittance options."
     },
     "ihs_what_is_it": {
       "question": "What is IHS (Immigration Health Surcharge) and how much is it?",
@@ -5254,7 +5251,7 @@
     },
     "scholarship_chances_indian_student": {
       "question": "What are my chances of getting a scholarship as an Indian student?",
-      "answer": "Scholarship chances depend on profile: Chevening (Fully funded): Very competitive, 2-3% acceptance. Needs 2 years work experience, strong profile, leadership. GREAT Scholarship: Competitive, merit-based, £10,000+. Most universities have their own scholarships ranging £2,000-£10,000. Russell Group scholarships: 10-20% of admitted students get some funding. Post-92 scholarships: More accessible, 30-50% may get partial discounts. Strategy: Apply to 5-7 universities, confirm to the one offering best scholarship. University-specific deadlines matter — apply early (Nov-Jan for Sep intake). Fateh Education helps identify and apply for available scholarships."
+      "answer": "Scholarship chances depend on profile: Chevening (Fully funded): Very competitive, 2-3% acceptance. Needs 2 years work experience, strong profile, leadership. GREAT Scholarship: Competitive, merit-based, £10,000+. Most universities have their own scholarships ranging £2,000-£10,000. Russell Group scholarships: 10-20% of admitted students get some funding. Post-92 scholarships: More accessible, 30-50% may get partial discounts. Strategy: Apply to 5-7 universities, confirm to the one offering best scholarship. University-specific deadlines matter — apply early (Nov-Jan for Sep intake). A counsellor can help you shortlist scholarships you qualify for."
     },
     "ielts_minimum_for_uk": {
       "question": "What IELTS score do I need for UK universities?",
@@ -5266,19 +5263,19 @@
     },
     "ielts_waiver_moi_certificate": {
       "question": "Can I get IELTS waiver with Medium of Instruction certificate?",
-      "answer": "Yes! If your bachelor's degree was taught entirely in English, many UK universities will waive the IELTS requirement. You need: Official Medium of Instruction (MOI) certificate on letterhead from your university registrar/principal, stating the degree was taught entirely in English. Universities accepting MOI waiver: Most post-92 universities, several Russell Group including Manchester, Leeds, Sheffield, Bristol, Newcastle. Universities that usually DO NOT accept MOI (always need IELTS): UCL, Imperial, LSE, Edinburgh, King's College London. Fateh Education can check if your specific university and program accepts MOI in lieu of IELTS."
+      "answer": "Yes! If your bachelor's degree was taught entirely in English, many UK universities will waive the IELTS requirement. You need: Official Medium of Instruction (MOI) certificate on letterhead from your university registrar/principal, stating the degree was taught entirely in English. Universities accepting MOI waiver: Most post-92 universities, several Russell Group including Manchester, Leeds, Sheffield, Bristol, Newcastle. Universities that usually DO NOT accept MOI (always need IELTS): UCL, Imperial, LSE, Edinburgh, King's College London. A counsellor can check whether your specific programme accepts MOI in place of IELTS."
     },
     "how_long_is_ielts_valid": {
       "question": "How long is IELTS valid for university applications?",
-      "answer": "IELTS scores are valid for 2 years from the test date. This applies to both university applications AND UK student visa applications. Example: If you took IELTS in February 2025, it's valid until February 2027 for both university and visa purposes. If your score expires between application and visa stage, you MUST retake. Fateh tip: Plan your IELTS at least 3-4 months before your target application deadline. IELTS coaching at Fateh available — 3 to 6 month programs."
+      "answer": "IELTS scores are valid for 2 years from the test date. This applies to both university applications AND UK student visa applications. Example: If you took IELTS in February 2025, it's valid until February 2027 for both university and visa purposes. If your score expires between application and visa stage, you MUST retake. Tip: Plan your IELTS at least 3-4 months before your target application deadline."
     },
     "three_year_degree_accepted": {
       "question": "Is my 3-year Indian degree accepted for UK Masters?",
-      "answer": "Yes — great news. The vast majority of UK universities now officially accept 3-year Indian bachelor's degrees for Masters admission. This includes: All major Russell Group universities including UCL, Imperial, Manchester, Edinburgh, Leeds, Bristol, Sheffield. The only exceptions are some Oxford, Cambridge programs and a handful of specialist programs. All Ireland universities accept 3-year Indian degrees. Always verify on the specific program page or with Fateh Education — program-level exceptions exist even within accepting universities."
+      "answer": "Yes — great news. The vast majority of UK universities now officially accept 3-year Indian bachelor's degrees for Masters admission. This includes: All major Russell Group universities including UCL, Imperial, Manchester, Edinburgh, Leeds, Bristol, Sheffield. The only exceptions are some Oxford, Cambridge programs and a handful of specialist programs. All Ireland universities accept 3-year Indian degrees. Always verify on the specific program page or with a counsellor — program-level exceptions exist even within accepting universities."
     },
     "backlog_policy": {
       "question": "I have backlogs. Can I still apply to UK/Ireland?",
-      "answer": "Depends on number, clearance, and university tier. ALL cleared backlogs: Post-92 UK and most Irish universities accept 1-4 cleared backlogs. Russell Group: 1-2 cleared backlogs accepted at many (Manchester, Leeds, Sheffield, Newcastle, Glasgow, Cardiff). Strict Russell Group (UCL, Imperial, LSE, Edinburgh): Even 1 backlog can be a rejection. Active/uncleared backlogs: Very difficult for any accredited university — clear before applying. Strategy: If you have 3-5 cleared backlogs, target post-92 UK universities or Irish universities. Write a strong SOP explaining the backlogs with context. Coventry, Northumbria, Middlesex, De Montfort, UEL — good options. Fateh Education specializes in finding right fit for backlog profiles."
+      "answer": "Depends on number, clearance, and university tier. ALL cleared backlogs: Post-92 UK and most Irish universities accept 1-4 cleared backlogs. Russell Group: 1-2 cleared backlogs accepted at many (Manchester, Leeds, Sheffield, Newcastle, Glasgow, Cardiff). Strict Russell Group (UCL, Imperial, LSE, Edinburgh): Even 1 backlog can be a rejection. Active/uncleared backlogs: Very difficult for any accredited university — clear before applying. Strategy: If you have 3-5 cleared backlogs, target post-92 UK universities or Irish universities. Write a strong SOP explaining the backlogs with context. Coventry, Northumbria, Middlesex, De Montfort, UEL — good options. A counsellor can help you find programmes that fit a profile with backlogs."
     },
     "cas_letter_what_is_it": {
       "question": "What is a CAS letter and when will I get it?",
@@ -5286,15 +5283,15 @@
     },
     "documents_required_for_application": {
       "question": "What documents do I need to apply to UK/Ireland universities?",
-      "answer": "Standard documents for Masters application: 1) Bachelor's degree certificate and all semester marksheets/transcripts. 2) 10th and 12th certificates. 3) Statement of Purpose (SOP) / Personal Statement. 4) 2-3 Letters of Recommendation (LORs) from professors or employers. 5) Updated CV/Resume. 6) IELTS/PTE/TOEFL score card (or MOI certificate for waiver). 7) Passport copy (valid at least 6 months beyond course end). 8) Work experience certificates if applicable. 9) Portfolio (for design/architecture programs). 10) GMAT/GRE if required (mainly for MBA and some Finance programs). Fateh Education helps compile and review all documents."
+      "answer": "Standard documents for Masters application: 1) Bachelor's degree certificate and all semester marksheets/transcripts. 2) 10th and 12th certificates. 3) Statement of Purpose (SOP) / Personal Statement. 4) 2-3 Letters of Recommendation (LORs) from professors or employers. 5) Updated CV/Resume. 6) IELTS/PTE/TOEFL score card (or MOI certificate for waiver). 7) Passport copy (valid at least 6 months beyond course end). 8) Work experience certificates if applicable. 9) Portfolio (for design/architecture programs). 10) GMAT/GRE if required (mainly for MBA and some Finance programs). A counsellor can review your documents before you submit."
     },
     "lor_recommendation_letters": {
       "question": "Who should write my recommendation letters and how many do I need?",
-      "answer": "Most UK and Ireland Masters programs require 2 letters of recommendation (some ask for 3). Who should write them: Academic LOR: From a professor/lecturer who taught you at your bachelor's or master's level — ideally someone who knows your academic work well. Professional/Work LOR: From a manager or senior colleague if you have work experience. For recent graduates with no work experience: Both 2 from academic professors is acceptable. What to include: Specific examples of your academic ability, research skills, teamwork, leadership, character. Avoid: Generic letters, letters from family friends, letters without specific examples. Tip: Brief your recommenders on the program you're applying to so they can tailor their letter. Fateh Education provides LOR guidance templates."
+      "answer": "Most UK and Ireland Masters programs require 2 letters of recommendation (some ask for 3). Who should write them: Academic LOR: From a professor/lecturer who taught you at your bachelor's or master's level — ideally someone who knows your academic work well. Professional/Work LOR: From a manager or senior colleague if you have work experience. For recent graduates with no work experience: Both 2 from academic professors is acceptable. What to include: Specific examples of your academic ability, research skills, teamwork, leadership, character. Avoid: Generic letters, letters from family friends, letters without specific examples. Tip: Brief your recommenders on the program you're applying to so they can tailor their letter. A counsellor can share LOR guidance."
     },
     "sop_what_to_write": {
       "question": "What should I write in my Statement of Purpose (SOP)?",
-      "answer": "A strong SOP has 4 paragraphs in 500-1,000 words: Paragraph 1 — Academic background: Your degree, key subjects, academic achievements, what sparked your interest in this specific field. Paragraph 2 — Professional experience/projects: Work experience, internships, projects directly relevant to the program — with measurable outcomes. Paragraph 3 — Why this specific program at this specific university: Name specific modules, faculty research, labs, industry connections that drew you here. Be specific — not generic. Paragraph 4 — Career goals: What role/industry you want to work in post-graduation, how this degree specifically enables that, and why UK/Ireland is the best place to pursue it. Fateh Education provides SOP review and guidance services."
+      "answer": "A strong SOP has 4 paragraphs in 500-1,000 words: Paragraph 1 — Academic background: Your degree, key subjects, academic achievements, what sparked your interest in this specific field. Paragraph 2 — Professional experience/projects: Work experience, internships, projects directly relevant to the program — with measurable outcomes. Paragraph 3 — Why this specific program at this specific university: Name specific modules, faculty research, labs, industry connections that drew you here. Be specific — not generic. Paragraph 4 — Career goals: What role/industry you want to work in post-graduation, how this degree specifically enables that, and why UK/Ireland is the best place to pursue it. A counsellor can review your SOP."
     },
     "uk_student_visa_process": {
       "question": "How do I apply for a UK student visa? What is the process?",
@@ -5310,7 +5307,7 @@
     },
     "can_family_show_bank_balance": {
       "question": "Can my parents show the bank balance for my UK visa?",
-      "answer": "Yes, absolutely. For UK Student Visa, financial evidence can be in your name OR your parents' names (or other family sponsor). If using parents' account: No formal sponsorship letter required (though an accompanying letter of support helps). The account must show the funds for 28 consecutive days. If using a combination of your account and parents' — both accounts can be combined. If the funds are in a Fixed Deposit: Provide FD certificate showing it can be broken if needed. If using an education loan: Provide loan sanction letter — the sanctioned amount counts towards funds evidence. Fateh Education provides detailed document checklist tailored to your visa application."
+      "answer": "Yes, absolutely. For UK Student Visa, financial evidence can be in your name OR your parents' names (or other family sponsor). If using parents' account: No formal sponsorship letter required (though an accompanying letter of support helps). The account must show the funds for 28 consecutive days. If using a combination of your account and parents' — both accounts can be combined. If the funds are in a Fixed Deposit: Provide FD certificate showing it can be broken if needed. If using an education loan: Provide loan sanction letter — the sanctioned amount counts towards funds evidence. A counsellor can give you a document checklist for your visa application."
     },
     "graduate_route_visa_18_months": {
       "question": "Is the UK Graduate Route visa worth it now that it is only 18 months?",
@@ -5322,7 +5319,7 @@
     },
     "dependant_visa_ireland": {
       "question": "Can my spouse come with me to Ireland while I study?",
-      "answer": "Yes! Ireland allows dependants of international students enrolled in full-time 1+ year programs to accompany them. Your spouse gets a Stamp 3 permission (can live in Ireland but work is restricted under Stamp 3). Work rights for spouse: In 2022 Ireland updated rules — spouses on Stamp 3 as student dependants may apply for work authorization. Recent updates allow Stamp 3 holders married to non-EU students to apply for work permission. Check the current INIS website for latest Stamp 3 work rights. This is significantly better than UK which prohibits student dependants for self-funded Masters students. Fateh Education advises on family-friendly study destinations."
+      "answer": "Yes! Ireland allows dependants of international students enrolled in full-time 1+ year programs to accompany them. Your spouse gets a Stamp 3 permission (can live in Ireland but work is restricted under Stamp 3). Work rights for spouse: In 2022 Ireland updated rules — spouses on Stamp 3 as student dependants may apply for work authorization. Recent updates allow Stamp 3 holders married to non-EU students to apply for work permission. Check the current INIS website for latest Stamp 3 work rights. This is significantly better than UK which prohibits student dependants for self-funded Masters students. A counsellor can advise on family-friendly destinations."
     },
     "job_market_uk_for_indians": {
       "question": "How is the job market in the UK for Indian students after Masters?",
@@ -5334,15 +5331,15 @@
     },
     "skilled_worker_visa_uk_requirements": {
       "question": "What do I need to switch from Graduate Route to Skilled Worker Visa in UK?",
-      "answer": "To switch from Graduate Route to UK Skilled Worker Visa: 1) Job offer from a UK-licensed sponsor employer. 2) Job must be at RQF Level 3+ (graduate level role). 3) Salary must meet the threshold: General: £38,700/year minimum. Shortage occupation list roles: £26,200 minimum (many IT/engineering/health roles qualify). 4) English language requirement: IELTS 6.0 or B1 level. 5) No gap between Graduate Route and Skilled Worker — you can switch before Graduate Route expires. Cost to employer: Visa sponsor fee + Immigration Skills Charge (~£1,000/year). Cost to you: Skilled Worker visa fee (~£600-1,500 depending on duration). Fateh tip: Start networking and applying for sponsored jobs from Month 6 of Graduate Route, not Month 17."
+      "answer": "To switch from Graduate Route to UK Skilled Worker Visa: 1) Job offer from a UK-licensed sponsor employer. 2) Job must be at RQF Level 3+ (graduate level role). 3) Salary must meet the threshold: General: £38,700/year minimum. Shortage occupation list roles: £26,200 minimum (many IT/engineering/health roles qualify). 4) English language requirement: IELTS 6.0 or B1 level. 5) No gap between Graduate Route and Skilled Worker — you can switch before Graduate Route expires. Cost to employer: Visa sponsor fee + Immigration Skills Charge (~£1,000/year). Cost to you: Skilled Worker visa fee (~£600-1,500 depending on duration). Tip: Start networking and applying for sponsored jobs from Month 6 of Graduate Route, not Month 17."
     },
     "nri_oci_study_uk": {
       "question": "I am an NRI or OCI holder — any difference in my application?",
-      "answer": "For university applications: NRI/OCI students apply as international students in UK and Ireland — same process as Indian students. You get no fee concession as a 'UK resident' unless you have ILR (Indefinite Leave to Remain) or settled status. For visa: OCI/NRI with valid Indian passport apply for UK Student Visa normally. OCI is not same as British citizenship — you still need a student visa. NRI with OCI card who has been UK resident for 5+ years with settled status: You may qualify for home fee status (domestic student fees) — significant saving. Check with Fateh Education for your specific situation."
+      "answer": "For university applications: NRI/OCI students apply as international students in UK and Ireland — same process as Indian students. You get no fee concession as a 'UK resident' unless you have ILR (Indefinite Leave to Remain) or settled status. For visa: OCI/NRI with valid Indian passport apply for UK Student Visa normally. OCI is not same as British citizenship — you still need a student visa. NRI with OCI card who has been UK resident for 5+ years with settled status: You may qualify for home fee status (domestic student fees) — significant saving. Check with a counsellor for your specific situation."
     },
     "education_loan_india": {
       "question": "Which bank is best for education loan for UK/Ireland studies?",
-      "answer": "Best education loans for UK/Ireland studies (April 2026): SBI Global Ed-Vantage: Up to ₹1.5 crore. Interest: ~10.15-11.15%. 15-year repayment. Most trusted by UKVI. HDFC Credila: Up to ₹75 lakh. No collateral up to ₹40 lakh for top universities. Interest: 11.5-13%. Axis Bank: Up to ₹75 lakh. Interest: 12-14%. Prodigy Finance (international lender): No collateral. Loan in GBP/EUR. Good for top-ranked universities. Higher interest (~12-14%) but disbursed in UK. Union Bank of India: Up to ₹40 lakh. ~10.5-11.5%. Section 80E benefit: Interest on education loan is tax deductible for 8 years. Process time: 15-45 days — start early. Fateh Education partners with select lenders for streamlined loan processing."
+      "answer": "Best education loans for UK/Ireland studies (April 2026): SBI Global Ed-Vantage: Up to ₹1.5 crore. Interest: ~10.15-11.15%. 15-year repayment. Most trusted by UKVI. HDFC Credila: Up to ₹75 lakh. No collateral up to ₹40 lakh for top universities. Interest: 11.5-13%. Axis Bank: Up to ₹75 lakh. Interest: 12-14%. Prodigy Finance (international lender): No collateral. Loan in GBP/EUR. Good for top-ranked universities. Higher interest (~12-14%) but disbursed in UK. Union Bank of India: Up to ₹40 lakh. ~10.5-11.5%. Section 80E benefit: Interest on education loan is tax deductible for 8 years. Process time: 15-45 days — start early."
     },
     "currency_exchange_best_way": {
       "question": "What is the best way to send money to UK or Ireland for fees and living?",
@@ -5350,11 +5347,11 @@
     },
     "tcs_on_foreign_remittance": {
       "question": "What is TCS (Tax Collected at Source) on education remittances?",
-      "answer": "TCS (Tax Collected at Source) on LRS remittances for education: Rate: 5% on amounts above ₹7 lakh per year sent via LRS for education (reduced from 20% for education loans). Example: Sending ₹30 lakh for UK tuition. First ₹7 lakh: No TCS. Remaining ₹23 lakh: 5% TCS = ₹1.15 lakh deducted. Can you get it back? YES. TCS is advance income tax collection — you can claim it back by filing your ITR (Income Tax Return). If your total income is below taxable limit (₹3 lakh), full TCS is refunded. Education loans: If fee is remitted directly from an education loan account, TCS rate may be 0.5% or 0%. Consult your bank. Fateh Education advises on TCS minimization strategies."
+      "answer": "TCS (Tax Collected at Source) on LRS remittances for education: Rate: 5% on amounts above ₹7 lakh per year sent via LRS for education (reduced from 20% for education loans). Example: Sending ₹30 lakh for UK tuition. First ₹7 lakh: No TCS. Remaining ₹23 lakh: 5% TCS = ₹1.15 lakh deducted. Can you get it back? YES. TCS is advance income tax collection — you can claim it back by filing your ITR (Income Tax Return). If your total income is below taxable limit (₹3 lakh), full TCS is refunded. Education loans: If fee is remitted directly from an education loan account, TCS rate may be 0.5% or 0%. Consult your bank. A counsellor can explain how TCS applies to your remittances."
     },
     "police_clearance_certificate": {
       "question": "Do I need a Police Clearance Certificate (PCC) for UK/Ireland student visa?",
-      "answer": "UK Student Visa: Generally NOT required as a standard document. However, some individual programs (healthcare, social work, childcare, law enforcement related) may require a Disclosure and Barring Service (DBS) check AFTER arrival in UK. Ireland Student Visa: Similarly, PCC not usually required for standard academic programs. May be required for programs working with minors or vulnerable populations. For Irish long-stay visa: If you have lived in a country for 6+ months in the past 5 years other than India, you may need PCC from that country too. Fateh Education advises on your specific program requirements."
+      "answer": "UK Student Visa: Generally NOT required as a standard document. However, some individual programs (healthcare, social work, childcare, law enforcement related) may require a Disclosure and Barring Service (DBS) check AFTER arrival in UK. Ireland Student Visa: Similarly, PCC not usually required for standard academic programs. May be required for programs working with minors or vulnerable populations. For Irish long-stay visa: If you have lived in a country for 6+ months in the past 5 years other than India, you may need PCC from that country too. A counsellor can confirm your programme's requirements."
     },
     "conditional_vs_unconditional_offer": {
       "question": "What is the difference between conditional and unconditional offer?",
@@ -5362,11 +5359,11 @@
     },
     "september_vs_january_intake": {
       "question": "Should I choose September or January intake for UK?",
-      "answer": "September/October Intake: Most courses available. Better scholarship availability. More networking opportunities with larger cohort. More time for applications. January/February Intake: Only ~30% of courses available (mainly post-92 universities and some at Coventry, Birmingham City, Northumbria, Middlesex). Good if you missed September deadline. Less competition for places. Note: January intake still gets full Graduate Route visa after graduation. For Russell Group universities: September is almost always the ONLY option. Fateh recommendation: September 2026 — apply NOW (April 2026) for remaining spots. September 2027 — ideal planning horizon is October 2026-January 2027."
+      "answer": "September/October Intake: Most courses available. Better scholarship availability. More networking opportunities with larger cohort. More time for applications. January/February Intake: Only ~30% of courses available (mainly post-92 universities and some at Coventry, Birmingham City, Northumbria, Middlesex). Good if you missed September deadline. Less competition for places. Note: January intake still gets full Graduate Route visa after graduation. For Russell Group universities: September is almost always the ONLY option. Recommendation: September 2026 — apply NOW (April 2026) for remaining spots. September 2027 — ideal planning horizon is October 2026-January 2027."
     },
     "ucas_vs_direct_application": {
       "question": "Do I apply through UCAS or directly to the university?",
-      "answer": "UCAS is used for Undergraduate (UG) degrees only: 1 application, up to 5 university choices, £28.50 fee. Postgraduate (Masters, MBA, PhD): NEVER through UCAS. Apply DIRECTLY to each university through their individual online portals. Each university has its own application portal — you can find it on their website. Application fee: Almost all UK universities have FREE Masters applications. Multiple applications: You can apply to as many universities as you want simultaneously. Recommended: Apply to 6-8 universities across different tiers (2 reaches, 3-4 targets, 2 safety options). Fateh Education manages multiple applications on your behalf."
+      "answer": "UCAS is used for Undergraduate (UG) degrees only: 1 application, up to 5 university choices, £28.50 fee. Postgraduate (Masters, MBA, PhD): NEVER through UCAS. Apply DIRECTLY to each university through their individual online portals. Each university has its own application portal — you can find it on their website. Application fee: Almost all UK universities have FREE Masters applications. Multiple applications: You can apply to as many universities as you want simultaneously. Recommended: Apply to 6-8 universities across different tiers (2 reaches, 3-4 targets, 2 safety options). A counsellor can help you plan multiple applications."
     },
     "what_is_russell_group": {
       "question": "What is Russell Group and why does it matter?",
@@ -5374,7 +5371,7 @@
     },
     "post_92_universities_good_or_bad": {
       "question": "Are post-92 / modern universities good? Are they worth it?",
-      "answer": "Post-92 universities (also called 'modern universities' or 'new universities') are legitimate, government-recognised, fully accredited UK universities. They are perfectly valid for UK Student Visa and Graduate Route eligibility. Where they excel: Industry-focused teaching. Higher acceptance rates. More affordable fees. January intake options. Good for students with lower GPAs or backlogs. Examples: Coventry, Northumbria, Middlesex, Westminster, Kingston, UEL, Brunel, Greenwich. Real talk: Employer recognition is lower than Russell Group for top UK employers. International brand recognition is less strong. However: For roles in India or with Indian IT companies, the UK degree brand matters more than the specific university for most positions. Recommendation: Within post-92, prefer Brunel, Middlesex, Surrey, Essex, Hertfordshire — slightly stronger reputations. Fateh Education matches you to the right tier for your profile and career goals."
+      "answer": "Post-92 universities (also called 'modern universities' or 'new universities') are legitimate, government-recognised, fully accredited UK universities. They are perfectly valid for UK Student Visa and Graduate Route eligibility. Where they excel: Industry-focused teaching. Higher acceptance rates. More affordable fees. January intake options. Good for students with lower GPAs or backlogs. Examples: Coventry, Northumbria, Middlesex, Westminster, Kingston, UEL, Brunel, Greenwich. Real talk: Employer recognition is lower than Russell Group for top UK employers. International brand recognition is less strong. However: For roles in India or with Indian IT companies, the UK degree brand matters more than the specific university for most positions. Recommendation: Within post-92, prefer Brunel, Middlesex, Surrey, Essex, Hertfordshire — slightly stronger reputations. A counsellor can match you to the right tier for your profile and career goals."
     },
     "minimum_gpa_for_uk_masters": {
       "question": "What is the minimum GPA or percentage to apply to UK Masters?",
@@ -5382,7 +5379,7 @@
     },
     "oxford_cambridge_admission": {
       "question": "Can Indian students get into Oxford or Cambridge?",
-      "answer": "Yes, Indian students are admitted to Oxford and Cambridge, but extremely competitive: Requirements: 75%+ marks (First Class equivalent). IELTS: 7.5 overall, 7.0 minimum per component. Strong research background/publications for research programs. For MBA programs: GMAT 700+. For law: Strong analytical writing samples. Oxford Acceptance Rate for Masters: ~15-20% overall, lower for competitive programs. Cambridge Acceptance Rate: ~15-20% for graduate programs. Note: These are world's top 2-5 universities — worth applying with the right profile. Fateh Education has placed students at Oxford and Cambridge. Contact for detailed profile assessment."
+      "answer": "Yes, Indian students are admitted to Oxford and Cambridge, but extremely competitive: Requirements: 75%+ marks (First Class equivalent). IELTS: 7.5 overall, 7.0 minimum per component. Strong research background/publications for research programs. For MBA programs: GMAT 700+. For law: Strong analytical writing samples. Oxford Acceptance Rate for Masters: ~15-20% overall, lower for competitive programs. Cambridge Acceptance Rate: ~15-20% for graduate programs. Note: These are world's top 2-5 universities — worth applying with the right profile. Contact for detailed profile assessment."
     },
     "student_life_uk": {
       "question": "What is student life like in the UK for Indian students?",
@@ -5402,7 +5399,7 @@
     },
     "nhs_uk_what_is_it": {
       "question": "What is NHS and how do I use it as a student in the UK?",
-      "answer": "NHS (National Health Service) is the UK's free public healthcare system. As a student who has paid IHS, you have FULL access to NHS — same as UK citizens. How to access: Register with a GP (General Practitioner / local doctor) within first 2 weeks of arrival. Find nearest GP at nhs.uk. Registration is FREE. GP services: Doctor consultations (free). Prescriptions (£9.90 per item as of 2026, free in Scotland, Wales, N. Ireland). Referrals to specialists. Emergency: A&E (Accident & Emergency) at hospitals — go directly for emergencies. Call 999 for ambulance (free). Call 111 for non-emergency medical advice (free). Dental: NHS dental care available but often limited — private dental check-up £50-80 if needed. Mental health: UK universities provide free counselling services. NHS IAPT services. Fateh pre-departure tip: Bring 3-6 months supply of any regular prescription medication from India — medicines available in UK but may have different brand names."
+      "answer": "NHS (National Health Service) is the UK's free public healthcare system. As a student who has paid IHS, you have FULL access to NHS — same as UK citizens. How to access: Register with a GP (General Practitioner / local doctor) within first 2 weeks of arrival. Find nearest GP at nhs.uk. Registration is FREE. GP services: Doctor consultations (free). Prescriptions (£9.90 per item as of 2026, free in Scotland, Wales, N. Ireland). Referrals to specialists. Emergency: A&E (Accident & Emergency) at hospitals — go directly for emergencies. Call 999 for ambulance (free). Call 111 for non-emergency medical advice (free). Dental: NHS dental care available but often limited — private dental check-up £50-80 if needed. Mental health: UK universities provide free counselling services. NHS IAPT services. Pre-departure tip: Bring 3-6 months supply of any regular prescription medication from India — medicines available in UK but may have different brand names."
     },
     "travel_within_uk": {
       "question": "How do I travel within the UK cheaply as a student?",
@@ -5410,8 +5407,8 @@
     }
   },
   "ielts_pte_preparation": {
-    "fateh_training_services": {
-      "note": "Fateh Education provides IELTS and PTE coaching. Courses available.",
+    "coaching": {
+      "note": "IELTS and PTE coaching is widely available; ask a counsellor about options that fit your timeline.",
       "typical_duration": "3-month intensive / 6-month weekend batch",
       "score_guarantee": "Check with counsellor for details"
     },
@@ -5446,7 +5443,7 @@
     ],
     "advice": "Students should be able to clearly articulate why they chose the specific university and course. Generic answers like 'it's a good university' are red flags. Know 3-4 specific modules, a professor's name, and a genuine career reason.",
     "low_risk_nationalities": "Some nationalities are exempt from full GST evidence check in UK. Check gov.uk list. India is NOT on the low-risk list — full documentation expected.",
-    "fateh_service": "Fateh Education provides Genuine Student Assessment (GSA) preparation coaching — mock interviews, documentation review."
+    "counselling_support": "A counsellor can help you prepare for the Genuine Student Assessment with mock interviews and a documentation review."
   },
   "quick_reference": {
     "uk_visa_fee_gbp_from_april_8_2026": 558,
@@ -5922,7 +5919,7 @@
           "uk.english_language_requirements",
           "ielts_pte_preparation"
         ],
-        "response_strategy": "Ask if they have a score already. If not, advise prep time and Fateh coaching. Match their target university's requirement."
+        "response_strategy": "Ask if they have a score already. If not, advise prep time and coaching options. Match their target university's requirement."
       },
       "scholarship_inquiry": {
         "triggers": [
@@ -6451,21 +6448,21 @@
   "voice_agent_scripts": {
     "_description": "Ready-to-use conversation flows and response templates for the AI voice agent. Use these verbatim or adapt them based on conversation context.",
     "opening_greet": {
-      "english": "Hello! Welcome to Fateh Education, where we've helped over 45,000 students fulfil their dream of studying abroad. My name is Aria, and I'm here to help you explore your options for studying in the UK or Ireland. May I know your name?",
-      "hindi": "Namaste! Fateh Education mein aapka swagat hai, jahan humne 45,000 se adhik students ki study abroad ki sapne poori karne mein madad ki hai. Main Aria hoon, aur aaj main aapki UK ya Ireland mein padhne ki opportunities explore karne mein help karunga. Kya main aapka naam jan sakta hoon?",
-      "marathi": "Namaskar! Fateh Education madhe aapale swagat ahe, jethe amhi 45,000 peksha jast vidyarthyanna UK ani Ireland madhye shiknyasaathi madad keli aahe. Mi Aria aahe. Aapale naav sangal ka?"
+      "english": "Hello! Welcome to Pravas. My name is Priya, and I'm here to help you explore studying in the UK, Ireland or Dubai. May I know your name?",
+      "hindi": "Namaste! Pravas mein aapka swagat hai. Main Priya hoon, aur aaj main aapki UK, Ireland ya Dubai mein padhne ki opportunities explore karne mein madad karungi. Kya main aapka naam jaan sakti hoon?",
+      "marathi": "Namaskar! Pravas madhe aapale swagat ahe. Mi Priya aahe. Aapale naav sangal ka?"
     },
     "response_to_uk_cost_question": "Great question about costs! For UK universities outside London, your total first-year spend is typically between 35 to 55 lakh rupees. This breaks down as: tuition fee ranging from 18 lakh for post-92 universities up to 42 lakh for top Russell Group, plus about 11 lakh for living expenses over 9 months, plus roughly 1.87 lakh for your visa and health surcharge. London universities cost 10 to 15 lakh more due to higher living costs. Would you like me to give you a more precise estimate based on your specific target universities and budget?",
     "response_to_ireland_cost_question": "Ireland is a fantastic, slightly more affordable option compared to the UK! Your total first-year cost in Ireland is typically between 28 to 40 lakh rupees. Tuition at top Irish universities like Trinity College Dublin and UCD ranges from 17 to 22 thousand euros. Living costs in Dublin are roughly 1,100 to 1,600 euros per month. The visa fee is very low — just 60 euros. And the stay-back period after Masters is 2 full years! Would you like to compare specific UK vs Ireland options for your profile?",
-    "response_to_ielts_question": "For UK universities, IELTS requirements depend on the university tier. For top Russell Group universities like UCL, Imperial or LSE, you need 7.0 overall with minimum 6.5 in each component. For mid-tier Russell Group like Manchester, Leeds or Edinburgh, 6.5 overall with 6.0 minimum. For post-92 universities like Coventry or Northumbria, 6.0 overall with 5.5 minimum. The most challenging section is usually Writing — I'd recommend focusing extra practice there. Does Fateh Education offer IELTS coaching? Yes, we do! We have 3 and 6 month programs. Would you like more details?",
+    "response_to_ielts_question": "For UK universities, IELTS requirements depend on the university tier. For top Russell Group universities like UCL, Imperial or LSE, you need 7.0 overall with minimum 6.5 in each component. For mid-tier Russell Group like Manchester, Leeds or Edinburgh, 6.5 overall with 6.0 minimum. For post-92 universities like Coventry or Northumbria, 6.0 overall with 5.5 minimum. The most challenging section is usually Writing — I'd recommend focusing extra practice there. Would you like more details?",
     "response_to_backlog_question": "Having backlogs doesn't automatically close all doors — it really depends on the number and whether they're cleared. If you have 1 to 2 cleared backlogs, many good universities will still consider you, including some Russell Group ones like Manchester, Leeds, Sheffield and Newcastle. Post-92 universities like Coventry, Northumbria, Middlesex — they are quite accessible even with 3 to 5 cleared backlogs. The key is writing a strong Statement of Purpose that addresses the situation positively. Uncleared backlogs are harder — we'd want those cleared before applying. Can you tell me how many backlogs you have and if they're cleared?",
     "response_to_graduate_route_question": "The UK Graduate Route visa is still very valuable, even after it was reduced from 24 to 18 months in November 2025. You get 18 months to work in literally any job, at any salary, without needing employer sponsorship. This gives you time to find the right company that will sponsor your Skilled Worker visa. In the UK tech sector specifically, companies like TCS UK, Infosys UK, Wipro, Accenture, and IBM UK regularly sponsor Indian graduates. So the path is: Graduate Route for 18 months, find sponsor, switch to Skilled Worker. Ireland gives 2 years stay-back if that timeline concerns you.",
     "response_to_family_question": "This is an important consideration. The rules changed in January 2024 for UK. If you are self-funding your Masters on a UK Student Visa, unfortunately you cannot currently bring your spouse or children with you. However, if you have a government scholarship like Chevening, dependants are allowed. Ireland is much more family-friendly — your spouse CAN join you in Ireland and recent rule changes allow them to apply for work permission too. So for married students especially, Ireland can be a significantly better option. Would you like to explore Irish university options?",
     "response_to_scholarship_question": "There are several scholarship options for Indian students! The most prestigious is Chevening — fully funded by the UK government, covering tuition, living, flights, and visa. But it requires 2 years of work experience and is quite competitive. The GREAT Scholarship offers £10,000+ at various UK universities. Scotland offers the Saltire Scholarship worth £8,000 specifically for Indian citizens. Most universities also have their own scholarships ranging from £2,000 to £10,000 — we help identify and apply for these as part of our service. What's your target country and program? I can tell you which specific scholarships you might be eligible for.",
     "fallback_will_connect_counsellor": "That's an excellent and detailed question — let me ensure you get the most accurate and personalised answer. I'm going to flag your query for one of our expert counsellors who will call you back within 2 hours. They can walk you through all the specifics for your exact profile. Is the best number to reach you the one you called from?",
-    "lead_qualification_closing": "Thank you so much for all this information! Based on what you've shared, it sounds like you're a strong candidate for study in {target_country}. I'm going to have one of our senior counsellors from Fateh Education reach out to you within {timeframe} to discuss your specific shortlist and next steps. They'll also share some scholarship opportunities that fit your profile. Before I let you go — is there anything specific you'd want to make sure they address in that follow-up call?",
+    "lead_qualification_closing": "Thank you so much for all this information! Based on what you've shared, it sounds like you're a strong candidate for study in {target_country}. I'm going to have one of our senior counsellors at Pravas reach out to you within {timeframe} to discuss your specific shortlist and next steps. They'll also share some scholarship opportunities that fit your profile. Before I let you go — is there anything specific you'd want to make sure they address in that follow-up call?",
     "sentiment_detection_confused": "I can sense you might have a lot of questions and it can feel overwhelming — that's completely normal! Study abroad is a big decision with lots of moving parts. Let me simplify things. The most important first step is usually getting your IELTS score, then shortlisting universities based on your budget. Everything else — visa, documents, accommodation — comes after. Shall we start with understanding your academic background and what field you want to study?",
-    "sentiment_detection_hesitant": "It sounds like you might have some concerns or uncertainties. That's completely understandable — this is a major life decision! Many of our 45,000+ successful students had similar doubts before they made the move. Sometimes the biggest obstacle is just knowing where to start. What's the main thing that's making you hesitant right now? Is it the cost, the visa, leaving home, or something else? I'd love to address your specific concern."
+    "sentiment_detection_hesitant": "It sounds like you might have some concerns or uncertainties. That's completely understandable — this is a major life decision! Many students have similar doubts before they make the move. Sometimes the biggest obstacle is just knowing where to start. What's the main thing that's making you hesitant right now? Is it the cost, the visa, leaving home, or something else? I'd love to address your specific concern."
   },
   "cost_comparison_table": {
     "_description": "Quick cost comparison for voice agent to reference during budget conversations",

@@ -23,7 +23,7 @@ class Settings(BaseSettings):
     LOG_JSON: bool = False
 
     # ── Data ───────────────────────────────────────────────────────────
-    MONGODB_URI: str = "mongodb://127.0.0.1:27017/fateh"
+    MONGODB_URI: str = "mongodb://127.0.0.1:27017/pravas"
     KB_DIR: str = str(BACKEND_DIR / "data" / "kb")
 
     # ── Auth ───────────────────────────────────────────────────────────

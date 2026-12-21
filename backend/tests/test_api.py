@@ -42,7 +42,7 @@ async def test_signup_login_me_logout(client):
     )
     assert r.status_code == 201
     cookie = r.headers["set-cookie"]
-    assert "fateh_session=" in cookie and "HttpOnly" in cookie and "samesite=lax" in cookie.lower()
+    assert "pravas_session=" in cookie and "HttpOnly" in cookie and "samesite=lax" in cookie.lower()
     assert (await client.get("/api/auth/me")).json()["user"]["email"] == "riya@example.com"
 
     dup = await client.post(
@@ -115,17 +115,17 @@ async def test_validation_errors_name_fields(client):
 
 
 async def test_login_is_rate_limited_and_hides_which_part_was_wrong(client, db):
-    await make_user(db, "student", "x@fateh.example")
+    await make_user(db, "student", "x@pravas.example")
     for _ in range(10):
-        r = await client.post("/api/auth/login", json={"email": "x@fateh.example", "password": "wrong"})
+        r = await client.post("/api/auth/login", json={"email": "x@pravas.example", "password": "wrong"})
         assert r.status_code == 401 and r.json()["error"]["code"] == "invalid_credentials"
-    r = await client.post("/api/auth/login", json={"email": "x@fateh.example", "password": PASSWORD})
+    r = await client.post("/api/auth/login", json={"email": "x@pravas.example", "password": PASSWORD})
     assert r.status_code == 429 and r.headers.get("retry-after")
 
 
 async def test_deactivated_staff_cannot_sign_in(client, db):
-    await make_user(db, "counsellor", "gone@fateh.example", active=False)
-    r = await client.post("/api/auth/login", json={"email": "gone@fateh.example", "password": PASSWORD})
+    await make_user(db, "counsellor", "gone@pravas.example", active=False)
+    r = await client.post("/api/auth/login", json={"email": "gone@pravas.example", "password": PASSWORD})
     assert r.status_code == 401
 
 
@@ -205,7 +205,7 @@ async def test_chat_flow_extracts_answers_logs_gaps_and_briefs(client, student, 
 
 async def test_conversations_are_private(client, student, db):
     conv = (await client.post("/api/chat/conversations")).json()
-    other = await make_user(db, "student", "other@fateh.example")
+    other = await make_user(db, "student", "other@pravas.example")
     await login(client, other["email"])
     assert (await client.get(f"/api/me/conversations/{conv['id']}")).status_code == 404
     assert (await client.post(f"/api/chat/conversations/{conv['id']}/messages", json={"text": "hi"})).status_code == 404
@@ -283,7 +283,7 @@ async def test_booking_rules(client, student, counsellor):
 async def test_a_full_slot_is_unavailable_to_others(client, student, counsellor, db):
     slot = next_slot(hour=12)
     assert (await client.post("/api/appointments", json={"starts_at": slot.isoformat()})).status_code == 201
-    other = await make_user(db, "student", "late@fateh.example")
+    other = await make_user(db, "student", "late@pravas.example")
     await login(client, other["email"])
     r = await client.post("/api/appointments", json={"starts_at": slot.isoformat()})
     assert r.status_code == 409 and r.json()["error"]["code"] == "slot_taken"
@@ -361,10 +361,10 @@ async def test_whatsapp_without_credentials_is_recorded_as_skipped(staff_client,
 
     lead = new_lead(phone="+919800000001")
     lead["_id"] = (await db.leads.insert_one(lead)).inserted_id
-    r = await staff_client.post(f"/api/console/leads/{lead['_id']}/messages", json={"body": "Hello from Fateh"})
+    r = await staff_client.post(f"/api/console/leads/{lead['_id']}/messages", json={"body": "Hello from Pravas"})
     assert r.status_code == 201 and r.json()["status"] == "skipped"
     assert (await db.leads.find_one({"_id": lead["_id"]}))["status"] == "new"  # not "contacted": nothing was sent
-    assert (await staff_client.get("/api/console/messages")).json()["items"][0]["body"] == "Hello from Fateh"
+    assert (await staff_client.get("/api/console/messages")).json()["items"][0]["body"] == "Hello from Pravas"
 
 
 async def test_answering_a_gap_teaches_priya(client, student, staff_client):
@@ -399,7 +399,7 @@ async def test_answering_a_gap_teaches_priya(client, student, staff_client):
 
 
 async def test_team_management_is_admin_only(staff_client, admin_client, counsellor):
-    new = {"name": "Kavya Rao", "email": "kavya@fateh.example", "password": "a-strong-pass-1"}
+    new = {"name": "Kavya Rao", "email": "kavya@pravas.example", "password": "a-strong-pass-1"}
     assert (await staff_client.post("/api/console/team", json=new)).status_code == 403
     created = await admin_client.post("/api/console/team", json=new)
     assert created.status_code == 201
@@ -407,7 +407,7 @@ async def test_team_management_is_admin_only(staff_client, admin_client, counsel
     off = await admin_client.patch(f"/api/console/team/{created.json()['id']}", json={"active": False})
     assert off.json()["active"] is False
     team = (await staff_client.get("/api/console/team")).json()["items"]
-    assert {m["email"] for m in team} >= {"kavya@fateh.example", "arjun@fateh.example"}
+    assert {m["email"] for m in team} >= {"kavya@pravas.example", "arjun@pravas.example"}
 
 
 # ── Telephony ───────────────────────────────────────────────────────────

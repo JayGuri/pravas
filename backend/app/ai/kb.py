@@ -4,7 +4,7 @@ Sources (backend/data/kb):
   universities.json            structured universities + courses (UK, Ireland, UAE)
   scholarships.json            structured scholarships
   cost_of_living.json          city living costs
-  fateh_kb_v4_comprehensive.json   counselling knowledge: visas, costs, FAQs, loans, documents, SOP, ...
+  counselling_kb.json   counselling knowledge: visas, costs, FAQs, loans, documents, SOP, ...
 """
 
 from __future__ import annotations
@@ -376,7 +376,7 @@ def load_kb(kb_dir: str | None = None) -> KnowledgeBase:
     sch_raw = _read(base / "scholarships.json")
     schs = [_normalize_scholarship(s) for s in (sch_raw["scholarships"] if isinstance(sch_raw, dict) else sch_raw)]
     cities = _normalize_cities(_read(base / "cost_of_living.json"))
-    comp = _read(base / "fateh_kb_v4_comprehensive.json")
+    comp = _read(base / "counselling_kb.json")
 
     chunks: list[Chunk] = []
     for u in unis:

@@ -1,6 +1,6 @@
-"""Test setup: a throwaway local MongoDB database (fateh_test), no LLM, no network.
+"""Test setup: a throwaway local MongoDB database (pravas_test), no LLM, no network.
 
-Requires a MongoDB server (TEST_MONGODB_URI, default mongodb://127.0.0.1:27017/fateh_test).
+Requires a MongoDB server (TEST_MONGODB_URI, default mongodb://127.0.0.1:27017/pravas_test).
 The test database is dropped at the start of the session; it never touches the dev database.
 """
 
@@ -10,7 +10,7 @@ import os
 
 os.environ.update(
     ENV="test",
-    MONGODB_URI=os.environ.get("TEST_MONGODB_URI", "mongodb://127.0.0.1:27017/fateh_test"),
+    MONGODB_URI=os.environ.get("TEST_MONGODB_URI", "mongodb://127.0.0.1:27017/pravas_test"),
     LLM_PROVIDERS="",
     FX_ENABLED="false",
     TWILIO_ACCOUNT_SID="",
@@ -46,7 +46,7 @@ PASSWORD = "Sup3r-secret-pass"
 @pytest.fixture(scope="session", autouse=True)
 async def _database():
     client = AsyncMongoClient(settings.MONGODB_URI)
-    await client.drop_database("fateh_test")
+    await client.drop_database("pravas_test")
     await client.close()
     db = await database.connect()
     yield db
@@ -79,7 +79,7 @@ async def client():
 
 
 async def make_user(db, role: str = "student", email: str | None = None, name: str | None = None, **extra) -> dict:
-    email = email or f"{role}{await db.users.count_documents({})}@fateh.example"
+    email = email or f"{role}{await db.users.count_documents({})}@pravas.example"
     doc = {
         "name": name or f"Test {role.title()}",
         "email": email,
@@ -103,14 +103,14 @@ async def login(client: httpx.AsyncClient, email: str) -> dict:
 
 @pytest.fixture
 async def student(db, client):
-    user = await make_user(db, "student", "student@fateh.example", "Aarav Mehta")
+    user = await make_user(db, "student", "student@pravas.example", "Aarav Mehta")
     await login(client, user["email"])
     return user
 
 
 @pytest.fixture
 async def counsellor(db):
-    return await make_user(db, "counsellor", "arjun@fateh.example", "Arjun Desai")
+    return await make_user(db, "counsellor", "arjun@pravas.example", "Arjun Desai")
 
 
 @pytest.fixture
@@ -126,7 +126,7 @@ async def staff_client(db, counsellor):
 async def admin_client(db):
     from app.main import app
 
-    admin = await make_user(db, "admin", "admin@fateh.example", "Meera Kapoor")
+    admin = await make_user(db, "admin", "admin@pravas.example", "Meera Kapoor")
     async with httpx.AsyncClient(transport=httpx.ASGITransport(app=app), base_url="http://test") as c:
         await login(c, admin["email"])
         yield c

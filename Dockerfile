@@ -1,4 +1,4 @@
-# Fateh AI: one image serving the API and the built React app from the same origin.
+# Pravas: one image serving the API and the built React app from the same origin.
 
 # ── 1. Build the frontend ────────────────────────────────────────────────
 FROM node:20-alpine AS web
@@ -32,8 +32,8 @@ COPY backend/data ./data
 COPY backend/scripts ./scripts
 COPY --from=web /web/dist /srv/frontend/dist
 
-RUN useradd --system --uid 10001 fateh
-USER fateh
+RUN useradd --system --uid 10001 pravas
+USER pravas
 
 EXPOSE 8000
 HEALTHCHECK --interval=30s --timeout=5s --start-period=20s --retries=3 \

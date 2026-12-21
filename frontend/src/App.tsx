@@ -58,7 +58,7 @@ function useDocumentTitle() {
   const { pathname } = useLocation();
   useEffect(() => {
     const t = TITLES.find(([re]) => re.test(pathname))?.[1] ?? "Page not found";
-    document.title = `${t} · Fateh AI`;
+    document.title = `${t} · Pravas`;
     window.scrollTo(0, 0);
   }, [pathname]);
 }

@@ -2,7 +2,7 @@
   "_meta": {
     "version": "1.0",
     "last_updated": "April 2026",
-    "description": "Scholarship data for UK, Ireland, and Dubai — structured for easy filtering and retrieval by the Fateh Education AI counselling bot.",
+    "description": "Scholarship data for UK, Ireland, and Dubai — structured for easy filtering and retrieval by the Pravas AI counsellor.",
     "primary_audience": "Indian students",
     "filter_keys": ["country", "type", "funding_level", "level_of_study", "eligible_nationalities", "eligible_subjects", "application_window_month", "amount_gbp_approx"],
     "currency_note": "UK scholarships in GBP. Ireland in EUR. Dubai in AED. Use live_metrics for INR conversion.",

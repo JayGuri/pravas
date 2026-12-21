@@ -318,3 +318,14 @@ def test_parse_json_tolerates_fences_and_prose():
     assert llm.parse_json('```json\n{"a": 1}\n```') == {"a": 1}
     assert llm.parse_json('Sure! Here it is: {"b": [1, 2]} hope that helps') == {"b": [1, 2]}
     assert llm.parse_json("not json") is None
+
+
+def test_ist_midnight_uses_the_india_calendar_day(monkeypatch):
+    from datetime import UTC, datetime
+
+    from app.routes import console
+
+    # 01:48 IST on 21 Dec is still 20 Dec in UTC: "today" must start at 21 Dec 00:00 IST.
+    monkeypatch.setattr(console, "now", lambda: datetime(2026, 12, 20, 20, 18, tzinfo=UTC))
+    assert console.ist_midnight() == datetime(2026, 12, 20, 18, 30, tzinfo=UTC)
+    assert console.ist_midnight(6) == datetime(2026, 12, 14, 18, 30, tzinfo=UTC)

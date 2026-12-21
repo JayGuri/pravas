@@ -1,4 +1,4 @@
-# Fateh AI
+# Pravas
 
 An AI counselling platform for a study-abroad consultancy that sends Indian students to the UK,
 Ireland and the UAE. **Priya**, an AI counsellor, talks to students on the **phone** (Twilio, in
@@ -8,9 +8,9 @@ counsellor. As she talks, she builds a structured lead profile. Every lead gets 
 Hot/Warm/Cold score**. Human counsellors work those leads from a **console** with AI briefs,
 transcripts, a live feed, appointments, a knowledge-gap queue and analytics.
 
-It started as a hackathon project built for Fateh Education's problem statement. That build
-didn't start, its auth lived in the browser, and the AI never read its own knowledge base (see
-[PROJECT_AUDIT.md](PROJECT_AUDIT.md)). This is a full rebuild of the same idea.
+It started as a hackathon project for a study-abroad counselling problem statement. That build
+didn't start, its auth lived in the browser, and the AI never read its own knowledge base. This
+is a full rebuild of the same idea.
 
 ## What it does
 
@@ -41,8 +41,7 @@ didn't start, its auth lived in the browser, and the AI never read its own knowl
 - **Retrieval, not prompt-stuffing.** The knowledge base is split into 347 chunks and indexed
   with BM25F, with domain and Hinglish synonyms. A coverage gate refuses questions the sources
   don't actually address. Measured on labelled sets: recall@5 is 1.00 on the tuning set and
-  0.90 on a held-out set, and 80% of off-topic held-out questions are refused (see
-  [TESTING_REPORT.md](TESTING_REPORT.md)).
+  0.90 on a held-out set, and 80% of off-topic held-out questions are refused.
 - **Deterministic first.** Rule-based extraction (English and Hinglish) runs on every turn. On
   the held-out set it reaches precision 1.00 and recall 0.97. Scoring is explainable: intent 40,
   financial 30, timeline 30. The financial part compares the budget with real first-year costs
@@ -55,8 +54,6 @@ didn't start, its auth lived in the browser, and the AI never read its own knowl
 - **The phone is treated as an untrusted identity.** Caller ID can be spoofed, so phone calls
   never read back stored profile data. Facts from calls on an account-linked lead can't overwrite
   confirmed fields.
-
-See [ARCHITECTURE.md](ARCHITECTURE.md) for the design decisions, data model and API contract.
 
 ## Stack
 
@@ -92,9 +89,9 @@ Development sign-ins after seeding:
 
 | Role | Email | Password |
 |---|---|---|
-| Admin | admin@fateh.example | FatehAdmin#2026 |
-| Counsellor | arjun@fateh.example | FatehCounsel#2026 |
-| Student | student@fateh.example | FatehStudent#2026 |
+| Admin | admin@pravas.example | PravasAdmin#2026 |
+| Counsellor | arjun@pravas.example | PravasCounsel#2026 |
+| Student | student@pravas.example | PravasStudent#2026 |
 
 These defaults are refused when `ENV=production`. There, set `SEED_ADMIN_PASSWORD`,
 `SEED_COUNSELLOR_PASSWORD` and `SEED_STUDENT_PASSWORD`.
@@ -137,7 +134,7 @@ npm run typecheck && npm run lint && npm test && npm run build
 npm run e2e                              # 4 Playwright journeys against the running backend
 ```
 
-Tests use the `fateh_test` database (`TEST_MONGODB_URI` overrides it) and refuse to run against
+Tests use the `pravas_test` database (`TEST_MONGODB_URI` overrides it) and refuse to run against
 any database whose name doesn't contain "test". CI ([.github/workflows/ci.yml](.github/workflows/ci.yml))
 runs the backend lint, tests and eval reports against a Mongo service. It also runs the frontend
 checks and builds the Docker image.
@@ -148,7 +145,6 @@ checks and builds the Docker image.
 backend/    FastAPI app (app/), knowledge base (data/kb/), seed script, evals, tests
 frontend/   React app: public site, student app (/app), staff console (/console), e2e tests
 scraper/    the one-off tool that built the knowledge base JSON (not part of the runtime)
-*.md        audit, plan, architecture, implementation log, testing report
 ```
 
 ## Known limitations
@@ -158,8 +154,7 @@ scraper/    the one-off tool that built the knowledge base JSON (not part of the
   accounts.
 - **Rules mode answers are plain.** Without an LLM, replies quote the best passage verbatim. A
   question comparing two options gets a table excerpt, not a synthesis.
-- **Retrieval is lexical.** Paraphrases far from the knowledge base's wording can miss. The
-  held-out misses are listed in TESTING_REPORT.md.
+- **Retrieval is lexical.** Paraphrases far from the knowledge base's wording can miss.
 - **One instance.** The live feed, rate limiter and TTS cache are in-process. Scaling out
   would need Redis pub/sub.
 - **Knowledge base figures** (fees, deadlines, visa costs) are from the original 2025–26 data

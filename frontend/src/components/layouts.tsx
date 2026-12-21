@@ -149,7 +149,7 @@ function Footer() {
       </div>
       <div className="border-t border-line">
         <p className="mx-auto max-w-6xl px-5 py-4 text-[12.5px] text-faint">
-          Built for the Fateh Education counselling problem statement; an independent project. Fees, visa rules and exchange rates change, so confirm figures with a counsellor before you pay anything.
+          Fees, visa rules and exchange rates change, so confirm figures with a counsellor before you pay anything.
         </p>
       </div>
     </footer>

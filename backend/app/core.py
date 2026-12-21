@@ -21,7 +21,7 @@ from loguru import logger
 from app.config import settings
 from app.db import get_db
 
-COOKIE_NAME = "fateh_session"
+COOKIE_NAME = "pravas_session"
 ROLES = ("student", "counsellor", "admin")
 
 
