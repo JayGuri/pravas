@@ -186,5 +186,7 @@ render.yaml Render blueprint for the API; frontend/vercel.json configures the we
 - **Retrieval is lexical.** Paraphrases far from the knowledge base's wording can miss.
 - **One API instance.** The live feed, rate limiter and TTS cache are in-process. Scaling out
   would need Redis.
+- **Rate limits behind the Vercel proxy** see Vercel's edge address, not each visitor's, so
+  per-IP limits (signups, reset requests) are shared per edge. Sign-in limits are also per email.
 - **Knowledge base figures** (fees, deadlines, visa costs) come from the 2025–26 data collection
   and need periodic review. Exchange rates are live.

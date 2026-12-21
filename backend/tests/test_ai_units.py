@@ -329,3 +329,19 @@ def test_ist_midnight_uses_the_india_calendar_day(monkeypatch):
     monkeypatch.setattr(console, "now", lambda: datetime(2026, 12, 20, 20, 18, tzinfo=UTC))
     assert console.ist_midnight() == datetime(2026, 12, 20, 18, 30, tzinfo=UTC)
     assert console.ist_midnight(6) == datetime(2026, 12, 14, 18, 30, tzinfo=UTC)
+
+
+def test_client_key_ignores_forged_forwarded_entries(monkeypatch):
+    from starlette.requests import Request
+
+    from app.config import settings
+    from app.core import client_key
+
+    def req(xff: str) -> Request:
+        headers = [(b"x-forwarded-for", xff.encode())] if xff else []
+        return Request({"type": "http", "headers": headers, "client": ("10.0.0.9", 1)})
+
+    assert client_key(req("1.1.1.1")) == "10.0.0.9"  # no trusted proxies: the socket peer
+    monkeypatch.setattr(settings, "TRUSTED_PROXY_HOPS", 1)
+    assert client_key(req("6.6.6.6, 203.0.113.7")) == "203.0.113.7"  # forged left entry ignored
+    assert client_key(req("")) == "10.0.0.9"

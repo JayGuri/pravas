@@ -253,6 +253,12 @@ class RateLimiter:
 
 
 def client_key(request: Request) -> str:
+    """The caller's IP for rate limiting. Entries left of the trusted hops are client-supplied, so ignore them."""
+    hops = settings.TRUSTED_PROXY_HOPS
+    if hops > 0:
+        chain = [p.strip() for p in request.headers.get("x-forwarded-for", "").split(",") if p.strip()]
+        if len(chain) >= hops:
+            return chain[-hops]
     return request.client.host if request.client else "unknown"
 
 

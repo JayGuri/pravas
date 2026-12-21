@@ -23,6 +23,9 @@ class Settings(BaseSettings):
     CORS_ORIGINS: str = "http://localhost:5173"  # comma separated; only used outside production
     FRONTEND_DIST: str = str(BACKEND_DIR.parent / "frontend" / "dist")
     LOG_JSON: bool = False
+    # Proxies in front of the API that append to X-Forwarded-For (Render: 1). The client IP for rate
+    # limits is the entry that many places from the right, which a caller can't forge. 0 = socket peer.
+    TRUSTED_PROXY_HOPS: int = 0
 
     # ── Data ───────────────────────────────────────────────────────────
     MONGODB_URI: str = "mongodb://127.0.0.1:27017/pravas"

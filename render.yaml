@@ -21,8 +21,8 @@ services:
         sync: false
       - key: COOKIE_SECURE
         value: "true"
-      - key: FORWARDED_ALLOW_IPS # only Render's proxy can reach the container, so trust its forwarded IPs
-        value: "*"
+      - key: TRUSTED_PROXY_HOPS # Render's proxy appends the caller's IP; anything left of it is forgeable
+        value: "1"
       - key: DEMO_MODE # one-click demo accounts + sample data on first boot; set false for real students
         value: "true"
       - key: SEED_ADMIN_PASSWORD # admin@pravas.example; read it in the Render dashboard
