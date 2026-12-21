@@ -3,7 +3,8 @@ import type { Scholarship, ScholarshipMatch } from "@/lib/types";
 import { countryLabel } from "@/lib/countries";
 import { Badge } from "./ui";
 
-export function ScholarshipCard({ s }: { s: Scholarship | ScholarshipMatch }) {
+/** `heading` keeps the outline valid: h2 directly under a page title, h3 inside a titled section. */
+export function ScholarshipCard({ s, heading: H = "h3" }: { s: Scholarship | ScholarshipMatch; heading?: "h2" | "h3" }) {
   const reasons = "reasons" in s ? s.reasons : [];
   return (
     <article className="flex h-full flex-col rounded-[var(--radius-panel)] border border-line bg-card p-5">
@@ -12,7 +13,7 @@ export function ScholarshipCard({ s }: { s: Scholarship | ScholarshipMatch }) {
         <Badge tone="outline">{countryLabel(s.country)}</Badge>
         {s.level_of_study.map((l) => <Badge key={l} tone="outline">{l}</Badge>)}
       </div>
-      <h3 className="mt-3 font-display text-[1.35rem] leading-snug">{s.name}</h3>
+      <H className="mt-3 font-display text-[1.35rem] leading-snug">{s.name}</H>
       {s.provider && <p className="text-sm text-muted">{s.provider}</p>}
       {s.amount_summary && <p className="mt-3 font-medium">{s.amount_summary}</p>}
       {s.eligibility_summary && <p className="mt-2 line-clamp-4 text-sm text-muted" title={s.eligibility_summary}>{s.eligibility_summary}</p>}

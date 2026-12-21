@@ -42,7 +42,7 @@ export default function Scholarships() {
         <EmptyState icon={<Award className="size-5" />} title="No scholarships match these filters">Widen the level or funding filter.</EmptyState>
       ) : (
         <ul className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-          {items.map((s) => <li key={s.id}><ScholarshipCard s={s} /></li>)}
+          {items.map((s) => <li key={s.id}><ScholarshipCard s={s} heading="h2" /></li>)}
         </ul>
       )}
     </div>
