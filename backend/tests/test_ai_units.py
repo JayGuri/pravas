@@ -345,3 +345,12 @@ def test_client_key_ignores_forged_forwarded_entries(monkeypatch):
     monkeypatch.setattr(settings, "TRUSTED_PROXY_HOPS", 1)
     assert client_key(req("6.6.6.6, 203.0.113.7")) == "203.0.113.7"  # forged left entry ignored
     assert client_key(req("")) == "10.0.0.9"
+
+
+def test_rules_mode_quotes_the_passage_about_the_question():
+    from app.ai.retrieval import most_relevant, search
+
+    hits = search("How much does it cost to live in Manchester for a year?")
+    assert (
+        "Manchester" in most_relevant(hits[:3], "How much does it cost to live in Manchester for a year?").chunk.title
+    )

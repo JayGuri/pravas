@@ -12,7 +12,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 from fnmatch import fnmatch
 
-from app.ai.retrieval import is_grounded, search
+from app.ai.retrieval import is_grounded, most_relevant, passages_for, search
 from app.config import settings
 
 CASES: list[tuple[str, list[str] | None]] = [
@@ -203,6 +203,7 @@ class Result:
     mrr: float
     answerable_accepted: float
     unanswerable_refused: float
+    quote_correct: float  # rules mode quotes the right passage (the one it would read out without an LLM)
     misses: list[str]
 
 
@@ -211,7 +212,7 @@ def _match(chunk_id: str, patterns: list[str]) -> bool:
 
 
 def run(cases: list[tuple[str, list[str] | None]] = CASES) -> Result:
-    found = rr = accepted = refused = 0
+    found = rr = accepted = refused = quoted = 0
     answerable = [c for c in cases if c[1] is not None]
     unanswerable = [c for c in cases if c[1] is None]
     misses: list[str] = []
@@ -233,10 +234,18 @@ def run(cases: list[tuple[str, list[str] | None]] = CASES) -> Result:
             misses.append(f"MISS  {query!r} -> {top}")
         if grounded:
             accepted += 1
+            quoted += _match(
+                most_relevant(passages_for(hits, settings.RETRIEVAL_MIN_SCORE) or hits[:1], query).chunk.id, relevant
+            )
         elif rank:
             misses.append(f"REFUSED (but found at {rank})  {query!r} -> {top}")
     return Result(
-        found / len(answerable), rr / len(answerable), accepted / len(answerable), refused / len(unanswerable), misses
+        found / len(answerable),
+        rr / len(answerable),
+        accepted / len(answerable),
+        refused / len(unanswerable),
+        quoted / len(answerable),
+        misses,
     )
 
 
@@ -246,7 +255,7 @@ def report(name: str, cases: list[tuple[str, list[str] | None]]) -> Result:
     print(f"{name}: {len(cases)} cases ({n_ans} answerable, {len(cases) - n_ans} unanswerable)")
     print(
         f"  recall@5 {r.recall_at_5:.3f} | MRR {r.mrr:.3f} | answerable accepted {r.answerable_accepted:.3f} "
-        f"| unanswerable refused {r.unanswerable_refused:.3f}"
+        f"| unanswerable refused {r.unanswerable_refused:.3f} | rules-mode quote correct {r.quote_correct:.3f}"
     )
     for m in r.misses:
         print("    " + m)

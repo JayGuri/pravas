@@ -314,9 +314,19 @@ def is_grounded(hits: list[Hit], min_score: float) -> bool:
 
 
 def most_relevant(passages: list[Hit], query: str) -> Hit:
-    """The highest-ranked passage containing the most of the query's words (for quoting a single snippet)."""
+    """The passage to quote on its own: the best IDF-weighted match, counting a word in the title twice.
+
+    Rare words name the topic ("Manchester") where common ones ("cost", "year") don't, and a title match
+    marks the passage that is *about* the question rather than one that merely mentions its words.
+    Ties keep the higher-ranked passage.
+    """
     words = set(tokenize(query))
-    return max(passages, key=lambda h: len(words & _vocab(h.chunk)))
+    idf = get_index().idf
+
+    def weight(terms: set[str]) -> float:
+        return sum(idf.get(w, 0.0) for w in words & terms)
+
+    return max(passages, key=lambda h: 2 * weight(set(tokenize(h.chunk.title))) + weight(_vocab(h.chunk)))
 
 
 def best_lines(hit: Hit, query: str, max_chars: int) -> str:

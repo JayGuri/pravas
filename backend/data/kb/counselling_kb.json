@@ -6517,7 +6517,7 @@
         "total_approx_inr": "38-52 lakh"
       }
     },
-    "conversion_note": "1 GBP ≈ ₹107.5 | 1 EUR ≈ ₹91.8 (April 2026 rates — check live_metrics for current rates)"
+    "conversion_note": "1 GBP ≈ ₹107.5 | 1 EUR ≈ ₹91.8 (April 2026 rates; the cost calculator uses current rates)"
   },
   "university_finder_by_profile": {
     "_description": "Voice agent uses this to quickly recommend universities based on student's GPA, budget and field",
