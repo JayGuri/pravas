@@ -17,7 +17,9 @@ class Settings(BaseSettings):
 
     # ── Runtime ────────────────────────────────────────────────────────
     ENV: str = Field("development", description="development | test | production")
-    PUBLIC_URL: str = "http://localhost:8000"  # externally reachable base URL (Twilio callbacks)
+    PUBLIC_URL: str = "http://localhost:8000"  # externally reachable base URL of this API (Twilio callbacks)
+    APP_URL: str = ""  # public URL of the web app if it is served elsewhere (e.g. Vercel); defaults to PUBLIC_URL
+    DEMO_MODE: bool = False  # public demo: one-click demo sign-ins, demo data seeded into an empty database
     CORS_ORIGINS: str = "http://localhost:5173"  # comma separated; only used outside production
     FRONTEND_DIST: str = str(BACKEND_DIR.parent / "frontend" / "dist")
     LOG_JSON: bool = False
@@ -30,6 +32,12 @@ class Settings(BaseSettings):
     JWT_SECRET: str = _INSECURE_DEV_SECRET
     SESSION_DAYS: int = 7
     COOKIE_SECURE: bool | None = None  # defaults to True in production
+    GOOGLE_CLIENT_ID: str = ""  # Google sign-in (OAuth 2.0 web client); both empty = button hidden
+    GOOGLE_CLIENT_SECRET: str = ""
+
+    # ── Email (password reset) ─────────────────────────────────────────
+    RESEND_API_KEY: str = ""  # https://resend.com ; empty = reset links are only shown in development
+    EMAIL_FROM: str = "Pravas <onboarding@resend.dev>"
 
     # ── LLM providers (order = fallback chain; only configured ones are used) ──
     LLM_PROVIDERS: str = "anthropic,groq,gemini,featherless,ollama"
@@ -89,6 +97,14 @@ class Settings(BaseSettings):
     @property
     def public_url(self) -> str:
         return self.PUBLIC_URL.rstrip("/")
+
+    @property
+    def app_url(self) -> str:
+        return (self.APP_URL or self.PUBLIC_URL).rstrip("/")
+
+    @property
+    def google_configured(self) -> bool:
+        return bool(self.GOOGLE_CLIENT_ID and self.GOOGLE_CLIENT_SECRET)
 
     @property
     def twilio_configured(self) -> bool:

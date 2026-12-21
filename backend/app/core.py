@@ -112,22 +112,44 @@ def verify_password(password: str, hashed: str) -> bool:
         return False
 
 
-def create_session_token(user_id: str, role: str) -> str:
-    payload = {"sub": user_id, "role": role, "iat": now(), "exp": now() + timedelta(days=settings.SESSION_DAYS)}
+def create_session_token(user_id: str, role: str, version: int = 0) -> str:
+    payload = {
+        "sub": user_id,
+        "role": role,
+        "sv": version,  # bumped on password change/reset, which ends every older session
+        "iat": now(),
+        "exp": now() + timedelta(days=settings.SESSION_DAYS),
+    }
     return jwt.encode(payload, settings.JWT_SECRET, algorithm="HS256")
 
 
-def decode_session_token(token: str) -> dict | None:
+def create_purpose_token(purpose: str, seconds: int, **claims) -> str:
+    """Short-lived signed token for one job (WebSocket ticket, OAuth state). Never accepted as a session."""
+    payload = {**claims, "purpose": purpose, "exp": now() + timedelta(seconds=seconds)}
+    return jwt.encode(payload, settings.JWT_SECRET, algorithm="HS256")
+
+
+def decode_purpose_token(token: str | None, purpose: str) -> dict | None:
+    claims = _decode(token) if token else None
+    return claims if claims and claims.get("purpose") == purpose else None
+
+
+def _decode(token: str) -> dict | None:
     try:
         return jwt.decode(token, settings.JWT_SECRET, algorithms=["HS256"])
     except jwt.PyJWTError:
         return None
 
 
-def set_session_cookie(response, user_id: str, role: str) -> None:
+def decode_session_token(token: str) -> dict | None:
+    claims = _decode(token)
+    return claims if claims and "purpose" not in claims else None
+
+
+def set_session_cookie(response, user: dict) -> None:
     response.set_cookie(
         COOKIE_NAME,
-        create_session_token(user_id, role),
+        create_session_token(str(user["_id"]), user["role"], user.get("session_version", 0)),
         max_age=settings.SESSION_DAYS * 86400,
         httponly=True,
         secure=settings.cookie_secure,
@@ -149,21 +171,34 @@ def public_user(doc: dict) -> dict:
         "phone": doc.get("phone"),
         "phone_verified": bool(doc.get("phone_verified")),
         "pending_phone": doc.get("pending_phone"),
+        "has_password": bool(doc.get("password_hash")),
+        "google_linked": bool(doc.get("google_sub")),
         "created_at": iso(doc.get("created_at")),
     }
 
 
 async def user_from_token(token: str | None) -> dict | None:
     claims = decode_session_token(token) if token else None
+    return await _user_for_claims(claims, check_version=True)
+
+
+async def _user_for_claims(claims: dict | None, check_version: bool) -> dict | None:
     if not claims:
         return None
     try:
         user = await get_db().users.find_one({"_id": ObjectId(claims["sub"])})
-    except (InvalidId, KeyError):
+    except (InvalidId, KeyError, TypeError):
         return None
-    if user and user.get("active") is False:
+    if not user or user.get("active") is False:
         return None  # deactivation ends existing sessions immediately
+    if check_version and claims.get("sv", 0) != user.get("session_version", 0):
+        return None  # signed out by a password change
     return user
+
+
+async def user_from_ticket(ticket: str | None) -> dict | None:
+    """The user behind a live-feed ticket (lets the WebSocket authenticate across origins)."""
+    return await _user_for_claims(decode_purpose_token(ticket, "live"), check_version=False)
 
 
 async def current_user(request: Request) -> dict:

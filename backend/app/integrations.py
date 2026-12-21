@@ -224,3 +224,59 @@ def tts_audio(token: str) -> bytes | None:
     if not entry or entry[1] < time.monotonic():
         return None
     return entry[0]
+
+
+# ── Email (Resend) ──────────────────────────────────────────────────────
+def email_configured() -> bool:
+    return bool(settings.RESEND_API_KEY)
+
+
+async def send_email(to: str, subject: str, text: str) -> bool:
+    """Send a plain-text email. Returns False (and logs) on failure rather than raising."""
+    try:
+        r = await http().post(
+            "https://api.resend.com/emails",
+            headers={"Authorization": f"Bearer {settings.RESEND_API_KEY}"},
+            json={"from": settings.EMAIL_FROM, "to": [to], "subject": subject, "text": text},
+        )
+    except httpx.HTTPError as e:
+        logger.warning("Email send failed: {}", e)
+        return False
+    if r.status_code >= 300:
+        logger.warning("Email send failed {}: {}", r.status_code, r.text[:200])
+        return False
+    return True
+
+
+# ── Google sign-in (OAuth 2.0 authorization code + PKCE) ────────────────
+GOOGLE_AUTH_URL = "https://accounts.google.com/o/oauth2/v2/auth"
+GOOGLE_TOKEN_URL = "https://oauth2.googleapis.com/token"  # noqa: S105 - a URL, not a secret
+GOOGLE_USERINFO_URL = "https://openidconnect.googleapis.com/v1/userinfo"
+
+
+async def google_profile(code: str, verifier: str, redirect_uri: str) -> dict:
+    """Exchange an authorization code for the user's OpenID profile (sub, email, email_verified, name).
+
+    The tokens come straight from Google over TLS, so the userinfo response is trusted without
+    separately verifying the ID token's signature (OpenID Connect Core 3.1.3.7).
+    """
+    r = await http().post(
+        GOOGLE_TOKEN_URL,
+        data={
+            "code": code,
+            "client_id": settings.GOOGLE_CLIENT_ID,
+            "client_secret": settings.GOOGLE_CLIENT_SECRET,
+            "redirect_uri": redirect_uri,
+            "grant_type": "authorization_code",
+            "code_verifier": verifier,
+        },
+    )
+    if r.status_code != 200 or "access_token" not in r.json():
+        raise ValueError(f"token exchange failed: {r.status_code} {r.text[:200]}")
+    u = await http().get(GOOGLE_USERINFO_URL, headers={"Authorization": f"Bearer {r.json()['access_token']}"})
+    if u.status_code != 200:
+        raise ValueError(f"userinfo failed: {u.status_code}")
+    profile = u.json()
+    if not profile.get("sub") or not profile.get("email"):
+        raise ValueError("profile missing sub/email")
+    return profile

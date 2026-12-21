@@ -7,12 +7,13 @@ import contextlib
 import time
 import uuid
 from contextlib import asynccontextmanager
+from html import escape
 from pathlib import Path
 
 from fastapi import FastAPI, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import FileResponse, JSONResponse
+from fastapi.responses import FileResponse, JSONResponse, PlainTextResponse, Response
 from loguru import logger
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
@@ -33,6 +34,8 @@ async def lifespan(_: FastAPI):
     db = await database.connect()
     await console.reload_custom_entries(db)
     get_index()  # build the retrieval index before the first request
+    if settings.DEMO_MODE:
+        await _seed_demo_if_empty(db)
     await integrations.load_saved_fx(db)
     fx_task = asyncio.create_task(integrations.fx_loop(db)) if settings.FX_ENABLED else None
     logger.info(
@@ -48,6 +51,20 @@ async def lifespan(_: FastAPI):
     await llm.aclose()
     await integrations.aclose()
     await database.disconnect()
+
+
+async def _seed_demo_if_empty(db) -> None:
+    """A public demo deploys onto an empty database: create the staff and demo data once."""
+    if await db.users.count_documents({}):
+        return
+    from scripts.seed import seed_demo, seed_staff  # noqa: PLC0415 - only needed on a demo's first boot
+
+    try:
+        await seed_demo(db, await seed_staff(db))
+        await console.reload_custom_entries(db)
+        logger.info("Demo mode: seeded staff accounts and demo students")
+    except SystemExit as e:  # the seed refuses to run without SEED_ADMIN_PASSWORD in production
+        logger.error("Demo seed skipped: {}", e)
 
 
 app = FastAPI(
@@ -145,6 +162,9 @@ async def ready():
                 else ("dev_code" if settings.is_dev else "off"),
                 "tts": "sarvam" if integrations.tts_configured() else "twilio_voices",
                 "fx": {"source": fx["source"], "stale": fx["stale"]},
+                "google_sign_in": settings.google_configured,
+                "email": "resend" if integrations.email_configured() else "off",
+                "demo_mode": settings.DEMO_MODE,
             },
             "kb": {"chunks": len(load_kb().chunks), "universities": len(load_kb().universities)},
         },
@@ -160,6 +180,27 @@ app.include_router(telephony.router)
 @app.api_route("/api/{path:path}", methods=["GET", "POST", "PUT", "PATCH", "DELETE"], include_in_schema=False)
 async def api_not_found(path: str):
     return JSONResponse(error_body("not_found", f"No API route /api/{path}"), 404)
+
+
+# ── Crawlers ────────────────────────────────────────────────────────────
+PUBLIC_PATHS = ("/", "/universities", "/scholarships", "/costs", "/signup", "/login", "/privacy", "/terms")
+
+
+@app.get("/robots.txt", include_in_schema=False)
+def robots():
+    return PlainTextResponse(
+        "User-agent: *\nDisallow: /app\nDisallow: /console\nDisallow: /api/\n"
+        f"Sitemap: {settings.app_url}/sitemap.xml\n",
+        headers={"Cache-Control": "public, max-age=86400"},
+    )
+
+
+@app.get("/sitemap.xml", include_in_schema=False)
+def sitemap():
+    paths = [*PUBLIC_PATHS, *(f"/universities/{u['id']}" for u in load_kb().universities)]
+    urls = "".join(f"<url><loc>{escape(settings.app_url + p)}</loc></url>" for p in paths)
+    xml = f'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{urls}</urlset>'
+    return Response(xml, media_type="application/xml", headers={"Cache-Control": "public, max-age=86400"})
 
 
 # ── SPA ─────────────────────────────────────────────────────────────────

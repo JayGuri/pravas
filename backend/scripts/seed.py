@@ -15,6 +15,7 @@ from __future__ import annotations
 import argparse
 import asyncio
 import os
+import secrets
 import sys
 from datetime import UTC, datetime, timedelta, timezone
 
@@ -182,6 +183,8 @@ def _password(role: str) -> str:
     value = os.environ.get(f"SEED_{role.upper()}_PASSWORD")
     if value:
         return value
+    if settings.is_production and settings.DEMO_MODE and role != "admin":
+        return secrets.token_urlsafe(18)  # demo visitors use one-click sign-in; nobody needs this password
     if settings.is_production:
         sys.exit(f"Set SEED_{role.upper()}_PASSWORD; development default passwords are refused in production.")
     return DEV_PASSWORDS[role]

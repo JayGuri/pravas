@@ -58,6 +58,9 @@ async def ensure_indexes(db: AsyncDatabase) -> None:
         "phone", unique=True, partialFilterExpression={"phone_verified": True, "phone": {"$type": "string"}}
     )
 
+    await db.users.create_index("google_sub", unique=True, partialFilterExpression={"google_sub": {"$type": "string"}})
+    await db.password_resets.create_index("token_hash", unique=True)
+    await db.password_resets.create_index("expires_at", expireAfterSeconds=0)  # Mongo drops expired links
     await db.leads.create_index("phone", unique=True, partialFilterExpression={"phone": {"$type": "string"}})
     await db.leads.create_index("user_id", unique=True, partialFilterExpression={"user_id": {"$type": "objectId"}})
     await db.leads.create_index([("score.total", DESCENDING)])

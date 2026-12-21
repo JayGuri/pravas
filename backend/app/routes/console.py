@@ -22,6 +22,7 @@ from app.config import settings
 from app.core import (
     COOKIE_NAME,
     ApiError,
+    create_purpose_token,
     escape_regex,
     hash_password,
     iso,
@@ -31,6 +32,7 @@ from app.core import (
     public_user,
     require_admin,
     require_staff,
+    user_from_ticket,
     user_from_token,
 )
 from app.db import get_db
@@ -289,11 +291,19 @@ async def regenerate_brief(conv_id: str, _: dict = Depends(require_staff)):
     return conversation_out(conv, await db.leads.find_one({"_id": conv["lead_id"]}))
 
 
+@router.get("/live/ticket")
+async def live_ticket(user: dict = Depends(require_staff)):
+    """A one-minute ticket for the live WebSocket, for when the web app and API are on different origins
+    (a cross-site socket doesn't carry the session cookie)."""
+    return {"ticket": create_purpose_token("live", 60, sub=str(user["_id"]))}
+
+
 @router.websocket("/live")
 async def live_feed(ws: WebSocket):
-    user = await user_from_token(ws.cookies.get(COOKIE_NAME))
+    ticket = ws.query_params.get("ticket")
+    user = await (user_from_ticket(ticket) if ticket else user_from_token(ws.cookies.get(COOKIE_NAME)))
     origin = ws.headers.get("origin")
-    if settings.is_production and origin and origin.rstrip("/") != settings.public_url.rstrip("/"):
+    if settings.is_production and origin and origin.rstrip("/") not in (settings.public_url, settings.app_url):
         await ws.close(code=4403)
         return
     if not user or user.get("role") not in ("counsellor", "admin"):
