@@ -493,3 +493,13 @@ async def test_first_dashboard_load_creates_one_lead(db, client, student):
     results = await asyncio.gather(*(client.get(p) for p in ("/api/me/profile", "/api/me/recommendations") * 3))
     assert [r.status_code for r in results] == [200] * 6
     assert await db.leads.count_documents({"user_id": student["_id"]}) == 1
+
+
+async def test_welcome_back_only_on_a_return_visit(db, client):
+    await client.post(
+        "/api/auth/signup", json={"name": "Kabir Shah", "email": "kabir@example.com", "password": "Sup3r-secret-pass"}
+    )
+    first = (await client.post("/api/chat/conversations", json={})).json()
+    assert "Welcome back" not in first["turns"][0]["text"]
+    second = (await client.post("/api/chat/conversations", json={})).json()
+    assert second["turns"][0]["text"].startswith("Welcome back, Kabir!")

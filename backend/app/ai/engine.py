@@ -332,9 +332,9 @@ async def _log_gap(db, question: str, lead: dict, conv: dict) -> None:
 
 
 # ── Conversation lifecycle ──────────────────────────────────────────────
-def greeting_for(lead: dict, language: str, channel: str = "web") -> str:
+def greeting_for(lead: dict, language: str, channel: str = "web", returning: bool = False) -> str:
     # Caller ID can be spoofed, so a phone greeting never reveals who we think is calling.
-    if lead.get("name") and language == "en-IN" and channel != "phone":
+    if returning and lead.get("name") and language == "en-IN" and channel != "phone":
         first = lead["name"].split()[0]
         topic = f" Last time we talked about {lead['course_interest']}." if lead.get("course_interest") else ""
         return f"Welcome back, {first}!{topic} What would you like to look at today?"
@@ -345,6 +345,7 @@ async def start_conversation(
     db, lead: dict, channel: str, language: str = "en-IN", external_id: str | None = None
 ) -> dict:
     language = language if language in LANG_NAMES else "en-IN"
+    returning = bool(await db.conversations.find_one({"lead_id": lead["_id"]}, {"_id": 1}))
     conv = {
         "lead_id": lead["_id"],
         "user_id": lead.get("user_id"),
@@ -354,7 +355,12 @@ async def start_conversation(
         "started_at": now(),
         "ended_at": None,
         "turns": [
-            {"role": "assistant", "text": greeting_for(lead, language, channel), "at": now(), "intent": "greeting"}
+            {
+                "role": "assistant",
+                "text": greeting_for(lead, language, channel, returning),
+                "at": now(),
+                "intent": "greeting",
+            }
         ],
         "asked": [] if lead.get("name") else ["name"],
         "brief": None,
