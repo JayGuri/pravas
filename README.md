@@ -2,137 +2,105 @@
 
 # Pravas
 
-**An AI study-abroad counsellor that answers from sources, knows when to stop, and hands every lead to a human with the reasoning attached.**
+**An AI study-abroad counsellor that shows its sources, says when it doesn't know, and hands each student to a human with the reasoning attached.**
 
 [![CI](https://github.com/JayGuri/pravas/actions/workflows/ci.yml/badge.svg)](https://github.com/JayGuri/pravas/actions/workflows/ci.yml)
-[![Live site](https://img.shields.io/badge/live-pravas--study.vercel.app-14213a)](https://pravas-study.vercel.app)
-![Python](https://img.shields.io/badge/python-3.12-3776ab)
-![React](https://img.shields.io/badge/react-19-149eca)
-![MongoDB](https://img.shields.io/badge/mongodb-8-47a248)
-[![License: MIT](https://img.shields.io/badge/license-MIT-94691f)](LICENSE)
+[![Live site](https://img.shields.io/badge/live-pravas--study.vercel.app-22713f)](https://pravas-study.vercel.app)
+![Python 3.12](https://img.shields.io/badge/python-3.12-3776ab)
+![React 19](https://img.shields.io/badge/react-19-149eca)
+![MongoDB 8](https://img.shields.io/badge/mongodb-8-47a248)
+[![License: MIT](https://img.shields.io/badge/license-MIT-b4470a)](LICENSE)
 
-[Live site](https://pravas-study.vercel.app) · [How Priya works](#how-priya-works) · [Architecture](#architecture) · [Run it locally](#run-it-locally) · [Deploy](#deploy)
+### [Ask Priya a question →](https://pravas-study.vercel.app)
 
-<img src="docs/screenshots/landing.png" alt="Pravas landing page: a sample conversation with Priya next to the student profile it builds" width="100%">
+No account needed.
+
+<a href="https://pravas-study.vercel.app"><img src="docs/screenshots/landing.png" alt="The Pravas home page. A visitor has asked about an MSc in Ireland with 72% and ₹30 lakh, and Priya has answered with a budget verdict, three universities and her sources" width="100%"></a>
 
 </div>
 
----
+**Pravas** (प्रवास, "journey") helps Indian students plan a degree in the **UK, Ireland or Dubai**. Its AI
+counsellor, **Priya**, answers questions about courses, fees, visas and scholarships in English, Hindi or
+Marathi. As a student talks, she builds their profile, a shortlist and a first-year budget in rupees. Counsellors
+then pick up in a console where every lead has a written brief and a score they can check line by line.
 
-**Pravas** (प्रवास, "journey") helps Indian students plan a degree in the **UK, Ireland or Dubai**.
-Its AI counsellor, **Priya**, talks to students in **web chat** or on the **phone** in English,
-Hindi or Marathi. She answers from a curated knowledge base and cites each source. When the
-sources don't cover a question, she says so and routes it to a person. While she talks, she
-builds a structured student profile and an **explainable Hot/Warm/Cold lead score**.
-Counsellors pick up from there in a **console** with AI briefs, transcripts, a live feed,
-appointments, a knowledge-gap queue and analytics.
+It started as a hackathon entry and was rebuilt end to end into a deployed product.
 
-It began as a hackathon entry for a study-abroad counselling problem statement and was rebuilt
-end to end into a deployed product.
+| | |
+|---|---|
+| **Won't guess** | A coverage check runs before the language model. If the sources don't cover an English question, the model is never called: Priya says so and the question goes to a counsellor. |
+| **Shows its working** | Answers carry source chips, and every point of a lead score has a sentence behind it. |
+| **Measured** | Retrieval and extraction have eval sets with held-out questions, and CI runs them on every push. |
+| **Works without a model** | With no API key, or when every provider is down, Priya quotes the best source passage instead. |
 
-> **Try it:** open [pravas-study.vercel.app](https://pravas-study.vercel.app), create an account and
-> talk to Priya. The API runs on a free plan that sleeps when idle, so the first request after a
-> quiet spell can take about a minute.
+**Jump to:** [Screenshots](#screenshots) · [How Priya works](#how-priya-works) · [Evaluation](#evaluation) · [Architecture](#architecture) · [Run it locally](#run-it-locally) · [Deploy](#deploy) · [Limitations](#known-limitations)
 
-## Contents
+## Why it exists
 
-- [The problem](#the-problem)
-- [What it does](#what-it-does)
-- [Screenshots](#screenshots)
-- [How Priya works](#how-priya-works)
-- [Evaluation](#evaluation)
-- [Architecture](#architecture)
-- [Security and privacy](#security-and-privacy)
-- [Tech stack](#tech-stack)
-- [Run it locally](#run-it-locally)
-- [Configuration](#configuration)
-- [Deploy](#deploy)
-- [Tests and quality](#tests-and-quality)
-- [Design decisions](#design-decisions)
-- [Known limitations](#known-limitations)
-- [Repository layout](#repository-layout)
-- [License](#license)
-
-## The problem
-
-Study-abroad counselling firms get far more enquiries than counsellors can call. Most first
-conversations repeat the same questions: fees, living costs, visas, English tests, scholarships.
-Counsellors then have to work out, from scattered notes, which students are serious, funded and
-close to an intake. Two things make automating that hard:
+Study-abroad firms get more enquiries than counsellors can call, and most first conversations repeat the same
+questions. Two things make automating them hard:
 
 1. **Wrong answers are expensive.** A made-up fee or visa rule can cost a student lakhs of rupees.
-   A chatbot that sounds confident without a source is worse than none.
-2. **Lead quality has to be explainable.** A counsellor won't trust "score: 82" without knowing
-   why, and the reasons decide who gets a call today.
+2. **Lead quality has to be explainable.** A counsellor won't act on "score: 82" without knowing why.
 
-Pravas answers only from a checked knowledge base and refuses what the sources don't cover. It
-turns every conversation into a structured profile and a score whose every point has a reason.
+Pravas is built around those two constraints.
 
 ## What it does
 
-### For students
+**For students**
 
-| | |
-|---|---|
-| **Explore without an account** | 28 universities, their courses, fees and entry requirements, scholarships, and city living costs. Rupee figures use live ECB exchange rates. |
-| **Talk to Priya** | Text or voice input, with source chips on every factual answer. A question the sources don't cover goes to a counsellor rather than being guessed. |
-| **A plan that updates as you talk** | Profile completeness, a readiness score with its reasons, reach/match/safe university fit with first-year costs, matched scholarships and next steps. |
-| **Book a person** | A free 30-minute counsellor session, with calendar (ICS) export and cancellation. |
-| **Phone** | Call in, pick English, Hindi or Marathi, and talk to the same Priya. Calls and web chats share one profile once the number is verified. |
-| **Own your account** | Email and password or Google sign-in, password reset by email, phone verification by OTP, and account deletion that removes the student's data. |
+- **Ask before signing up.** The home page answers real questions. The question carries over if you create an account.
+- **Browse openly.** 28 universities with fees, IELTS and minimum marks, 24 scholarships, and a cost calculator that uses live European Central Bank rates.
+- **Get a plan by talking.** Safe, match and reach universities, each with its first-year cost and how far it is over budget, plus matched scholarships and next steps.
+- **Reach a person.** Book a free 30-minute session; the counsellor has already read the conversation.
 
-### For counsellors and admins
+**For counsellors**
 
-| | |
-|---|---|
-| **Overview** | Hot leads to call first, new leads this week, conversations today and unanswered questions. |
-| **Leads** | Search, filters and sorting across the pipeline. |
-| **Lead detail** | An AI brief per conversation, the score breakdown, where each field came from (said on a call, typed by the student, or set by a counsellor), transcripts, notes, status, owner, WhatsApp follow-ups and appointments. |
-| **Live feed** | Conversations as they happen, over a WebSocket. |
-| **Knowledge queue** | Questions Priya couldn't answer. A counsellor's answer becomes a knowledge-base entry Priya uses on her next turn. |
-| **Analytics and team** | Activity, lead mix, channels, pipeline and topics from real data. Admins manage staff accounts and the public demo switch. |
+- **Know who to call.** Hot, warm and cold leads, each with a brief, next actions and the reasons for the score.
+- **See where facts came from.** Every profile field records whether the student typed it, said it in chat or a counsellor set it.
+- **Teach Priya.** Unanswered questions queue up. A counsellor's answer becomes a source she uses from the next message.
+- **Watch it live.** Conversations stream into the console, alongside appointments and analytics.
 
 ## Screenshots
 
 <table>
   <tr>
-    <td width="50%"><img src="docs/screenshots/student-chat.png" alt="Chat with Priya, with source chips under each answer and the profile she has noted"><br><sub><b>Chat.</b> Answers quote the knowledge base and cite it. The side panel shows what Priya has noted.</sub></td>
-    <td width="50%"><img src="docs/screenshots/student-dashboard.png" alt="Student plan with profile completeness, readiness score and its reasons"><br><sub><b>Student plan.</b> Completeness, a readiness score with every reason, and university fit.</sub></td>
+    <td width="50%"><img src="docs/screenshots/student-dashboard.png" alt="Student plan listing universities with first-year cost and the amount over budget"><br><sub><b>The student's plan.</b> Realistic options first, with the gap to their budget.</sub></td>
+    <td width="50%"><img src="docs/screenshots/student-chat.png" alt="Chat with Priya, with sources under each answer and the profile she has noted"><br><sub><b>Chat.</b> Sources under each answer, and what Priya has noted on the right.</sub></td>
   </tr>
   <tr>
-    <td><img src="docs/screenshots/console-lead-detail.png" alt="Lead detail with AI brief, field table, next actions, shortlist and score breakdown"><br><sub><b>Lead detail.</b> The brief, the score with its reasons, next actions and a suggested shortlist.</sub></td>
-    <td><img src="docs/screenshots/console-overview.png" alt="Console overview with hot leads to call and pipeline numbers"><br><sub><b>Console overview.</b> Hot leads first, plus the admin's demo-mode switch.</sub></td>
-  </tr>
-  <tr>
-    <td><img src="docs/screenshots/console-leads.png" alt="Lead table with search, filters, scores and statuses"><br><sub><b>Leads.</b> Search, filter and sort by score, status, channel and owner.</sub></td>
-    <td><img src="docs/screenshots/console-analytics.png" alt="Analytics with daily activity, lead classification and channel mix"><br><sub><b>Analytics.</b> Activity, lead mix and channels over 7, 30 or 90 days.</sub></td>
-  </tr>
-  <tr>
-    <td><img src="docs/screenshots/university-detail.png" alt="University page with courses, fees and entry requirements"><br><sub><b>University page.</b> Courses with fees, IELTS and minimum marks, and first-year cost in rupees.</sub></td>
-    <td><img src="docs/screenshots/cost-calculator.png" alt="Cost calculator for tuition plus living costs in rupees"><br><sub><b>Cost calculator.</b> Tuition plus living costs at current exchange rates.</sub></td>
-  </tr>
-  <tr>
-    <td><img src="docs/screenshots/console-knowledge.png" alt="Knowledge queue of questions Priya could not answer"><br><sub><b>Knowledge queue.</b> What Priya couldn't answer, ready for a counsellor.</sub></td>
-    <td><img src="docs/screenshots/universities.png" alt="University list with filters"><br><sub><b>Universities.</b> 28 universities across three countries.</sub></td>
+    <td><img src="docs/screenshots/console-lead-detail.png" alt="Lead detail with brief, facts, next actions and score reasons"><br><sub><b>A lead in the console.</b> The brief, next actions and why the score is what it is.</sub></td>
+    <td><img src="docs/screenshots/universities.png" alt="University list with fees, IELTS and marks on each card"><br><sub><b>Universities.</b> Sort by ranking, fee or marks needed.</sub></td>
   </tr>
 </table>
 
 <p align="center">
-  <img src="docs/screenshots/mobile-chat.png" alt="Chat on a phone" width="260">
-  &nbsp;&nbsp;
-  <img src="docs/screenshots/mobile-landing.png" alt="Landing page on a phone" width="260">
+  <img src="docs/screenshots/mobile-landing.png" alt="Home page on a phone" width="250">
+  &nbsp;&nbsp;&nbsp;
+  <img src="docs/screenshots/mobile-chat.png" alt="Chat on a phone" width="250">
 </p>
+
+<details>
+<summary>More screens: cost calculator, university page, leads, knowledge queue, analytics</summary>
+<br>
+
+| | |
+|---|---|
+| ![Cost calculator](docs/screenshots/cost-calculator.png) | ![University page](docs/screenshots/university-detail.png) |
+| ![Leads table](docs/screenshots/console-leads.png) | ![Knowledge queue](docs/screenshots/console-knowledge.png) |
+| ![Analytics](docs/screenshots/console-analytics.png) | ![Console overview](docs/screenshots/console-overview.png) |
+
+</details>
 
 ## How Priya works
 
-Every student message goes through the same pipeline, whether it arrives from the web or the
-phone:
+Every message goes through the same steps, on the web or on the phone:
 
 ```mermaid
 flowchart LR
     M[Student message] --> X[Rule-based extraction<br/>English + Hinglish]
     X --> P[(Profile with<br/>per-field provenance)]
-    M --> R[BM25F retrieval<br/>347 chunks]
+    M --> R[BM25F retrieval<br/>345 chunks]
     R --> G{Coverage gate:<br/>do the sources<br/>answer this?}
     G -- no --> Q[Say so, log a<br/>knowledge gap]
     G -- yes --> L{LLM available?}
@@ -145,14 +113,19 @@ flowchart LR
 ```
 
 **Retrieval, not prompt-stuffing.** The knowledge base (universities, courses, costs, visas,
-scholarships and FAQs) is split into 347 chunks and indexed with BM25F, with field weights,
+scholarships and FAQs) is split into 345 chunks and indexed with BM25F, with field weights,
 domain synonyms and Hinglish variants ("kitna kharcha", "fees kitni hai"). Only the top passages
 reach the model, so answers stay tied to sources the student can see.
 
-**A coverage gate decides whether to answer at all.** Before answering, Priya checks how much of
-the question the best passage actually covers. Below the threshold she says she doesn't know,
-tells the student a counsellor will follow up, and files the question in the knowledge queue. A
-counsellor's answer becomes a new entry she uses from the next turn.
+**A coverage gate decides whether to answer at all.** Priya checks how much of the
+question the best passage actually covers. Below the threshold the model isn't called: she says she
+doesn't know and files the question for a counsellor. Hindi and Marathi chats are the exception. The
+sources are in English and match them less reliably, so those questions still reach the model, under
+instructions not to guess.
+
+**Rupee figures are computed, not remembered.** The sources hold fees in pounds, euros and dirhams.
+Budget verdicts, matched options and first-year totals are worked out at the current exchange rate for
+each answer and handed to the model, so chat and calculator can't disagree.
 
 **Deterministic first.** Extraction of names, marks, budgets, intakes, test scores, target
 countries and courses is rule-based and runs on every turn in English and Hinglish. It works with
@@ -164,7 +137,7 @@ from the retrieved passages. The chain tries Anthropic `claude-opus-5-5` first, 
 refusal fallbacks enabled, then Groq, Gemini, Featherless and Ollama. A failing provider cools
 down for 60 seconds. With no provider at all, Priya runs in **rules mode**: she quotes the most
 relevant passage, choosing it by IDF-weighted overlap that counts title matches twice, and still
-extracts, scores and writes briefs. The live demo uses the free Gemini and Groq tiers.
+extracts, scores and writes briefs. The live site runs on the free Groq and Gemini tiers.
 
 **Explainable scoring.** Every point comes with a sentence a counsellor can read:
 
@@ -177,7 +150,7 @@ extracts, scores and writes briefs. The live demo uses the free Gemini and Groq 
 Hot is 70 and above, Warm 40 to 69, Cold below 40, the tiers from the original problem statement.
 
 **Briefs.** When a conversation ends, Priya writes a brief for the counsellor: a summary, the
-student's persona and mood, recommended next actions, a reach/match/safe shortlist and what is
+student's persona and mood, recommended next actions, a safe/match/reach shortlist and what is
 still unknown. The rules-based version is always available, and an LLM rewrites it when
 configured.
 
@@ -213,7 +186,7 @@ flowchart TB
         W[React app<br/>public site · /app · /console]
     end
     subgraph Vercel
-        V[Static build + edge rewrites<br/>security headers]
+        V[Prerendered pages<br/>edge rewrites · security headers]
     end
     subgraph Render["Render (Docker)"]
         API[FastAPI<br/>auth · chat · console · catalog]
@@ -238,6 +211,9 @@ flowchart TB
     FX --> DB
 ```
 
+- **Public pages are prerendered.** The build renders 35 pages to HTML with their own titles, share
+  cards and structured data, so they show content before any JavaScript runs and search engines can
+  read them. React then hydrates the same markup. Unknown URLs return a real 404.
 - **The web app is static** and served by Vercel. Vercel rewrites `/api/*` to the API, so the
   session cookie stays first-party on the site's own domain.
 - **The API is a long-lived container.** It holds the live WebSocket feed, a background exchange
@@ -259,11 +235,14 @@ flowchart TB
   same address loses its password, so it can't be used to take over the account.
 - **Password reset:** single-use tokens, stored only as SHA-256 hashes, that expire after 30
   minutes through a TTL index.
-- **Rate limiting:** on sign-in, chat, signups, resets and phone verification. Client IPs come from
+- **Rate limiting:** on sign-in, chat, signups, resets, phone verification and the public ask box, which
+  also has a daily cap and stores nothing. Client IPs come from
   a configured number of trusted proxy hops, so a forged `X-Forwarded-For` can't dodge the limits.
 - **Webhooks:** every Twilio request is checked against its signature.
 - **Headers:** a strict Content Security Policy, HSTS, `X-Frame-Options: DENY`, a referrer policy
   and a permissions policy, on both Vercel and the API.
+- **Staff notes stay with staff:** a student's own copy of a conversation leaves out the lead class,
+  objections and recommended sales actions.
 - **Demo mode** is off by default. When an admin turns it on, the shared demo accounts can look
   around but can't send messages, edit the knowledge base or change real students' leads, and
   turning it off signs them out.
@@ -311,6 +290,9 @@ Sign-ins after seeding (development only; production refuses these defaults):
 | Student | student@pravas.example | PravasStudent#2026 |
 
 In development, password-reset links and phone OTPs appear on screen instead of being sent.
+
+After editing `backend/data/kb`, run `python -m scripts.export_catalog` so the prerendered pages match; a
+test fails if you forget.
 
 **One container instead.** `JWT_SECRET=$(openssl rand -hex 32) docker compose up --build -d` serves
 the API and the built web app together on `http://localhost:8000` with production settings,
@@ -373,21 +355,22 @@ The live site runs on free plans: Vercel for the web app, Render for the API and
    one-click demo accounts and sample students. Turn it off before real students sign up: the
    shared accounts are read-only where it matters, but they can see every lead.
 
-Render's free plan sleeps after 15 idle minutes, so the first request after a pause takes about
-a minute. A paid instance removes that.
+Render's free plan sleeps after 15 idle minutes. The live site stays awake because an uptime monitor
+calls `/api/health/ready` every five minutes, with [a scheduled workflow](.github/workflows/keep-warm.yml)
+as a backup.
 
 ## Tests and quality
 
 ```bash
 cd backend
-pytest                                   # 81 tests: units + API against a real MongoDB test database
+pytest                                   # 89 tests: units + API against a real MongoDB test database
 python -m evals.retrieval_eval           # recall@5, MRR, answer/refuse rates, rules-mode quote accuracy
 python -m evals.extraction_eval          # field precision and recall
 ruff check . && ruff format --check .
 
 cd ../frontend
 npm run typecheck && npm run lint && npm test && npm run build    # 37 Vitest tests
-npm run e2e                              # Playwright journeys against a running, seeded API
+npm run e2e                              # 4 Playwright journeys against a running, seeded API
 ```
 
 - Backend tests run against a real MongoDB database named `pravas_test` (`TEST_MONGODB_URI`
@@ -397,8 +380,6 @@ npm run e2e                              # Playwright journeys against a running
   the knowledge queue and session management.
 - [CI](.github/workflows/ci.yml) runs lint, tests, both evals, the frontend checks and a Docker
   build on every push.
-- On the live site, Lighthouse (mobile) scores 100 for accessibility, best practices and SEO on
-  every public page.
 
 ## Design decisions
 
@@ -418,9 +399,9 @@ npm run e2e                              # Playwright journeys against a running
 
 ## Known limitations
 
-- **Live integrations aren't exercised against real accounts.** Twilio voice, Verify and WhatsApp,
-  Sarvam TTS, Google sign-in and Resend email are covered by tests with signed requests and mocked
-  HTTP, and turn on when their keys are set.
+- **The phone line is built but not switched on.** Twilio voice, Verify and WhatsApp and Sarvam speech are
+  tested with signed requests and mocked HTTP, not against a real account. The live site hides everything
+  that needs them. Google sign-in, email and the language models are connected.
 - **Rules-mode answers are plain.** Without an LLM, Priya quotes the best passage verbatim, and on
   the held-out set it picks the right passage 70% of the time.
 - **Retrieval is lexical.** Paraphrases far from the knowledge base's wording can miss.
@@ -445,11 +426,12 @@ backend/
     main.py       app factory, security headers, health, robots.txt and sitemap
   data/kb/        the curated knowledge base
   evals/          retrieval and extraction evals (tuning + held-out)
-  scripts/seed.py staff accounts and demo data
+  scripts/        seed data, and the catalogue export the prerenderer reads
   tests/          pytest suite
 frontend/
   src/pages/      public site, student app (/app), staff console (/console)
   src/components/ shared UI
+  scripts/        the prerenderer
   e2e/            Playwright journeys
   vercel.json     API proxy, headers, caching
 scraper/          the one-off tool that built the knowledge base JSON (not part of the runtime)
