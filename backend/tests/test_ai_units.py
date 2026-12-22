@@ -408,3 +408,23 @@ def test_kb_has_no_rupee_totals_frozen_at_an_old_rate():
     """Pound and euro totals are converted at answer time, so an answer can't contradict the calculator."""
     faqs = [c.text for c in load_kb().chunks if "total cost for the first year" in c.title]
     assert len(faqs) >= 3 and not any(re.search(r"≈ ₹|approximately ₹", t) for t in faqs)
+
+
+def test_rupee_figures_the_model_made_up_are_caught():
+    given = "Within the UK: London about ₹74 lakh. Pre-departure ₹2–3 lakh. TCS above ₹7,00,000."
+    assert not engine.unsupported_rupees("London is about ₹74 lakh, plus ₹2-3 lakh; £62,441 in all.", given)
+    assert not engine.unsupported_rupees("Above ₹7 lakh you pay TCS.", given)
+    assert engine.unsupported_rupees("£62,441 converts to about ₹53 lakh.", given) == [5_300_000]
+
+
+def test_a_reply_with_bad_conversions_is_retried_then_replaced(monkeypatch):
+    calls = []
+
+    async def bad_maths(system, history, **_):
+        calls.append(system)
+        return llm.LLMResult(text="It is about **₹153 lakh**.", provider="fake", model="fake")
+
+    monkeypatch.setattr(engine.llm, "complete", bad_maths)
+    reply = asyncio.run(engine.guest_answer("What does a master's in the UK cost in total?"))["answer"]
+    assert len(calls) == 2 and "Do no conversions" in calls[1]
+    assert "153" not in reply and reply.startswith("Typical first year")

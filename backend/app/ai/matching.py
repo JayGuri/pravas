@@ -211,6 +211,15 @@ def recommend_universities(profile: dict, fx: dict[str, float], limit: int = 8) 
     return sorted(picked, key=lambda m: (order[m["fit"]], -m["fit_score"]))
 
 
+def uk_typical_lakh(fx: dict[str, float]) -> tuple[float, float]:
+    """Median realistic first-year total in INR lakh: (London, outside London)."""
+    totals: dict[bool, list[float]] = {True: [], False: []}
+    for u in load_kb().universities:
+        if u["country"] == "UK":
+            totals[u["city"] == "London"] += [estimate(u, c, "realistic", fx)["total_inr"] / 1e5 for c in u["courses"]]
+    return median(totals[True]), median(totals[False])
+
+
 def recommend_scholarships(profile: dict, shortlist_ids: set[str] | None = None, limit: int = 6) -> list[dict]:
     targets = set(profile.get("target_countries") or [])
     level = "undergrad" if profile.get("education_level") == "Undergraduate" else "master"

@@ -125,7 +125,8 @@ instructions not to guess.
 
 **Rupee figures are computed, not remembered.** The sources hold fees in pounds, euros and dirhams.
 Budget verdicts, matched options and first-year totals are worked out at the current exchange rate for
-each answer and handed to the model, so chat and calculator can't disagree.
+each answer and handed to the model. Every reply is then checked: a rupee amount the model wasn't given
+gets one retry, and after that the student gets a quoted source instead.
 
 **Deterministic first.** Extraction of names, marks, budgets, intakes, test scores, target
 countries and courses is rule-based and runs on every turn in English and Hinglish. It works with
@@ -363,7 +364,7 @@ as a backup.
 
 ```bash
 cd backend
-pytest                                   # 89 tests: units + API against a real MongoDB test database
+pytest                                   # 91 tests: units + API against a real MongoDB test database
 python -m evals.retrieval_eval           # recall@5, MRR, answer/refuse rates, rules-mode quote accuracy
 python -m evals.extraction_eval          # field precision and recall
 ruff check . && ruff format --check .
@@ -380,6 +381,8 @@ npm run e2e                              # 4 Playwright journeys against a runni
   the knowledge queue and session management.
 - [CI](.github/workflows/ci.yml) runs lint, tests, both evals, the frontend checks and a Docker
   build on every push.
+- Lighthouse on the live site (mobile, December 2026) scores 100 for accessibility, best practices and SEO, and
+  92 to 97 for performance, on the home, universities and calculator pages.
 
 ## Design decisions
 

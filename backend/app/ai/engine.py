@@ -18,7 +18,7 @@ from pymongo.errors import DuplicateKeyError
 from app import live
 from app.ai import llm
 from app.ai.kb import public_sources
-from app.ai.matching import first_year_costs_lakh, recommend_universities
+from app.ai.matching import first_year_costs_lakh, recommend_universities, uk_typical_lakh
 from app.ai.nlu import PERSONAS, TurnFacts, classify_intent, detect_persona, detect_sentiment, extract_facts
 from app.ai.retrieval import Hit, best_lines, is_grounded, most_relevant, passages_for, search
 from app.ai.scoring import ALL_FIELDS, PROFILE_FIELDS, budget_fit, completeness, empty_profile, months_until, score_lead
@@ -189,6 +189,59 @@ _STUDY_COST = re.compile(r"\b(study\w*|degree|masters?|msc|mba|course|total|over
 _COST_TERMS = "total cost first year"  # how the sources phrase it
 
 
+def _uk_split_line() -> str:
+    london, outside = uk_typical_lakh(fx_rates())
+    return f"Within the UK: London about ₹{london:.0f} lakh, outside London about ₹{outside:.0f} lakh."
+
+
+_RUPEES = re.compile(
+    r"(₹|\brs\.?|\binr)?\s*(\d[\d,]*(?:\.\d+)?)(?:\s*(?:-|\u2010|\u2011|–|—|to)\s*₹?\s*(\d[\d,]*(?:\.\d+)?))?"
+    r"\s*(lakhs?|lacs?|crores?|L\b)?",
+    re.I,
+)
+
+
+def _rupee_amounts(text: str) -> list[float]:
+    """Every rupee amount in the text, in rupees: '₹4–5 lakh' gives 400000 and 500000."""
+    out = []
+    for symbol, first, second, unit in _RUPEES.findall(text):
+        if not (symbol or unit):
+            continue
+        scale = 1e7 if unit.lower().startswith("cr") else 1e5 if unit else 1
+        out += [float(n.replace(",", "")) * scale for n in (first, second) if n]
+    return out
+
+
+def unsupported_rupees(reply: str, given: str) -> list[float]:
+    """Rupee amounts in a reply that appear nowhere in what the model was given, allowing for rounding.
+    Models convert currencies badly, and a wrong total here can cost a family lakhs."""
+    known = _rupee_amounts(given)
+    return [
+        x
+        for x in _rupee_amounts(reply)
+        if not any(abs(x - k) <= max(0.02 * k, 50_000 if k >= 1e6 else 0) for k in known)
+    ]
+
+
+async def _grounded_completion(
+    system: str, history: list[dict], max_tokens: int, tries: int = 2
+) -> llm.LLMResult | None:
+    """The model's reply, if its rupee figures check out. One retry, then None: the caller quotes a source instead."""
+    given = system + "\n" + "\n".join(m["content"] for m in history)
+    for attempt in range(tries):
+        result = await llm.complete(system, history, max_tokens=max_tokens)
+        if result is None:
+            return None
+        result.text = re.sub(r"\*\*(.+?)\*\*", r"\1", result.text)  # replies are shown as plain text
+        wrong = unsupported_rupees(result.text, given)
+        if not wrong:
+            return result
+        logger.warning("{} gave rupee figures it was never given (attempt {}): {}", result.provider, attempt + 1, wrong)
+        if attempt == 0:
+            system += "\n\nLeave out every rupee amount that isn't written above, word for word. Do no conversions."
+    return None
+
+
 def is_study_cost(text: str, intent: str) -> bool:
     """'What does a master's in Ireland cost?', not 'How much money must I show for the visa?'"""
     return intent == "cost_inquiry" and bool(_STUDY_COST.search(text)) and not re.search(r"\bvisa\b", text, re.I)
@@ -278,6 +331,8 @@ Rules:
   KNOWLEDGE passages, the budget check, matched options and first-year costs given here. If they don't cover
   the question, say so and offer a Pravas counsellor to confirm. Never invent numbers,
   and never say you'll look something up or get back to them.
+- Rupee amounts: only repeat ones written in this prompt. Never convert pounds, euros or dirhams to rupees
+  yourself; give the foreign amount as it is.
 - Length: {style}
 - Ask at most one question per reply. {ask}
 - {_language_rule(conv.get("language", "en-IN"))}
@@ -287,7 +342,7 @@ Rules:
 
 Student persona: {PERSONAS.get(lead.get("persona", "explorer"))}
 Known about the student: {json.dumps(known, ensure_ascii=False, default=str)}{budget}{memory}
-First-year costs: {first_year_line(["UK", "Ireland", "UAE"])}
+First-year costs: {first_year_line(["UK", "Ireland", "UAE"])} {_uk_split_line()}
 
 KNOWLEDGE:
 {knowledge}"""
@@ -494,10 +549,11 @@ async def handle_turn(db, conv: dict, text: str) -> dict:
     # Hindi and Marathi chats, which match them less reliably, still go to the model with the no-guessing rules.
     result = None
     if grounded or not informational or conv.get("language", "en-IN") != "en-IN":
-        result = await llm.complete(
+        result = await _grounded_completion(
             build_system_prompt(lead, working, passages, next_q),
             _history(working),
             max_tokens=400 if conv["channel"] == "phone" else 700,
+            tries=1 if conv["channel"] == "phone" else 2,  # Twilio drops a call after 15 silent seconds
         )
     if result:
         reply, provider = result.text, result.provider
@@ -569,7 +625,7 @@ async def guest_answer(question: str) -> dict:
     else:
         # Answers stand alone here, so only someone who described themselves gets a follow-up question.
         next_q = None if informational else pick_next_question(lead, conv)
-        result = await llm.complete(build_system_prompt(lead, conv, passages, next_q), _history(conv), max_tokens=700)
+        result = await _grounded_completion(build_system_prompt(lead, conv, passages, next_q), _history(conv), 700)
         reply = (
             result.text
             if result
