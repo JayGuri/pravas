@@ -22,10 +22,10 @@ from app.core import ApiError, chat_limiter, current_user, iso, not_found, now, 
 from app.db import get_db
 from app.serialize import (
     appointment_out,
-    conversation_out,
     conversation_summary,
     profile_out,
     score_out,
+    student_conversation_out,
     turn_out,
 )
 
@@ -125,7 +125,7 @@ async def _own_conversation(conv_id: str, user: dict) -> dict:
 
 @router.get("/me/conversations/{conv_id}")
 async def my_conversation(conv_id: str, user: dict = Depends(require_student)):
-    return conversation_out(await _own_conversation(conv_id, user))
+    return student_conversation_out(await _own_conversation(conv_id, user))
 
 
 class NewConversationIn(BaseModel):
@@ -142,7 +142,7 @@ async def new_conversation(body: NewConversationIn | None = None, user: dict = D
         await engine.end_conversation(db, old)
     lead = await db.leads.find_one({"_id": lead["_id"]})
     conv = await engine.start_conversation(db, lead, "web", (body or NewConversationIn()).language)
-    return conversation_out(conv)
+    return student_conversation_out(conv)
 
 
 class MessageIn(BaseModel):
@@ -179,7 +179,7 @@ async def send_message(conv_id: str, body: MessageIn, user: dict = Depends(requi
 @router.post("/chat/conversations/{conv_id}/end")
 async def end_chat(conv_id: str, user: dict = Depends(require_student)):
     conv = await _own_conversation(conv_id, user)
-    return conversation_out(await engine.end_conversation(get_db(), conv))
+    return student_conversation_out(await engine.end_conversation(get_db(), conv))
 
 
 # ── Appointments ────────────────────────────────────────────────────────

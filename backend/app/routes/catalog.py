@@ -4,13 +4,14 @@ from __future__ import annotations
 
 from typing import Literal
 
-from fastapi import APIRouter, Query
-from pydantic import BaseModel, Field
+from fastapi import APIRouter, Query, Request
+from pydantic import BaseModel, ConfigDict, Field
 
 from app import integrations
+from app.ai import engine
 from app.ai.kb import load_kb
 from app.ai.matching import estimate
-from app.core import ApiError, not_found
+from app.core import ApiError, client_key, guest_daily_limiter, guest_limiter, not_found
 
 router = APIRouter(prefix="/catalog", tags=["catalog"])
 
@@ -20,8 +21,8 @@ Country = Literal["UK", "Ireland", "UAE"]
 def _summary(u: dict) -> dict:
     out = {k: v for k, v in u.items() if k != "courses"}
     out["course_count"] = len(u.get("courses", []))
-    fees = [c["fee"] for c in u.get("courses", []) if c.get("fee")]
-    out["fee_from"] = min(fees) if fees else None
+    for name, field in (("fee_from", "fee"), ("ielts_from", "ielts_min"), ("percent_from", "min_percentage")):
+        out[name] = min((c[field] for c in u.get("courses", []) if c.get(field)), default=None)
     return out
 
 
@@ -124,3 +125,16 @@ def cost_estimate(body: EstimateIn):
         "course": course,
         "university": {"id": uni["id"], "name": uni["name"]},
     }
+
+
+class AskIn(BaseModel):
+    model_config = ConfigDict(str_strip_whitespace=True)
+    question: str = Field(min_length=3, max_length=300)
+
+
+@router.post("/ask")
+async def ask(body: AskIn, request: Request):
+    """Try Priya without an account. The question and answer are not stored."""
+    guest_limiter.check(client_key(request))
+    guest_daily_limiter.check("all")
+    return await engine.guest_answer(body.question)

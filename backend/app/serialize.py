@@ -80,6 +80,17 @@ def brief_out(brief: dict | None) -> dict | None:
     return {**brief, "generated_at": iso(brief.get("generated_at"))}
 
 
+# The counsellor's assessment (lead class, objections, sales actions) stays on the console side.
+_STAFF_BRIEF = {"headline", "persona", "sentiment", "objections", "recommended_actions"}
+
+
+def student_conversation_out(conv: dict) -> dict:
+    out = conversation_out(conv)
+    if out["brief"]:
+        out["brief"] = {k: v for k, v in out["brief"].items() if k not in _STAFF_BRIEF}
+    return out
+
+
 def conversation_out(conv: dict, lead: dict | None = None) -> dict:
     out = {
         "id": str(conv["_id"]),

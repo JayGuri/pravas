@@ -1,0 +1,3938 @@
+{
+ "universities": [
+  {
+   "id": "imperial_college_london",
+   "name": "Imperial College London",
+   "short_name": "Imperial",
+   "country": "UK",
+   "city": "London",
+   "region": "london",
+   "type": "Russell Group",
+   "qs_rank": 2,
+   "website": "imperial.ac.uk",
+   "acceptance_tier": "highly_selective",
+   "acceptance_rate": "15-25% for Masters",
+   "tuition_band": "premium",
+   "subject_strengths": [
+    "Engineering",
+    "Computing",
+    "AI",
+    "Finance",
+    "Data Science",
+    "Physics",
+    "Management"
+   ],
+   "notable": "#2 QS World. STEM powerhouse. Very competitive. Apply by January for competitive programs.",
+   "intakes": [
+    "October"
+   ],
+   "deposit_gbp": 3000,
+   "three_year_degree_accepted": true,
+   "currency": "GBP",
+   "course_count": 6,
+   "fee_from": 40250,
+   "ielts_from": 7.0,
+   "percent_from": 65
+  },
+  {
+   "id": "ucl",
+   "name": "University College London",
+   "short_name": "UCL",
+   "country": "UK",
+   "city": "London",
+   "region": "london",
+   "type": "Russell Group",
+   "qs_rank": 9,
+   "website": "ucl.ac.uk",
+   "acceptance_tier": "highly_selective",
+   "acceptance_rate": "20-30% for Masters",
+   "tuition_band": "premium",
+   "subject_strengths": [
+    "Computer Science",
+    "Data Science",
+    "Finance",
+    "Machine Learning",
+    "Management",
+    "Law",
+    "Architecture"
+   ],
+   "notable": "One of the highest-ranked universities accepting 3-year Indian degrees. Strong Indian alumni network.",
+   "intakes": [
+    "September"
+   ],
+   "deposit_gbp": 2000,
+   "three_year_degree_accepted": true,
+   "currency": "GBP",
+   "course_count": 6,
+   "fee_from": 33600,
+   "ielts_from": 7.0,
+   "percent_from": 65
+  },
+  {
+   "id": "university_of_edinburgh",
+   "name": "University of Edinburgh",
+   "short_name": "Edinburgh",
+   "country": "UK",
+   "city": "Edinburgh",
+   "region": "scotland",
+   "type": "Russell Group",
+   "qs_rank": 27,
+   "website": "ed.ac.uk",
+   "acceptance_tier": "selective",
+   "acceptance_rate": "30-40% for Masters",
+   "tuition_band": "high",
+   "subject_strengths": [
+    "Computer Science",
+    "Data Science",
+    "Business",
+    "Finance",
+    "Engineering",
+    "Informatics",
+    "AI"
+   ],
+   "notable": "Top-10 UK university. Beautiful historic city. Strong for AI and Informatics. 3-year Indian degree accepted.",
+   "intakes": [
+    "September"
+   ],
+   "deposit_gbp": 3000,
+   "three_year_degree_accepted": true,
+   "currency": "GBP",
+   "course_count": 5,
+   "fee_from": 32500,
+   "ielts_from": 6.5,
+   "percent_from": 60
+  },
+  {
+   "id": "university_of_manchester",
+   "name": "University of Manchester",
+   "short_name": "Manchester",
+   "country": "UK",
+   "city": "Manchester",
+   "region": "north_england",
+   "type": "Russell Group",
+   "qs_rank": 34,
+   "website": "manchester.ac.uk",
+   "acceptance_tier": "selective",
+   "acceptance_rate": "35-45% for Masters",
+   "tuition_band": "high",
+   "subject_strengths": [
+    "Computer Science",
+    "Data Science",
+    "Engineering",
+    "Business",
+    "Biotechnology",
+    "MBA",
+    "Finance"
+   ],
+   "notable": "Large Indian community. Very affordable outside London. Alliance Manchester Business School is world-renowned.",
+   "intakes": [
+    "September"
+   ],
+   "deposit_gbp": 2000,
+   "three_year_degree_accepted": true,
+   "currency": "GBP",
+   "course_count": 5,
+   "fee_from": 28000,
+   "ielts_from": 6.5,
+   "percent_from": 60
+  },
+  {
+   "id": "kings_college_london",
+   "name": "King's College London",
+   "short_name": "KCL",
+   "country": "UK",
+   "city": "London",
+   "region": "london",
+   "type": "Russell Group",
+   "qs_rank": 40,
+   "website": "kcl.ac.uk",
+   "acceptance_tier": "selective",
+   "acceptance_rate": "25-35% for Masters",
+   "tuition_band": "high",
+   "subject_strengths": [
+    "Law",
+    "Medicine",
+    "Business",
+    "Computer Science",
+    "Neuroscience",
+    "International Relations"
+   ],
+   "notable": "Top 5 in UK for Law. Located in heart of London. Strong for health sciences and humanities.",
+   "intakes": [
+    "September"
+   ],
+   "deposit_gbp": 2000,
+   "three_year_degree_accepted": true,
+   "currency": "GBP",
+   "course_count": 4,
+   "fee_from": 27000,
+   "ielts_from": 7.0,
+   "percent_from": 60
+  },
+  {
+   "id": "lse",
+   "name": "London School of Economics and Political Science",
+   "short_name": "LSE",
+   "country": "UK",
+   "city": "London",
+   "region": "london",
+   "type": "Russell Group",
+   "qs_rank": 46,
+   "website": "lse.ac.uk",
+   "acceptance_tier": "highly_selective",
+   "acceptance_rate": "20-30% for Masters",
+   "tuition_band": "premium",
+   "subject_strengths": [
+    "Finance",
+    "Economics",
+    "Data Science",
+    "Law",
+    "Management",
+    "Social Sciences",
+    "Political Science"
+   ],
+   "notable": "World-leading for Economics, Finance, and Social Sciences. Central London. Very competitive.",
+   "intakes": [
+    "September"
+   ],
+   "deposit_gbp": 2000,
+   "three_year_degree_accepted": true,
+   "currency": "GBP",
+   "course_count": 5,
+   "fee_from": 26832,
+   "ielts_from": 7.0,
+   "percent_from": 65
+  },
+  {
+   "id": "university_of_bristol",
+   "name": "University of Bristol",
+   "short_name": "Bristol",
+   "country": "UK",
+   "city": "Bristol",
+   "region": "south_england_southwest",
+   "type": "Russell Group",
+   "qs_rank": 54,
+   "website": "bristol.ac.uk",
+   "acceptance_tier": "selective",
+   "acceptance_rate": "35-45% for Masters",
+   "tuition_band": "mid_high",
+   "subject_strengths": [
+    "Computer Science",
+    "Robotics",
+    "Data Science",
+    "Engineering",
+    "Physics",
+    "Medicine"
+   ],
+   "notable": "Beautiful city. Strong Engineering and Sciences. Good value vs London. GREAT Scholarship participating.",
+   "intakes": [
+    "September"
+   ],
+   "deposit_gbp": 2000,
+   "three_year_degree_accepted": true,
+   "currency": "GBP",
+   "course_count": 4,
+   "fee_from": 27900,
+   "ielts_from": 6.5,
+   "percent_from": 60
+  },
+  {
+   "id": "university_of_warwick",
+   "name": "University of Warwick",
+   "short_name": "Warwick",
+   "country": "UK",
+   "city": "Coventry",
+   "region": "midlands",
+   "type": "Russell Group",
+   "qs_rank": 69,
+   "website": "warwick.ac.uk",
+   "acceptance_tier": "selective",
+   "acceptance_rate": "35-45% for Masters",
+   "tuition_band": "mid_high",
+   "subject_strengths": [
+    "Finance",
+    "Business",
+    "Computer Science",
+    "Engineering",
+    "Data Analytics",
+    "Economics"
+   ],
+   "notable": "WBS (Warwick Business School) is triple-accredited. Strong for Finance and Business. More affordable than London.",
+   "intakes": [
+    "September"
+   ],
+   "deposit_gbp": 2000,
+   "three_year_degree_accepted": true,
+   "currency": "GBP",
+   "course_count": 5,
+   "fee_from": 26950,
+   "ielts_from": 6.5,
+   "percent_from": 60
+  },
+  {
+   "id": "university_of_glasgow",
+   "name": "University of Glasgow",
+   "short_name": "Glasgow",
+   "country": "UK",
+   "city": "Glasgow",
+   "region": "scotland",
+   "type": "Russell Group",
+   "qs_rank": 78,
+   "website": "gla.ac.uk",
+   "acceptance_tier": "selective",
+   "acceptance_rate": "40-50% for Masters",
+   "tuition_band": "mid_high",
+   "subject_strengths": [
+    "Computer Science",
+    "Engineering",
+    "Medicine",
+    "Business",
+    "Law",
+    "Veterinary Science"
+   ],
+   "notable": "Russell Group. Affordable Scottish city. Strong research university. Large international student community.",
+   "intakes": [
+    "September"
+   ],
+   "deposit_gbp": 2000,
+   "three_year_degree_accepted": true,
+   "currency": "GBP",
+   "course_count": 3,
+   "fee_from": 26000,
+   "ielts_from": 6.5,
+   "percent_from": 60
+  },
+  {
+   "id": "university_of_birmingham",
+   "name": "University of Birmingham",
+   "short_name": "Birmingham",
+   "country": "UK",
+   "city": "Birmingham",
+   "region": "midlands",
+   "type": "Russell Group",
+   "qs_rank": 84,
+   "website": "birmingham.ac.uk",
+   "acceptance_tier": "selective",
+   "acceptance_rate": "40-50% for Masters",
+   "tuition_band": "mid",
+   "subject_strengths": [
+    "Computer Science",
+    "Data Science",
+    "Business",
+    "Finance",
+    "Engineering",
+    "Law"
+   ],
+   "notable": "Second largest city in UK. Large Indian community. Good employment outcomes. Affordable living.",
+   "intakes": [
+    "September"
+   ],
+   "deposit_gbp": 2000,
+   "three_year_degree_accepted": true,
+   "currency": "GBP",
+   "course_count": 4,
+   "fee_from": 24500,
+   "ielts_from": 6.5,
+   "percent_from": 55
+  },
+  {
+   "id": "university_of_leeds",
+   "name": "University of Leeds",
+   "short_name": "Leeds",
+   "country": "UK",
+   "city": "Leeds",
+   "region": "north_england",
+   "type": "Russell Group",
+   "qs_rank": 86,
+   "website": "leeds.ac.uk",
+   "acceptance_tier": "selective",
+   "acceptance_rate": "40-50% for Masters",
+   "tuition_band": "mid",
+   "subject_strengths": [
+    "Data Science",
+    "Computer Science",
+    "Finance",
+    "Business",
+    "Engineering",
+    "Cybersecurity"
+   ],
+   "notable": "Vibrant student city. Good Indian community. Strong for Data Science and Business. Affordable living.",
+   "intakes": [
+    "September"
+   ],
+   "deposit_gbp": 1500,
+   "three_year_degree_accepted": true,
+   "currency": "GBP",
+   "course_count": 5,
+   "fee_from": 24500,
+   "ielts_from": 6.5,
+   "percent_from": 55
+  },
+  {
+   "id": "trinity_college_dublin",
+   "name": "Trinity College Dublin",
+   "short_name": "TCD",
+   "country": "Ireland",
+   "city": "Dublin",
+   "region": "dublin",
+   "type": "Top Tier Irish University",
+   "qs_rank": 87,
+   "website": "tcd.ie",
+   "acceptance_tier": "selective",
+   "acceptance_rate": "25-35% for Masters",
+   "tuition_band": "high",
+   "subject_strengths": [
+    "Computer Science",
+    "Law",
+    "Business",
+    "Engineering",
+    "Medicine",
+    "Data Science"
+   ],
+   "notable": "Ireland's most prestigious and oldest university. Heart of Dublin. Internationally recognised degree. 2-year post-study stay-back.",
+   "intakes": [
+    "September"
+   ],
+   "deposit_gbp": null,
+   "three_year_degree_accepted": true,
+   "currency": "EUR",
+   "course_count": 4,
+   "fee_from": 18500,
+   "ielts_from": 6.5,
+   "percent_from": 60
+  },
+  {
+   "id": "university_of_nottingham",
+   "name": "University of Nottingham",
+   "short_name": "Nottingham",
+   "country": "UK",
+   "city": "Nottingham",
+   "region": "midlands",
+   "type": "Russell Group",
+   "qs_rank": 103,
+   "website": "nottingham.ac.uk",
+   "acceptance_tier": "accessible",
+   "acceptance_rate": "50-60% for Masters",
+   "tuition_band": "mid",
+   "subject_strengths": [
+    "Computer Science",
+    "Finance",
+    "Business",
+    "Pharmacy",
+    "Engineering",
+    "Agriculture"
+   ],
+   "notable": "Beautiful campus. Good for Finance and Business. Affordable city. January intake available for some courses.",
+   "intakes": [
+    "September"
+   ],
+   "deposit_gbp": 2000,
+   "three_year_degree_accepted": true,
+   "currency": "GBP",
+   "course_count": 3,
+   "fee_from": 25500,
+   "ielts_from": 6.5,
+   "percent_from": 60
+  },
+  {
+   "id": "university_of_sheffield",
+   "name": "University of Sheffield",
+   "short_name": "Sheffield",
+   "country": "UK",
+   "city": "Sheffield",
+   "region": "north_england",
+   "type": "Russell Group",
+   "qs_rank": 107,
+   "website": "sheffield.ac.uk",
+   "acceptance_tier": "accessible",
+   "acceptance_rate": "50-60% for Masters",
+   "tuition_band": "mid",
+   "subject_strengths": [
+    "Engineering",
+    "Computer Science",
+    "Business",
+    "MBA",
+    "Architecture",
+    "Medicine"
+   ],
+   "notable": "Ranked #1 UK university for student experience. Very affordable city. Strong engineering programs.",
+   "intakes": [
+    "September"
+   ],
+   "deposit_gbp": 2000,
+   "three_year_degree_accepted": true,
+   "currency": "GBP",
+   "course_count": 4,
+   "fee_from": 22700,
+   "ielts_from": 6.0,
+   "percent_from": 55
+  },
+  {
+   "id": "university_college_dublin",
+   "name": "University College Dublin",
+   "short_name": "UCD",
+   "country": "Ireland",
+   "city": "Dublin",
+   "region": "dublin",
+   "type": "Top Tier Irish University",
+   "qs_rank": 181,
+   "website": "ucd.ie",
+   "acceptance_tier": "selective",
+   "acceptance_rate": "35-50% for Masters",
+   "tuition_band": "mid_high",
+   "subject_strengths": [
+    "Computer Science",
+    "Data Analytics",
+    "Business",
+    "Finance",
+    "Engineering",
+    "Law"
+   ],
+   "notable": "Ireland's largest research university. Ireland's #1 for graduate employment. Google, Meta, LinkedIn, Microsoft all nearby in Dublin's Silicon Docks.",
+   "intakes": [
+    "September"
+   ],
+   "deposit_gbp": null,
+   "three_year_degree_accepted": true,
+   "currency": "EUR",
+   "course_count": 4,
+   "fee_from": 17400,
+   "ielts_from": 6.5,
+   "percent_from": 55
+  },
+  {
+   "id": "cardiff_university",
+   "name": "Cardiff University",
+   "short_name": "Cardiff",
+   "country": "UK",
+   "city": "Cardiff",
+   "region": "wales",
+   "type": "Russell Group",
+   "qs_rank": 186,
+   "website": "cardiff.ac.uk",
+   "acceptance_tier": "accessible",
+   "acceptance_rate": "50-60% for Masters",
+   "tuition_band": "affordable",
+   "subject_strengths": [
+    "Engineering",
+    "Computer Science",
+    "Business",
+    "MBA",
+    "Law",
+    "Medicine"
+   ],
+   "notable": "Most affordable Russell Group in UK. Growing tech hub. Capital city of Wales. Low cost of living.",
+   "intakes": [
+    "September"
+   ],
+   "deposit_gbp": 2000,
+   "three_year_degree_accepted": true,
+   "currency": "GBP",
+   "course_count": 3,
+   "fee_from": 22000,
+   "ielts_from": 6.0,
+   "percent_from": 55
+  },
+  {
+   "id": "university_college_cork",
+   "name": "University College Cork",
+   "short_name": "UCC",
+   "country": "Ireland",
+   "city": "Cork",
+   "region": "cork",
+   "type": "Top Tier Irish University",
+   "qs_rank": 281,
+   "website": "ucc.ie",
+   "acceptance_tier": "accessible",
+   "acceptance_rate": "50-65% for Masters",
+   "tuition_band": "mid",
+   "subject_strengths": [
+    "Computer Science",
+    "Data Science",
+    "Software Engineering",
+    "Business",
+    "Pharmacy",
+    "Medicine"
+   ],
+   "notable": "More affordable than Dublin. Cork is Ireland's 2nd city. Lower living costs. Apple and Amazon offices in Cork. Very welcoming to Indian students.",
+   "intakes": [
+    "September"
+   ],
+   "deposit_gbp": null,
+   "three_year_degree_accepted": true,
+   "currency": "EUR",
+   "course_count": 4,
+   "fee_from": 16500,
+   "ielts_from": 6.0,
+   "percent_from": 55
+  },
+  {
+   "id": "heriot_watt_university",
+   "name": "Heriot-Watt University",
+   "short_name": "Heriot-Watt",
+   "country": "UK",
+   "city": "Edinburgh",
+   "region": "scotland",
+   "type": "Research University",
+   "qs_rank": 287,
+   "website": "hw.ac.uk",
+   "acceptance_tier": "accessible",
+   "acceptance_rate": "55-65% for Masters",
+   "tuition_band": "mid",
+   "subject_strengths": [
+    "Engineering",
+    "Petroleum Engineering",
+    "Actuarial Science",
+    "Business",
+    "Computer Science",
+    "Architecture"
+   ],
+   "notable": "Best in UK for Petroleum Engineering. Campus also in Dubai. Strong industry links. Edinburgh campuses.",
+   "intakes": [
+    "September",
+    "January"
+   ],
+   "deposit_gbp": 2000,
+   "three_year_degree_accepted": true,
+   "currency": "GBP",
+   "course_count": 3,
+   "fee_from": 21500,
+   "ielts_from": 6.5,
+   "percent_from": 55
+  },
+  {
+   "id": "queens_university_belfast",
+   "name": "Queen's University Belfast",
+   "short_name": "QUB",
+   "country": "UK",
+   "city": "Belfast",
+   "region": "northern_ireland",
+   "type": "Russell Group",
+   "qs_rank": 301,
+   "website": "qub.ac.uk",
+   "acceptance_tier": "accessible",
+   "acceptance_rate": "50-65% for Masters",
+   "tuition_band": "affordable",
+   "subject_strengths": [
+    "Computer Science",
+    "Engineering",
+    "Law",
+    "Business",
+    "Medicine",
+    "Data Science"
+   ],
+   "notable": "Cheapest cost of living in UK. Russell Group university. GREAT Scholarship participating. No visa to visit Republic of Ireland.",
+   "intakes": [
+    "September"
+   ],
+   "deposit_gbp": 2000,
+   "three_year_degree_accepted": true,
+   "currency": "GBP",
+   "course_count": 3,
+   "fee_from": 18500,
+   "ielts_from": 6.0,
+   "percent_from": 55
+  },
+  {
+   "id": "university_of_galway",
+   "name": "University of Galway",
+   "short_name": "Galway",
+   "country": "Ireland",
+   "city": "Galway",
+   "region": "galway",
+   "type": "Top Tier Irish University",
+   "qs_rank": 351,
+   "website": "universityofgalway.ie",
+   "acceptance_tier": "accessible",
+   "acceptance_rate": "55-70% for Masters",
+   "tuition_band": "affordable",
+   "subject_strengths": [
+    "Data Analytics",
+    "Computer Science",
+    "Biomedical Engineering",
+    "Marine Science",
+    "Law",
+    "Medicine"
+   ],
+   "notable": "Most affordable cost of living in Ireland. Beautiful Atlantic coast city. Strong in Medicine and Engineering. Lower fees than Dublin.",
+   "intakes": [
+    "September"
+   ],
+   "deposit_gbp": null,
+   "three_year_degree_accepted": true,
+   "currency": "EUR",
+   "course_count": 3,
+   "fee_from": 13000,
+   "ielts_from": 6.0,
+   "percent_from": 55
+  },
+  {
+   "id": "dublin_city_university",
+   "name": "Dublin City University",
+   "short_name": "DCU",
+   "country": "Ireland",
+   "city": "Dublin",
+   "region": "dublin",
+   "type": "Modern Irish University",
+   "qs_rank": 601,
+   "website": "dcu.ie",
+   "acceptance_tier": "accessible",
+   "acceptance_rate": "55-65% for Masters",
+   "tuition_band": "affordable",
+   "subject_strengths": [
+    "Computing",
+    "Data Analytics",
+    "Business",
+    "Journalism",
+    "International Business",
+    "Engineering"
+   ],
+   "notable": "Most affordable major Dublin university. Free application. High acceptance rate. Good for 50-60% profiles. Strong industry links.",
+   "intakes": [
+    "September"
+   ],
+   "deposit_gbp": null,
+   "three_year_degree_accepted": true,
+   "currency": "EUR",
+   "course_count": 3,
+   "fee_from": 13500,
+   "ielts_from": 6.0,
+   "percent_from": 50
+  },
+  {
+   "id": "university_of_limerick",
+   "name": "University of Limerick",
+   "short_name": "UL",
+   "country": "Ireland",
+   "city": "Limerick",
+   "region": "limerick",
+   "type": "Technological University",
+   "qs_rank": 640,
+   "website": "ul.ie",
+   "acceptance_tier": "accessible",
+   "acceptance_rate": "60-75% for Masters",
+   "tuition_band": "affordable",
+   "subject_strengths": [
+    "Computer Science",
+    "AI",
+    "Business Analytics",
+    "Engineering",
+    "Sport Sciences",
+    "Healthcare"
+   ],
+   "notable": "Most affordable Irish university. Very strong industry co-op programs. Good for tech roles. GOI-IES scholarship eligible.",
+   "intakes": [
+    "September"
+   ],
+   "deposit_gbp": null,
+   "three_year_degree_accepted": true,
+   "currency": "EUR",
+   "course_count": 2,
+   "fee_from": 14000,
+   "ielts_from": 6.0,
+   "percent_from": 50
+  },
+  {
+   "id": "coventry_university",
+   "name": "Coventry University",
+   "short_name": "Coventry",
+   "country": "UK",
+   "city": "Coventry",
+   "region": "midlands",
+   "type": "Modern University",
+   "qs_rank": 801,
+   "website": "coventry.ac.uk",
+   "acceptance_tier": "accessible",
+   "acceptance_rate": "70-80% for Masters",
+   "tuition_band": "affordable",
+   "subject_strengths": [
+    "Business",
+    "Engineering",
+    "Computer Science",
+    "MBA",
+    "Law",
+    "Nursing"
+   ],
+   "notable": "Very accessible. January intake available. Good for students with 50-60% profiles. Reasonable fees.",
+   "intakes": [
+    "September",
+    "January"
+   ],
+   "deposit_gbp": 2000,
+   "three_year_degree_accepted": true,
+   "currency": "GBP",
+   "course_count": 3,
+   "fee_from": 17600,
+   "ielts_from": 6.0,
+   "percent_from": 50
+  },
+  {
+   "id": "griffith_college_dublin",
+   "name": "Griffith College Dublin",
+   "short_name": "Griffith",
+   "country": "Ireland",
+   "city": "Dublin",
+   "region": "dublin",
+   "type": "Private College",
+   "qs_rank": null,
+   "website": "griffith.ie",
+   "acceptance_tier": "open",
+   "acceptance_rate": "70-80%",
+   "tuition_band": "budget",
+   "subject_strengths": [
+    "Computing",
+    "International Business",
+    "Data Analytics",
+    "Law",
+    "Journalism"
+   ],
+   "notable": "Lowest fees of any Dublin institution. Very accessible entry requirements. Good for students with lower profiles or backlogs. 2-year stay-back still applies.",
+   "intakes": [
+    "September"
+   ],
+   "deposit_gbp": null,
+   "three_year_degree_accepted": true,
+   "currency": "EUR",
+   "course_count": 3,
+   "fee_from": 11500,
+   "ielts_from": 6.0,
+   "percent_from": 45
+  },
+  {
+   "id": "heriot_watt_dubai",
+   "name": "Heriot-Watt University Dubai",
+   "short_name": "Heriot-Watt Dubai",
+   "country": "UAE",
+   "city": "Dubai",
+   "region": "dubai",
+   "type": "International Branch Campus",
+   "qs_rank": null,
+   "website": "hw.ac.uk/dubai",
+   "acceptance_tier": "selective",
+   "acceptance_rate": "~60%",
+   "tuition_band": "mid",
+   "subject_strengths": [
+    "Engineering",
+    "Computer Science",
+    "Business",
+    "Petroleum Engineering",
+    "Actuarial Science",
+    "Architecture"
+   ],
+   "notable": "Scottish Russell Group equivalent campus. Same UK degree as Edinburgh campus. First overseas UK university in DIAC (2005). 5-star KHDA rating. No income tax in UAE.",
+   "intakes": [
+    "September",
+    "January",
+    "April"
+   ],
+   "deposit_gbp": null,
+   "three_year_degree_accepted": true,
+   "currency": "AED",
+   "course_count": 5,
+   "fee_from": 70000,
+   "ielts_from": 6.5,
+   "percent_from": 55
+  },
+  {
+   "id": "middlesex_university_dubai",
+   "name": "Middlesex University Dubai",
+   "short_name": "MDX Dubai",
+   "country": "UAE",
+   "city": "Dubai",
+   "region": "dubai",
+   "type": "International Branch Campus",
+   "qs_rank": null,
+   "website": "mdx.ac.ae",
+   "acceptance_tier": "accessible",
+   "acceptance_rate": "65-75%",
+   "tuition_band": "affordable",
+   "subject_strengths": [
+    "Business",
+    "Law",
+    "Media",
+    "Psychology",
+    "IT",
+    "Design"
+   ],
+   "notable": "More accessible entry requirements than other Dubai campuses. UK degree awarded. Good for students with 55% profiles.",
+   "intakes": [
+    "September",
+    "January"
+   ],
+   "deposit_gbp": null,
+   "three_year_degree_accepted": true,
+   "currency": "AED",
+   "course_count": 3,
+   "fee_from": 58000,
+   "ielts_from": 6.0,
+   "percent_from": 55
+  },
+  {
+   "id": "university_of_birmingham_dubai",
+   "name": "University of Birmingham Dubai",
+   "short_name": "UoB Dubai",
+   "country": "UAE",
+   "city": "Dubai",
+   "region": "dubai",
+   "type": "International Branch Campus",
+   "qs_rank": null,
+   "website": "birmingham.ac.uk/dubai",
+   "acceptance_tier": "selective",
+   "acceptance_rate": "40-55%",
+   "tuition_band": "mid_high",
+   "subject_strengths": [
+    "Computer Science",
+    "Engineering",
+    "Business",
+    "Finance",
+    "Law",
+    "Economics"
+   ],
+   "notable": "Full Russell Group university campus. Identical UK degree. Strong for Finance, Engineering, Law. Higher fees than other Dubai campuses.",
+   "intakes": [
+    "September",
+    "January"
+   ],
+   "deposit_gbp": null,
+   "three_year_degree_accepted": true,
+   "currency": "AED",
+   "course_count": 3,
+   "fee_from": 85000,
+   "ielts_from": 6.5,
+   "percent_from": 60
+  },
+  {
+   "id": "university_of_wollongong_dubai",
+   "name": "University of Wollongong Dubai",
+   "short_name": "UOWD",
+   "country": "UAE",
+   "city": "Dubai",
+   "region": "dubai",
+   "type": "International Branch Campus",
+   "qs_rank": null,
+   "website": "uowdubai.ac.ae",
+   "acceptance_tier": "accessible",
+   "acceptance_rate": "50-65%",
+   "tuition_band": "mid",
+   "subject_strengths": [
+    "Business",
+    "IT",
+    "Engineering",
+    "Education",
+    "Health",
+    "MBA"
+   ],
+   "notable": "Australian university. Strong for MBA and Engineering. AACSB accredited Business School. Flexible payment plans.",
+   "intakes": [
+    "September",
+    "February"
+   ],
+   "deposit_gbp": null,
+   "three_year_degree_accepted": true,
+   "currency": "AED",
+   "course_count": 3,
+   "fee_from": 60000,
+   "ielts_from": 6.5,
+   "percent_from": 60
+  }
+ ],
+ "university": {
+  "ucl": {
+   "id": "ucl",
+   "name": "University College London",
+   "short_name": "UCL",
+   "country": "UK",
+   "city": "London",
+   "region": "london",
+   "type": "Russell Group",
+   "qs_rank": 9,
+   "website": "ucl.ac.uk",
+   "acceptance_tier": "highly_selective",
+   "acceptance_rate": "20-30% for Masters",
+   "tuition_band": "premium",
+   "subject_strengths": [
+    "Computer Science",
+    "Data Science",
+    "Finance",
+    "Machine Learning",
+    "Management",
+    "Law",
+    "Architecture"
+   ],
+   "notable": "One of the highest-ranked universities accepting 3-year Indian degrees. Strong Indian alumni network.",
+   "intakes": [
+    "September"
+   ],
+   "deposit_gbp": 2000,
+   "three_year_degree_accepted": true,
+   "currency": "GBP",
+   "courses": [
+    {
+     "name": "MSc Computer Science",
+     "level": "Masters",
+     "fee": 38700,
+     "currency": "GBP",
+     "duration": "1 year",
+     "ielts_min": 7.0,
+     "min_percentage": 70,
+     "intake": "September"
+    },
+    {
+     "name": "MSc Data Science",
+     "level": "Masters",
+     "fee": 38700,
+     "currency": "GBP",
+     "duration": "1 year",
+     "ielts_min": 7.0,
+     "min_percentage": 70,
+     "intake": "September"
+    },
+    {
+     "name": "MSc Financial Risk Management",
+     "level": "Masters",
+     "fee": 33600,
+     "currency": "GBP",
+     "duration": "1 year",
+     "ielts_min": 7.0,
+     "min_percentage": 65,
+     "intake": "September"
+    },
+    {
+     "name": "MSc Management",
+     "level": "Masters",
+     "fee": 38200,
+     "currency": "GBP",
+     "duration": "1 year",
+     "ielts_min": 7.0,
+     "min_percentage": 65,
+     "intake": "September"
+    },
+    {
+     "name": "MSc Machine Learning",
+     "level": "Masters",
+     "fee": 38700,
+     "currency": "GBP",
+     "duration": "1 year",
+     "ielts_min": 7.0,
+     "min_percentage": 70,
+     "intake": "September"
+    },
+    {
+     "name": "MBA",
+     "level": "MBA",
+     "fee": 54000,
+     "currency": "GBP",
+     "duration": "15 months",
+     "ielts_min": 7.5,
+     "min_percentage": 65,
+     "intake": "September"
+    }
+   ],
+   "scholarships": []
+  },
+  "imperial_college_london": {
+   "id": "imperial_college_london",
+   "name": "Imperial College London",
+   "short_name": "Imperial",
+   "country": "UK",
+   "city": "London",
+   "region": "london",
+   "type": "Russell Group",
+   "qs_rank": 2,
+   "website": "imperial.ac.uk",
+   "acceptance_tier": "highly_selective",
+   "acceptance_rate": "15-25% for Masters",
+   "tuition_band": "premium",
+   "subject_strengths": [
+    "Engineering",
+    "Computing",
+    "AI",
+    "Finance",
+    "Data Science",
+    "Physics",
+    "Management"
+   ],
+   "notable": "#2 QS World. STEM powerhouse. Very competitive. Apply by January for competitive programs.",
+   "intakes": [
+    "October"
+   ],
+   "deposit_gbp": 3000,
+   "three_year_degree_accepted": true,
+   "currency": "GBP",
+   "courses": [
+    {
+     "name": "MSc Computing",
+     "level": "Masters",
+     "fee": 40250,
+     "currency": "GBP",
+     "duration": "1 year",
+     "ielts_min": 7.0,
+     "min_percentage": 70,
+     "intake": "October"
+    },
+    {
+     "name": "MSc Artificial Intelligence",
+     "level": "Masters",
+     "fee": 40250,
+     "currency": "GBP",
+     "duration": "1 year",
+     "ielts_min": 7.0,
+     "min_percentage": 70,
+     "intake": "October"
+    },
+    {
+     "name": "MSc Data Science & Machine Learning",
+     "level": "Masters",
+     "fee": 40250,
+     "currency": "GBP",
+     "duration": "1 year",
+     "ielts_min": 7.0,
+     "min_percentage": 70,
+     "intake": "October"
+    },
+    {
+     "name": "MSc Management",
+     "level": "Masters",
+     "fee": 44000,
+     "currency": "GBP",
+     "duration": "1 year",
+     "ielts_min": 7.5,
+     "min_percentage": 65,
+     "intake": "October"
+    },
+    {
+     "name": "MSc Finance",
+     "level": "Masters",
+     "fee": 44000,
+     "currency": "GBP",
+     "duration": "1 year",
+     "ielts_min": 7.5,
+     "min_percentage": 65,
+     "intake": "October"
+    },
+    {
+     "name": "MEng Mechanical Engineering",
+     "level": "Undergraduate",
+     "fee": 40250,
+     "currency": "GBP",
+     "duration": "4 years",
+     "ielts_min": 7.0,
+     "min_percentage": null,
+     "intake": "October"
+    }
+   ],
+   "scholarships": []
+  },
+  "lse": {
+   "id": "lse",
+   "name": "London School of Economics and Political Science",
+   "short_name": "LSE",
+   "country": "UK",
+   "city": "London",
+   "region": "london",
+   "type": "Russell Group",
+   "qs_rank": 46,
+   "website": "lse.ac.uk",
+   "acceptance_tier": "highly_selective",
+   "acceptance_rate": "20-30% for Masters",
+   "tuition_band": "premium",
+   "subject_strengths": [
+    "Finance",
+    "Economics",
+    "Data Science",
+    "Law",
+    "Management",
+    "Social Sciences",
+    "Political Science"
+   ],
+   "notable": "World-leading for Economics, Finance, and Social Sciences. Central London. Very competitive.",
+   "intakes": [
+    "September"
+   ],
+   "deposit_gbp": 2000,
+   "three_year_degree_accepted": true,
+   "currency": "GBP",
+   "courses": [
+    {
+     "name": "MSc Finance",
+     "level": "Masters",
+     "fee": 38616,
+     "currency": "GBP",
+     "duration": "1 year",
+     "ielts_min": 7.5,
+     "min_percentage": 70,
+     "intake": "September"
+    },
+    {
+     "name": "MSc Economics",
+     "level": "Masters",
+     "fee": 34800,
+     "currency": "GBP",
+     "duration": "1 year",
+     "ielts_min": 7.5,
+     "min_percentage": 70,
+     "intake": "September"
+    },
+    {
+     "name": "MSc Data Science",
+     "level": "Masters",
+     "fee": 34800,
+     "currency": "GBP",
+     "duration": "1 year",
+     "ielts_min": 7.0,
+     "min_percentage": 70,
+     "intake": "September"
+    },
+    {
+     "name": "LLM",
+     "level": "Masters",
+     "fee": 26832,
+     "currency": "GBP",
+     "duration": "1 year",
+     "ielts_min": 7.5,
+     "min_percentage": 65,
+     "intake": "September"
+    },
+    {
+     "name": "MSc Management",
+     "level": "Masters",
+     "fee": 34416,
+     "currency": "GBP",
+     "duration": "1 year",
+     "ielts_min": 7.5,
+     "min_percentage": 65,
+     "intake": "September"
+    }
+   ],
+   "scholarships": []
+  },
+  "kings_college_london": {
+   "id": "kings_college_london",
+   "name": "King's College London",
+   "short_name": "KCL",
+   "country": "UK",
+   "city": "London",
+   "region": "london",
+   "type": "Russell Group",
+   "qs_rank": 40,
+   "website": "kcl.ac.uk",
+   "acceptance_tier": "selective",
+   "acceptance_rate": "25-35% for Masters",
+   "tuition_band": "high",
+   "subject_strengths": [
+    "Law",
+    "Medicine",
+    "Business",
+    "Computer Science",
+    "Neuroscience",
+    "International Relations"
+   ],
+   "notable": "Top 5 in UK for Law. Located in heart of London. Strong for health sciences and humanities.",
+   "intakes": [
+    "September"
+   ],
+   "deposit_gbp": 2000,
+   "three_year_degree_accepted": true,
+   "currency": "GBP",
+   "courses": [
+    {
+     "name": "MSc Computer Science",
+     "level": "Masters",
+     "fee": 34260,
+     "currency": "GBP",
+     "duration": "1 year",
+     "ielts_min": 7.0,
+     "min_percentage": 65,
+     "intake": "September"
+    },
+    {
+     "name": "MSc Data Science",
+     "level": "Masters",
+     "fee": 34260,
+     "currency": "GBP",
+     "duration": "1 year",
+     "ielts_min": 7.0,
+     "min_percentage": 65,
+     "intake": "September"
+    },
+    {
+     "name": "LLM International Law",
+     "level": "Masters",
+     "fee": 27000,
+     "currency": "GBP",
+     "duration": "1 year",
+     "ielts_min": 7.5,
+     "min_percentage": 65,
+     "intake": "September"
+    },
+    {
+     "name": "MSc International Business",
+     "level": "Masters",
+     "fee": 32500,
+     "currency": "GBP",
+     "duration": "1 year",
+     "ielts_min": 7.0,
+     "min_percentage": 60,
+     "intake": "September"
+    }
+   ],
+   "scholarships": []
+  },
+  "university_of_edinburgh": {
+   "id": "university_of_edinburgh",
+   "name": "University of Edinburgh",
+   "short_name": "Edinburgh",
+   "country": "UK",
+   "city": "Edinburgh",
+   "region": "scotland",
+   "type": "Russell Group",
+   "qs_rank": 27,
+   "website": "ed.ac.uk",
+   "acceptance_tier": "selective",
+   "acceptance_rate": "30-40% for Masters",
+   "tuition_band": "high",
+   "subject_strengths": [
+    "Computer Science",
+    "Data Science",
+    "Business",
+    "Finance",
+    "Engineering",
+    "Informatics",
+    "AI"
+   ],
+   "notable": "Top-10 UK university. Beautiful historic city. Strong for AI and Informatics. 3-year Indian degree accepted.",
+   "intakes": [
+    "September"
+   ],
+   "deposit_gbp": 3000,
+   "three_year_degree_accepted": true,
+   "currency": "GBP",
+   "courses": [
+    {
+     "name": "MSc Artificial Intelligence",
+     "level": "Masters",
+     "fee": 38500,
+     "currency": "GBP",
+     "duration": "1 year",
+     "ielts_min": 7.0,
+     "min_percentage": 70,
+     "intake": "September"
+    },
+    {
+     "name": "MSc Data Science",
+     "level": "Masters",
+     "fee": 37800,
+     "currency": "GBP",
+     "duration": "1 year",
+     "ielts_min": 7.0,
+     "min_percentage": 65,
+     "intake": "September"
+    },
+    {
+     "name": "MSc Computer Science",
+     "level": "Masters",
+     "fee": 37800,
+     "currency": "GBP",
+     "duration": "1 year",
+     "ielts_min": 7.0,
+     "min_percentage": 65,
+     "intake": "September"
+    },
+    {
+     "name": "MSc Finance",
+     "level": "Masters",
+     "fee": 35600,
+     "currency": "GBP",
+     "duration": "1 year",
+     "ielts_min": 6.5,
+     "min_percentage": 60,
+     "intake": "September"
+    },
+    {
+     "name": "MSc Business Administration",
+     "level": "Masters",
+     "fee": 32500,
+     "currency": "GBP",
+     "duration": "1 year",
+     "ielts_min": 6.5,
+     "min_percentage": 60,
+     "intake": "September"
+    }
+   ],
+   "scholarships": []
+  },
+  "university_of_manchester": {
+   "id": "university_of_manchester",
+   "name": "University of Manchester",
+   "short_name": "Manchester",
+   "country": "UK",
+   "city": "Manchester",
+   "region": "north_england",
+   "type": "Russell Group",
+   "qs_rank": 34,
+   "website": "manchester.ac.uk",
+   "acceptance_tier": "selective",
+   "acceptance_rate": "35-45% for Masters",
+   "tuition_band": "high",
+   "subject_strengths": [
+    "Computer Science",
+    "Data Science",
+    "Engineering",
+    "Business",
+    "Biotechnology",
+    "MBA",
+    "Finance"
+   ],
+   "notable": "Large Indian community. Very affordable outside London. Alliance Manchester Business School is world-renowned.",
+   "intakes": [
+    "September"
+   ],
+   "deposit_gbp": 2000,
+   "three_year_degree_accepted": true,
+   "currency": "GBP",
+   "courses": [
+    {
+     "name": "MSc Advanced Computer Science",
+     "level": "Masters",
+     "fee": 31500,
+     "currency": "GBP",
+     "duration": "1 year",
+     "ielts_min": 6.5,
+     "min_percentage": 65,
+     "intake": "September"
+    },
+    {
+     "name": "MSc Data Science",
+     "level": "Masters",
+     "fee": 31500,
+     "currency": "GBP",
+     "duration": "1 year",
+     "ielts_min": 6.5,
+     "min_percentage": 65,
+     "intake": "September"
+    },
+    {
+     "name": "MSc Artificial Intelligence",
+     "level": "Masters",
+     "fee": 31500,
+     "currency": "GBP",
+     "duration": "1 year",
+     "ielts_min": 6.5,
+     "min_percentage": 65,
+     "intake": "September"
+    },
+    {
+     "name": "MBA",
+     "level": "MBA",
+     "fee": 44000,
+     "currency": "GBP",
+     "duration": "1 year",
+     "ielts_min": 7.0,
+     "min_percentage": 60,
+     "intake": "September"
+    },
+    {
+     "name": "MSc Finance",
+     "level": "Masters",
+     "fee": 28000,
+     "currency": "GBP",
+     "duration": "1 year",
+     "ielts_min": 6.5,
+     "min_percentage": 60,
+     "intake": "September"
+    }
+   ],
+   "scholarships": []
+  },
+  "university_of_warwick": {
+   "id": "university_of_warwick",
+   "name": "University of Warwick",
+   "short_name": "Warwick",
+   "country": "UK",
+   "city": "Coventry",
+   "region": "midlands",
+   "type": "Russell Group",
+   "qs_rank": 69,
+   "website": "warwick.ac.uk",
+   "acceptance_tier": "selective",
+   "acceptance_rate": "35-45% for Masters",
+   "tuition_band": "mid_high",
+   "subject_strengths": [
+    "Finance",
+    "Business",
+    "Computer Science",
+    "Engineering",
+    "Data Analytics",
+    "Economics"
+   ],
+   "notable": "WBS (Warwick Business School) is triple-accredited. Strong for Finance and Business. More affordable than London.",
+   "intakes": [
+    "September"
+   ],
+   "deposit_gbp": 2000,
+   "three_year_degree_accepted": true,
+   "currency": "GBP",
+   "courses": [
+    {
+     "name": "MSc Data Analytics",
+     "level": "Masters",
+     "fee": 26950,
+     "currency": "GBP",
+     "duration": "1 year",
+     "ielts_min": 6.5,
+     "min_percentage": 60,
+     "intake": "September"
+    },
+    {
+     "name": "MSc Computer Science",
+     "level": "Masters",
+     "fee": 28500,
+     "currency": "GBP",
+     "duration": "1 year",
+     "ielts_min": 6.5,
+     "min_percentage": 65,
+     "intake": "September"
+    },
+    {
+     "name": "MBA",
+     "level": "MBA",
+     "fee": 46900,
+     "currency": "GBP",
+     "duration": "1 year",
+     "ielts_min": 7.0,
+     "min_percentage": 60,
+     "intake": "September"
+    },
+    {
+     "name": "MSc Finance",
+     "level": "Masters",
+     "fee": 28900,
+     "currency": "GBP",
+     "duration": "1 year",
+     "ielts_min": 6.5,
+     "min_percentage": 60,
+     "intake": "September"
+    },
+    {
+     "name": "MSc Engineering Business Management",
+     "level": "Masters",
+     "fee": 26950,
+     "currency": "GBP",
+     "duration": "1 year",
+     "ielts_min": 6.5,
+     "min_percentage": 60,
+     "intake": "September"
+    }
+   ],
+   "scholarships": []
+  },
+  "university_of_bristol": {
+   "id": "university_of_bristol",
+   "name": "University of Bristol",
+   "short_name": "Bristol",
+   "country": "UK",
+   "city": "Bristol",
+   "region": "south_england_southwest",
+   "type": "Russell Group",
+   "qs_rank": 54,
+   "website": "bristol.ac.uk",
+   "acceptance_tier": "selective",
+   "acceptance_rate": "35-45% for Masters",
+   "tuition_band": "mid_high",
+   "subject_strengths": [
+    "Computer Science",
+    "Robotics",
+    "Data Science",
+    "Engineering",
+    "Physics",
+    "Medicine"
+   ],
+   "notable": "Beautiful city. Strong Engineering and Sciences. Good value vs London. GREAT Scholarship participating.",
+   "intakes": [
+    "September"
+   ],
+   "deposit_gbp": 2000,
+   "three_year_degree_accepted": true,
+   "currency": "GBP",
+   "courses": [
+    {
+     "name": "MSc Computer Science",
+     "level": "Masters",
+     "fee": 27900,
+     "currency": "GBP",
+     "duration": "1 year",
+     "ielts_min": 6.5,
+     "min_percentage": 60,
+     "intake": "September"
+    },
+    {
+     "name": "MSc Robotics",
+     "level": "Masters",
+     "fee": 27900,
+     "currency": "GBP",
+     "duration": "1 year",
+     "ielts_min": 6.5,
+     "min_percentage": 60,
+     "intake": "September"
+    },
+    {
+     "name": "MSc Data Science",
+     "level": "Masters",
+     "fee": 27900,
+     "currency": "GBP",
+     "duration": "1 year",
+     "ielts_min": 6.5,
+     "min_percentage": 60,
+     "intake": "September"
+    },
+    {
+     "name": "MSc Engineering Mathematics",
+     "level": "Masters",
+     "fee": 27900,
+     "currency": "GBP",
+     "duration": "1 year",
+     "ielts_min": 6.5,
+     "min_percentage": 60,
+     "intake": "September"
+    }
+   ],
+   "scholarships": []
+  },
+  "university_of_birmingham": {
+   "id": "university_of_birmingham",
+   "name": "University of Birmingham",
+   "short_name": "Birmingham",
+   "country": "UK",
+   "city": "Birmingham",
+   "region": "midlands",
+   "type": "Russell Group",
+   "qs_rank": 84,
+   "website": "birmingham.ac.uk",
+   "acceptance_tier": "selective",
+   "acceptance_rate": "40-50% for Masters",
+   "tuition_band": "mid",
+   "subject_strengths": [
+    "Computer Science",
+    "Data Science",
+    "Business",
+    "Finance",
+    "Engineering",
+    "Law"
+   ],
+   "notable": "Second largest city in UK. Large Indian community. Good employment outcomes. Affordable living.",
+   "intakes": [
+    "September"
+   ],
+   "deposit_gbp": 2000,
+   "three_year_degree_accepted": true,
+   "currency": "GBP",
+   "courses": [
+    {
+     "name": "MSc Advanced Computer Science",
+     "level": "Masters",
+     "fee": 25380,
+     "currency": "GBP",
+     "duration": "1 year",
+     "ielts_min": 6.5,
+     "min_percentage": 60,
+     "intake": "September"
+    },
+    {
+     "name": "MSc Data Science",
+     "level": "Masters",
+     "fee": 25380,
+     "currency": "GBP",
+     "duration": "1 year",
+     "ielts_min": 6.5,
+     "min_percentage": 60,
+     "intake": "September"
+    },
+    {
+     "name": "MBA",
+     "level": "MBA",
+     "fee": 37500,
+     "currency": "GBP",
+     "duration": "1 year",
+     "ielts_min": 6.5,
+     "min_percentage": 55,
+     "intake": "September"
+    },
+    {
+     "name": "MSc Accounting and Finance",
+     "level": "Masters",
+     "fee": 24500,
+     "currency": "GBP",
+     "duration": "1 year",
+     "ielts_min": 6.5,
+     "min_percentage": 55,
+     "intake": "September"
+    }
+   ],
+   "scholarships": []
+  },
+  "university_of_leeds": {
+   "id": "university_of_leeds",
+   "name": "University of Leeds",
+   "short_name": "Leeds",
+   "country": "UK",
+   "city": "Leeds",
+   "region": "north_england",
+   "type": "Russell Group",
+   "qs_rank": 86,
+   "website": "leeds.ac.uk",
+   "acceptance_tier": "selective",
+   "acceptance_rate": "40-50% for Masters",
+   "tuition_band": "mid",
+   "subject_strengths": [
+    "Data Science",
+    "Computer Science",
+    "Finance",
+    "Business",
+    "Engineering",
+    "Cybersecurity"
+   ],
+   "notable": "Vibrant student city. Good Indian community. Strong for Data Science and Business. Affordable living.",
+   "intakes": [
+    "September"
+   ],
+   "deposit_gbp": 1500,
+   "three_year_degree_accepted": true,
+   "currency": "GBP",
+   "courses": [
+    {
+     "name": "MSc Data Science Statistics",
+     "level": "Masters",
+     "fee": 26500,
+     "currency": "GBP",
+     "duration": "1 year",
+     "ielts_min": 6.5,
+     "min_percentage": 60,
+     "intake": "September"
+    },
+    {
+     "name": "MSc Advanced Computer Science",
+     "level": "Masters",
+     "fee": 26500,
+     "currency": "GBP",
+     "duration": "1 year",
+     "ielts_min": 6.5,
+     "min_percentage": 60,
+     "intake": "September"
+    },
+    {
+     "name": "MBA",
+     "level": "MBA",
+     "fee": 31500,
+     "currency": "GBP",
+     "duration": "1 year",
+     "ielts_min": 7.0,
+     "min_percentage": 55,
+     "intake": "September"
+    },
+    {
+     "name": "MSc Finance",
+     "level": "Masters",
+     "fee": 24500,
+     "currency": "GBP",
+     "duration": "1 year",
+     "ielts_min": 6.5,
+     "min_percentage": 55,
+     "intake": "September"
+    },
+    {
+     "name": "MSc Cybersecurity",
+     "level": "Masters",
+     "fee": 24500,
+     "currency": "GBP",
+     "duration": "1 year",
+     "ielts_min": 6.5,
+     "min_percentage": 60,
+     "intake": "September"
+    }
+   ],
+   "scholarships": []
+  },
+  "university_of_sheffield": {
+   "id": "university_of_sheffield",
+   "name": "University of Sheffield",
+   "short_name": "Sheffield",
+   "country": "UK",
+   "city": "Sheffield",
+   "region": "north_england",
+   "type": "Russell Group",
+   "qs_rank": 107,
+   "website": "sheffield.ac.uk",
+   "acceptance_tier": "accessible",
+   "acceptance_rate": "50-60% for Masters",
+   "tuition_band": "mid",
+   "subject_strengths": [
+    "Engineering",
+    "Computer Science",
+    "Business",
+    "MBA",
+    "Architecture",
+    "Medicine"
+   ],
+   "notable": "Ranked #1 UK university for student experience. Very affordable city. Strong engineering programs.",
+   "intakes": [
+    "September"
+   ],
+   "deposit_gbp": 2000,
+   "three_year_degree_accepted": true,
+   "currency": "GBP",
+   "courses": [
+    {
+     "name": "MSc Advanced Computer Science",
+     "level": "Masters",
+     "fee": 25160,
+     "currency": "GBP",
+     "duration": "1 year",
+     "ielts_min": 6.5,
+     "min_percentage": 60,
+     "intake": "September"
+    },
+    {
+     "name": "MSc Data Analytics",
+     "level": "Masters",
+     "fee": 22700,
+     "currency": "GBP",
+     "duration": "1 year",
+     "ielts_min": 6.0,
+     "min_percentage": 55,
+     "intake": "September"
+    },
+    {
+     "name": "MBA",
+     "level": "MBA",
+     "fee": 30000,
+     "currency": "GBP",
+     "duration": "1 year",
+     "ielts_min": 6.5,
+     "min_percentage": 55,
+     "intake": "September"
+    },
+    {
+     "name": "MSc Engineering Management",
+     "level": "Masters",
+     "fee": 22700,
+     "currency": "GBP",
+     "duration": "1 year",
+     "ielts_min": 6.0,
+     "min_percentage": 55,
+     "intake": "September"
+    }
+   ],
+   "scholarships": []
+  },
+  "university_of_nottingham": {
+   "id": "university_of_nottingham",
+   "name": "University of Nottingham",
+   "short_name": "Nottingham",
+   "country": "UK",
+   "city": "Nottingham",
+   "region": "midlands",
+   "type": "Russell Group",
+   "qs_rank": 103,
+   "website": "nottingham.ac.uk",
+   "acceptance_tier": "accessible",
+   "acceptance_rate": "50-60% for Masters",
+   "tuition_band": "mid",
+   "subject_strengths": [
+    "Computer Science",
+    "Finance",
+    "Business",
+    "Pharmacy",
+    "Engineering",
+    "Agriculture"
+   ],
+   "notable": "Beautiful campus. Good for Finance and Business. Affordable city. January intake available for some courses.",
+   "intakes": [
+    "September"
+   ],
+   "deposit_gbp": 2000,
+   "three_year_degree_accepted": true,
+   "currency": "GBP",
+   "courses": [
+    {
+     "name": "MSc Computer Science",
+     "level": "Masters",
+     "fee": 25500,
+     "currency": "GBP",
+     "duration": "1 year",
+     "ielts_min": 6.5,
+     "min_percentage": 60,
+     "intake": "September"
+    },
+    {
+     "name": "MSc Finance",
+     "level": "Masters",
+     "fee": 27000,
+     "currency": "GBP",
+     "duration": "1 year",
+     "ielts_min": 6.5,
+     "min_percentage": 60,
+     "intake": "September"
+    },
+    {
+     "name": "MSc Data Science",
+     "level": "Masters",
+     "fee": 25500,
+     "currency": "GBP",
+     "duration": "1 year",
+     "ielts_min": 6.5,
+     "min_percentage": 60,
+     "intake": "September"
+    }
+   ],
+   "scholarships": []
+  },
+  "coventry_university": {
+   "id": "coventry_university",
+   "name": "Coventry University",
+   "short_name": "Coventry",
+   "country": "UK",
+   "city": "Coventry",
+   "region": "midlands",
+   "type": "Modern University",
+   "qs_rank": 801,
+   "website": "coventry.ac.uk",
+   "acceptance_tier": "accessible",
+   "acceptance_rate": "70-80% for Masters",
+   "tuition_band": "affordable",
+   "subject_strengths": [
+    "Business",
+    "Engineering",
+    "Computer Science",
+    "MBA",
+    "Law",
+    "Nursing"
+   ],
+   "notable": "Very accessible. January intake available. Good for students with 50-60% profiles. Reasonable fees.",
+   "intakes": [
+    "September",
+    "January"
+   ],
+   "deposit_gbp": 2000,
+   "three_year_degree_accepted": true,
+   "currency": "GBP",
+   "courses": [
+    {
+     "name": "MBA",
+     "level": "MBA",
+     "fee": 18200,
+     "currency": "GBP",
+     "duration": "1 year",
+     "ielts_min": 6.0,
+     "min_percentage": 50,
+     "intake": "September / January"
+    },
+    {
+     "name": "MSc Data Science and Computational Intelligence",
+     "level": "Masters",
+     "fee": 17600,
+     "currency": "GBP",
+     "duration": "1 year",
+     "ielts_min": 6.0,
+     "min_percentage": 50,
+     "intake": "September / January"
+    },
+    {
+     "name": "MSc Advanced Software Engineering",
+     "level": "Masters",
+     "fee": 17600,
+     "currency": "GBP",
+     "duration": "1 year",
+     "ielts_min": 6.0,
+     "min_percentage": 50,
+     "intake": "September / January"
+    }
+   ],
+   "scholarships": []
+  },
+  "queens_university_belfast": {
+   "id": "queens_university_belfast",
+   "name": "Queen's University Belfast",
+   "short_name": "QUB",
+   "country": "UK",
+   "city": "Belfast",
+   "region": "northern_ireland",
+   "type": "Russell Group",
+   "qs_rank": 301,
+   "website": "qub.ac.uk",
+   "acceptance_tier": "accessible",
+   "acceptance_rate": "50-65% for Masters",
+   "tuition_band": "affordable",
+   "subject_strengths": [
+    "Computer Science",
+    "Engineering",
+    "Law",
+    "Business",
+    "Medicine",
+    "Data Science"
+   ],
+   "notable": "Cheapest cost of living in UK. Russell Group university. GREAT Scholarship participating. No visa to visit Republic of Ireland.",
+   "intakes": [
+    "September"
+   ],
+   "deposit_gbp": 2000,
+   "three_year_degree_accepted": true,
+   "currency": "GBP",
+   "courses": [
+    {
+     "name": "MSc Advanced Computer Science",
+     "level": "Masters",
+     "fee": 20500,
+     "currency": "GBP",
+     "duration": "1 year",
+     "ielts_min": 6.5,
+     "min_percentage": 60,
+     "intake": "September"
+    },
+    {
+     "name": "MSc Data Analytics",
+     "level": "Masters",
+     "fee": 20500,
+     "currency": "GBP",
+     "duration": "1 year",
+     "ielts_min": 6.0,
+     "min_percentage": 55,
+     "intake": "September"
+    },
+    {
+     "name": "MSc Finance",
+     "level": "Masters",
+     "fee": 18500,
+     "currency": "GBP",
+     "duration": "1 year",
+     "ielts_min": 6.0,
+     "min_percentage": 55,
+     "intake": "September"
+    }
+   ],
+   "scholarships": []
+  },
+  "heriot_watt_university": {
+   "id": "heriot_watt_university",
+   "name": "Heriot-Watt University",
+   "short_name": "Heriot-Watt",
+   "country": "UK",
+   "city": "Edinburgh",
+   "region": "scotland",
+   "type": "Research University",
+   "qs_rank": 287,
+   "website": "hw.ac.uk",
+   "acceptance_tier": "accessible",
+   "acceptance_rate": "55-65% for Masters",
+   "tuition_band": "mid",
+   "subject_strengths": [
+    "Engineering",
+    "Petroleum Engineering",
+    "Actuarial Science",
+    "Business",
+    "Computer Science",
+    "Architecture"
+   ],
+   "notable": "Best in UK for Petroleum Engineering. Campus also in Dubai. Strong industry links. Edinburgh campuses.",
+   "intakes": [
+    "September",
+    "January"
+   ],
+   "deposit_gbp": 2000,
+   "three_year_degree_accepted": true,
+   "currency": "GBP",
+   "courses": [
+    {
+     "name": "MSc Petroleum Engineering",
+     "level": "Masters",
+     "fee": 26500,
+     "currency": "GBP",
+     "duration": "1 year",
+     "ielts_min": 6.5,
+     "min_percentage": 60,
+     "intake": "September"
+    },
+    {
+     "name": "MSc Actuarial Science",
+     "level": "Masters",
+     "fee": 21500,
+     "currency": "GBP",
+     "duration": "1 year",
+     "ielts_min": 6.5,
+     "min_percentage": 60,
+     "intake": "September"
+    },
+    {
+     "name": "MBA",
+     "level": "MBA",
+     "fee": 22500,
+     "currency": "GBP",
+     "duration": "1 year",
+     "ielts_min": 6.5,
+     "min_percentage": 55,
+     "intake": "September"
+    }
+   ],
+   "scholarships": []
+  },
+  "university_of_glasgow": {
+   "id": "university_of_glasgow",
+   "name": "University of Glasgow",
+   "short_name": "Glasgow",
+   "country": "UK",
+   "city": "Glasgow",
+   "region": "scotland",
+   "type": "Russell Group",
+   "qs_rank": 78,
+   "website": "gla.ac.uk",
+   "acceptance_tier": "selective",
+   "acceptance_rate": "40-50% for Masters",
+   "tuition_band": "mid_high",
+   "subject_strengths": [
+    "Computer Science",
+    "Engineering",
+    "Medicine",
+    "Business",
+    "Law",
+    "Veterinary Science"
+   ],
+   "notable": "Russell Group. Affordable Scottish city. Strong research university. Large international student community.",
+   "intakes": [
+    "September"
+   ],
+   "deposit_gbp": 2000,
+   "three_year_degree_accepted": true,
+   "currency": "GBP",
+   "courses": [
+    {
+     "name": "MSc Computing Science",
+     "level": "Masters",
+     "fee": 27660,
+     "currency": "GBP",
+     "duration": "1 year",
+     "ielts_min": 6.5,
+     "min_percentage": 60,
+     "intake": "September"
+    },
+    {
+     "name": "MSc Data Science",
+     "level": "Masters",
+     "fee": 26000,
+     "currency": "GBP",
+     "duration": "1 year",
+     "ielts_min": 6.5,
+     "min_percentage": 60,
+     "intake": "September"
+    },
+    {
+     "name": "MSc Finance",
+     "level": "Masters",
+     "fee": 26000,
+     "currency": "GBP",
+     "duration": "1 year",
+     "ielts_min": 6.5,
+     "min_percentage": 60,
+     "intake": "September"
+    }
+   ],
+   "scholarships": []
+  },
+  "cardiff_university": {
+   "id": "cardiff_university",
+   "name": "Cardiff University",
+   "short_name": "Cardiff",
+   "country": "UK",
+   "city": "Cardiff",
+   "region": "wales",
+   "type": "Russell Group",
+   "qs_rank": 186,
+   "website": "cardiff.ac.uk",
+   "acceptance_tier": "accessible",
+   "acceptance_rate": "50-60% for Masters",
+   "tuition_band": "affordable",
+   "subject_strengths": [
+    "Engineering",
+    "Computer Science",
+    "Business",
+    "MBA",
+    "Law",
+    "Medicine"
+   ],
+   "notable": "Most affordable Russell Group in UK. Growing tech hub. Capital city of Wales. Low cost of living.",
+   "intakes": [
+    "September"
+   ],
+   "deposit_gbp": 2000,
+   "three_year_degree_accepted": true,
+   "currency": "GBP",
+   "courses": [
+    {
+     "name": "MBA",
+     "level": "MBA",
+     "fee": 28000,
+     "currency": "GBP",
+     "duration": "1 year",
+     "ielts_min": 6.5,
+     "min_percentage": 55,
+     "intake": "September"
+    },
+    {
+     "name": "MSc Computing",
+     "level": "Masters",
+     "fee": 22000,
+     "currency": "GBP",
+     "duration": "1 year",
+     "ielts_min": 6.5,
+     "min_percentage": 55,
+     "intake": "September"
+    },
+    {
+     "name": "MSc Data Science and Analytics",
+     "level": "Masters",
+     "fee": 22000,
+     "currency": "GBP",
+     "duration": "1 year",
+     "ielts_min": 6.0,
+     "min_percentage": 55,
+     "intake": "September"
+    }
+   ],
+   "scholarships": []
+  },
+  "trinity_college_dublin": {
+   "id": "trinity_college_dublin",
+   "name": "Trinity College Dublin",
+   "short_name": "TCD",
+   "country": "Ireland",
+   "city": "Dublin",
+   "region": "dublin",
+   "type": "Top Tier Irish University",
+   "qs_rank": 87,
+   "website": "tcd.ie",
+   "acceptance_tier": "selective",
+   "acceptance_rate": "25-35% for Masters",
+   "tuition_band": "high",
+   "subject_strengths": [
+    "Computer Science",
+    "Law",
+    "Business",
+    "Engineering",
+    "Medicine",
+    "Data Science"
+   ],
+   "notable": "Ireland's most prestigious and oldest university. Heart of Dublin. Internationally recognised degree. 2-year post-study stay-back.",
+   "intakes": [
+    "September"
+   ],
+   "deposit_gbp": null,
+   "three_year_degree_accepted": true,
+   "currency": "EUR",
+   "courses": [
+    {
+     "name": "MSc Computer Science (Data Science)",
+     "level": "Masters",
+     "fee": 22000,
+     "currency": "EUR",
+     "duration": "1 year",
+     "ielts_min": 6.5,
+     "min_percentage": 60,
+     "intake": "September"
+    },
+    {
+     "name": "MSc Business Analytics",
+     "level": "Masters",
+     "fee": 20000,
+     "currency": "EUR",
+     "duration": "1 year",
+     "ielts_min": 6.5,
+     "min_percentage": 60,
+     "intake": "September"
+    },
+    {
+     "name": "MSc Finance",
+     "level": "Masters",
+     "fee": 22000,
+     "currency": "EUR",
+     "duration": "1 year",
+     "ielts_min": 6.5,
+     "min_percentage": 60,
+     "intake": "September"
+    },
+    {
+     "name": "LLM",
+     "level": "Masters",
+     "fee": 18500,
+     "currency": "EUR",
+     "duration": "1 year",
+     "ielts_min": 7.0,
+     "min_percentage": 65,
+     "intake": "September"
+    }
+   ],
+   "scholarships": []
+  },
+  "university_college_dublin": {
+   "id": "university_college_dublin",
+   "name": "University College Dublin",
+   "short_name": "UCD",
+   "country": "Ireland",
+   "city": "Dublin",
+   "region": "dublin",
+   "type": "Top Tier Irish University",
+   "qs_rank": 181,
+   "website": "ucd.ie",
+   "acceptance_tier": "selective",
+   "acceptance_rate": "35-50% for Masters",
+   "tuition_band": "mid_high",
+   "subject_strengths": [
+    "Computer Science",
+    "Data Analytics",
+    "Business",
+    "Finance",
+    "Engineering",
+    "Law"
+   ],
+   "notable": "Ireland's largest research university. Ireland's #1 for graduate employment. Google, Meta, LinkedIn, Microsoft all nearby in Dublin's Silicon Docks.",
+   "intakes": [
+    "September"
+   ],
+   "deposit_gbp": null,
+   "three_year_degree_accepted": true,
+   "currency": "EUR",
+   "courses": [
+    {
+     "name": "MSc Computer Science",
+     "level": "Masters",
+     "fee": 20000,
+     "currency": "EUR",
+     "duration": "1 year",
+     "ielts_min": 6.5,
+     "min_percentage": 60,
+     "intake": "September"
+    },
+    {
+     "name": "MSc Data Analytics",
+     "level": "Masters",
+     "fee": 20000,
+     "currency": "EUR",
+     "duration": "1 year",
+     "ielts_min": 6.5,
+     "min_percentage": 60,
+     "intake": "September"
+    },
+    {
+     "name": "MBA",
+     "level": "MBA",
+     "fee": 26500,
+     "currency": "EUR",
+     "duration": "1 year",
+     "ielts_min": 6.5,
+     "min_percentage": 60,
+     "intake": "September"
+    },
+    {
+     "name": "MSc Finance",
+     "level": "Masters",
+     "fee": 17400,
+     "currency": "EUR",
+     "duration": "1 year",
+     "ielts_min": 6.5,
+     "min_percentage": 55,
+     "intake": "September"
+    }
+   ],
+   "scholarships": []
+  },
+  "university_college_cork": {
+   "id": "university_college_cork",
+   "name": "University College Cork",
+   "short_name": "UCC",
+   "country": "Ireland",
+   "city": "Cork",
+   "region": "cork",
+   "type": "Top Tier Irish University",
+   "qs_rank": 281,
+   "website": "ucc.ie",
+   "acceptance_tier": "accessible",
+   "acceptance_rate": "50-65% for Masters",
+   "tuition_band": "mid",
+   "subject_strengths": [
+    "Computer Science",
+    "Data Science",
+    "Software Engineering",
+    "Business",
+    "Pharmacy",
+    "Medicine"
+   ],
+   "notable": "More affordable than Dublin. Cork is Ireland's 2nd city. Lower living costs. Apple and Amazon offices in Cork. Very welcoming to Indian students.",
+   "intakes": [
+    "September"
+   ],
+   "deposit_gbp": null,
+   "three_year_degree_accepted": true,
+   "currency": "EUR",
+   "courses": [
+    {
+     "name": "MSc Computer Science",
+     "level": "Masters",
+     "fee": 17000,
+     "currency": "EUR",
+     "duration": "1 year",
+     "ielts_min": 6.5,
+     "min_percentage": 55,
+     "intake": "September"
+    },
+    {
+     "name": "MSc Data Science",
+     "level": "Masters",
+     "fee": 17000,
+     "currency": "EUR",
+     "duration": "1 year",
+     "ielts_min": 6.5,
+     "min_percentage": 55,
+     "intake": "September"
+    },
+    {
+     "name": "MSc Software Engineering",
+     "level": "Masters",
+     "fee": 16500,
+     "currency": "EUR",
+     "duration": "1 year",
+     "ielts_min": 6.0,
+     "min_percentage": 55,
+     "intake": "September"
+    },
+    {
+     "name": "MBA",
+     "level": "MBA",
+     "fee": 20000,
+     "currency": "EUR",
+     "duration": "1 year",
+     "ielts_min": 6.5,
+     "min_percentage": 55,
+     "intake": "September"
+    }
+   ],
+   "scholarships": []
+  },
+  "university_of_galway": {
+   "id": "university_of_galway",
+   "name": "University of Galway",
+   "short_name": "Galway",
+   "country": "Ireland",
+   "city": "Galway",
+   "region": "galway",
+   "type": "Top Tier Irish University",
+   "qs_rank": 351,
+   "website": "universityofgalway.ie",
+   "acceptance_tier": "accessible",
+   "acceptance_rate": "55-70% for Masters",
+   "tuition_band": "affordable",
+   "subject_strengths": [
+    "Data Analytics",
+    "Computer Science",
+    "Biomedical Engineering",
+    "Marine Science",
+    "Law",
+    "Medicine"
+   ],
+   "notable": "Most affordable cost of living in Ireland. Beautiful Atlantic coast city. Strong in Medicine and Engineering. Lower fees than Dublin.",
+   "intakes": [
+    "September"
+   ],
+   "deposit_gbp": null,
+   "three_year_degree_accepted": true,
+   "currency": "EUR",
+   "courses": [
+    {
+     "name": "MSc Data Analytics",
+     "level": "Masters",
+     "fee": 14000,
+     "currency": "EUR",
+     "duration": "1 year",
+     "ielts_min": 6.0,
+     "min_percentage": 55,
+     "intake": "September"
+    },
+    {
+     "name": "MSc Computer Science",
+     "level": "Masters",
+     "fee": 15000,
+     "currency": "EUR",
+     "duration": "1 year",
+     "ielts_min": 6.0,
+     "min_percentage": 55,
+     "intake": "September"
+    },
+    {
+     "name": "MSc Biomedical Engineering",
+     "level": "Masters",
+     "fee": 13000,
+     "currency": "EUR",
+     "duration": "1 year",
+     "ielts_min": 6.5,
+     "min_percentage": 60,
+     "intake": "September"
+    }
+   ],
+   "scholarships": []
+  },
+  "dublin_city_university": {
+   "id": "dublin_city_university",
+   "name": "Dublin City University",
+   "short_name": "DCU",
+   "country": "Ireland",
+   "city": "Dublin",
+   "region": "dublin",
+   "type": "Modern Irish University",
+   "qs_rank": 601,
+   "website": "dcu.ie",
+   "acceptance_tier": "accessible",
+   "acceptance_rate": "55-65% for Masters",
+   "tuition_band": "affordable",
+   "subject_strengths": [
+    "Computing",
+    "Data Analytics",
+    "Business",
+    "Journalism",
+    "International Business",
+    "Engineering"
+   ],
+   "notable": "Most affordable major Dublin university. Free application. High acceptance rate. Good for 50-60% profiles. Strong industry links.",
+   "intakes": [
+    "September"
+   ],
+   "deposit_gbp": null,
+   "three_year_degree_accepted": true,
+   "currency": "EUR",
+   "courses": [
+    {
+     "name": "MSc Computing",
+     "level": "Masters",
+     "fee": 14400,
+     "currency": "EUR",
+     "duration": "1 year",
+     "ielts_min": 6.0,
+     "min_percentage": 55,
+     "intake": "September"
+    },
+    {
+     "name": "MSc Data Analytics",
+     "level": "Masters",
+     "fee": 14400,
+     "currency": "EUR",
+     "duration": "1 year",
+     "ielts_min": 6.0,
+     "min_percentage": 50,
+     "intake": "September"
+    },
+    {
+     "name": "MSc International Business",
+     "level": "Masters",
+     "fee": 13500,
+     "currency": "EUR",
+     "duration": "1 year",
+     "ielts_min": 6.0,
+     "min_percentage": 50,
+     "intake": "September"
+    }
+   ],
+   "scholarships": []
+  },
+  "university_of_limerick": {
+   "id": "university_of_limerick",
+   "name": "University of Limerick",
+   "short_name": "UL",
+   "country": "Ireland",
+   "city": "Limerick",
+   "region": "limerick",
+   "type": "Technological University",
+   "qs_rank": 640,
+   "website": "ul.ie",
+   "acceptance_tier": "accessible",
+   "acceptance_rate": "60-75% for Masters",
+   "tuition_band": "affordable",
+   "subject_strengths": [
+    "Computer Science",
+    "AI",
+    "Business Analytics",
+    "Engineering",
+    "Sport Sciences",
+    "Healthcare"
+   ],
+   "notable": "Most affordable Irish university. Very strong industry co-op programs. Good for tech roles. GOI-IES scholarship eligible.",
+   "intakes": [
+    "September"
+   ],
+   "deposit_gbp": null,
+   "three_year_degree_accepted": true,
+   "currency": "EUR",
+   "courses": [
+    {
+     "name": "MSc Computer Science and Information Technology (AI)",
+     "level": "Masters",
+     "fee": 14000,
+     "currency": "EUR",
+     "duration": "1 year",
+     "ielts_min": 6.0,
+     "min_percentage": 50,
+     "intake": "September"
+    },
+    {
+     "name": "MSc Business Data Analytics",
+     "level": "Masters",
+     "fee": 14500,
+     "currency": "EUR",
+     "duration": "1 year",
+     "ielts_min": 6.0,
+     "min_percentage": 50,
+     "intake": "September"
+    }
+   ],
+   "scholarships": []
+  },
+  "griffith_college_dublin": {
+   "id": "griffith_college_dublin",
+   "name": "Griffith College Dublin",
+   "short_name": "Griffith",
+   "country": "Ireland",
+   "city": "Dublin",
+   "region": "dublin",
+   "type": "Private College",
+   "qs_rank": null,
+   "website": "griffith.ie",
+   "acceptance_tier": "open",
+   "acceptance_rate": "70-80%",
+   "tuition_band": "budget",
+   "subject_strengths": [
+    "Computing",
+    "International Business",
+    "Data Analytics",
+    "Law",
+    "Journalism"
+   ],
+   "notable": "Lowest fees of any Dublin institution. Very accessible entry requirements. Good for students with lower profiles or backlogs. 2-year stay-back still applies.",
+   "intakes": [
+    "September"
+   ],
+   "deposit_gbp": null,
+   "three_year_degree_accepted": true,
+   "currency": "EUR",
+   "courses": [
+    {
+     "name": "MSc Computing",
+     "level": "Masters",
+     "fee": 12500,
+     "currency": "EUR",
+     "duration": "1 year",
+     "ielts_min": 6.0,
+     "min_percentage": 50,
+     "intake": "September"
+    },
+    {
+     "name": "MSc International Business",
+     "level": "Masters",
+     "fee": 11500,
+     "currency": "EUR",
+     "duration": "1 year",
+     "ielts_min": 6.0,
+     "min_percentage": 45,
+     "intake": "September"
+    },
+    {
+     "name": "MSc Data Analytics",
+     "level": "Masters",
+     "fee": 12000,
+     "currency": "EUR",
+     "duration": "1 year",
+     "ielts_min": 6.0,
+     "min_percentage": 45,
+     "intake": "September"
+    }
+   ],
+   "scholarships": []
+  },
+  "heriot_watt_dubai": {
+   "id": "heriot_watt_dubai",
+   "name": "Heriot-Watt University Dubai",
+   "short_name": "Heriot-Watt Dubai",
+   "country": "UAE",
+   "city": "Dubai",
+   "region": "dubai",
+   "type": "International Branch Campus",
+   "qs_rank": null,
+   "website": "hw.ac.uk/dubai",
+   "acceptance_tier": "selective",
+   "acceptance_rate": "~60%",
+   "tuition_band": "mid",
+   "subject_strengths": [
+    "Engineering",
+    "Computer Science",
+    "Business",
+    "Petroleum Engineering",
+    "Actuarial Science",
+    "Architecture"
+   ],
+   "notable": "Scottish Russell Group equivalent campus. Same UK degree as Edinburgh campus. First overseas UK university in DIAC (2005). 5-star KHDA rating. No income tax in UAE.",
+   "intakes": [
+    "September",
+    "January",
+    "April"
+   ],
+   "deposit_gbp": null,
+   "three_year_degree_accepted": true,
+   "currency": "AED",
+   "courses": [
+    {
+     "name": "MSc Petroleum Engineering",
+     "level": "Masters",
+     "fee": 76000,
+     "currency": "AED",
+     "duration": "1 year",
+     "ielts_min": 6.5,
+     "min_percentage": 60,
+     "intake": null
+    },
+    {
+     "name": "MSc Artificial Intelligence",
+     "level": "Masters",
+     "fee": 70000,
+     "currency": "AED",
+     "duration": "1 year",
+     "ielts_min": 6.5,
+     "min_percentage": 60,
+     "intake": null
+    },
+    {
+     "name": "MBA",
+     "level": "MBA",
+     "fee": 88000,
+     "currency": "AED",
+     "duration": "1 year",
+     "ielts_min": 6.5,
+     "min_percentage": 55,
+     "intake": null
+    },
+    {
+     "name": "MSc Finance and Management",
+     "level": "Masters",
+     "fee": 72000,
+     "currency": "AED",
+     "duration": "1 year",
+     "ielts_min": 6.5,
+     "min_percentage": 55,
+     "intake": null
+    },
+    {
+     "name": "MSc Computer Science",
+     "level": "Masters",
+     "fee": 70000,
+     "currency": "AED",
+     "duration": "1 year",
+     "ielts_min": 6.5,
+     "min_percentage": 60,
+     "intake": null
+    }
+   ],
+   "scholarships": []
+  },
+  "middlesex_university_dubai": {
+   "id": "middlesex_university_dubai",
+   "name": "Middlesex University Dubai",
+   "short_name": "MDX Dubai",
+   "country": "UAE",
+   "city": "Dubai",
+   "region": "dubai",
+   "type": "International Branch Campus",
+   "qs_rank": null,
+   "website": "mdx.ac.ae",
+   "acceptance_tier": "accessible",
+   "acceptance_rate": "65-75%",
+   "tuition_band": "affordable",
+   "subject_strengths": [
+    "Business",
+    "Law",
+    "Media",
+    "Psychology",
+    "IT",
+    "Design"
+   ],
+   "notable": "More accessible entry requirements than other Dubai campuses. UK degree awarded. Good for students with 55% profiles.",
+   "intakes": [
+    "September",
+    "January"
+   ],
+   "deposit_gbp": null,
+   "three_year_degree_accepted": true,
+   "currency": "AED",
+   "courses": [
+    {
+     "name": "MBA",
+     "level": "MBA",
+     "fee": 65000,
+     "currency": "AED",
+     "duration": "1 year",
+     "ielts_min": 6.0,
+     "min_percentage": 55,
+     "intake": null
+    },
+    {
+     "name": "MSc Data Science and Informatics",
+     "level": "Masters",
+     "fee": 58000,
+     "currency": "AED",
+     "duration": "1 year",
+     "ielts_min": 6.0,
+     "min_percentage": 55,
+     "intake": null
+    },
+    {
+     "name": "LLM",
+     "level": "Masters",
+     "fee": 62000,
+     "currency": "AED",
+     "duration": "1 year",
+     "ielts_min": 6.5,
+     "min_percentage": 55,
+     "intake": null
+    }
+   ],
+   "scholarships": []
+  },
+  "university_of_birmingham_dubai": {
+   "id": "university_of_birmingham_dubai",
+   "name": "University of Birmingham Dubai",
+   "short_name": "UoB Dubai",
+   "country": "UAE",
+   "city": "Dubai",
+   "region": "dubai",
+   "type": "International Branch Campus",
+   "qs_rank": null,
+   "website": "birmingham.ac.uk/dubai",
+   "acceptance_tier": "selective",
+   "acceptance_rate": "40-55%",
+   "tuition_band": "mid_high",
+   "subject_strengths": [
+    "Computer Science",
+    "Engineering",
+    "Business",
+    "Finance",
+    "Law",
+    "Economics"
+   ],
+   "notable": "Full Russell Group university campus. Identical UK degree. Strong for Finance, Engineering, Law. Higher fees than other Dubai campuses.",
+   "intakes": [
+    "September",
+    "January"
+   ],
+   "deposit_gbp": null,
+   "three_year_degree_accepted": true,
+   "currency": "AED",
+   "courses": [
+    {
+     "name": "MSc Computer Science",
+     "level": "Masters",
+     "fee": 85000,
+     "currency": "AED",
+     "duration": "1 year",
+     "ielts_min": 6.5,
+     "min_percentage": 60,
+     "intake": null
+    },
+    {
+     "name": "MSc Finance",
+     "level": "Masters",
+     "fee": 90000,
+     "currency": "AED",
+     "duration": "1 year",
+     "ielts_min": 6.5,
+     "min_percentage": 60,
+     "intake": null
+    },
+    {
+     "name": "MSc Business Analytics",
+     "level": "Masters",
+     "fee": 85000,
+     "currency": "AED",
+     "duration": "1 year",
+     "ielts_min": 6.5,
+     "min_percentage": 60,
+     "intake": null
+    }
+   ],
+   "scholarships": []
+  },
+  "university_of_wollongong_dubai": {
+   "id": "university_of_wollongong_dubai",
+   "name": "University of Wollongong Dubai",
+   "short_name": "UOWD",
+   "country": "UAE",
+   "city": "Dubai",
+   "region": "dubai",
+   "type": "International Branch Campus",
+   "qs_rank": null,
+   "website": "uowdubai.ac.ae",
+   "acceptance_tier": "accessible",
+   "acceptance_rate": "50-65%",
+   "tuition_band": "mid",
+   "subject_strengths": [
+    "Business",
+    "IT",
+    "Engineering",
+    "Education",
+    "Health",
+    "MBA"
+   ],
+   "notable": "Australian university. Strong for MBA and Engineering. AACSB accredited Business School. Flexible payment plans.",
+   "intakes": [
+    "September",
+    "February"
+   ],
+   "deposit_gbp": null,
+   "three_year_degree_accepted": true,
+   "currency": "AED",
+   "courses": [
+    {
+     "name": "MBA",
+     "level": "MBA",
+     "fee": 72000,
+     "currency": "AED",
+     "duration": "1 year",
+     "ielts_min": 6.5,
+     "min_percentage": 60,
+     "intake": null
+    },
+    {
+     "name": "MSc Information Technology",
+     "level": "Masters",
+     "fee": 60000,
+     "currency": "AED",
+     "duration": "1 year",
+     "ielts_min": 6.5,
+     "min_percentage": 60,
+     "intake": null
+    },
+    {
+     "name": "MSc Engineering Management",
+     "level": "Masters",
+     "fee": 65000,
+     "currency": "AED",
+     "duration": "1 year",
+     "ielts_min": 6.5,
+     "min_percentage": 60,
+     "intake": null
+    }
+   ],
+   "scholarships": []
+  }
+ },
+ "scholarships": [
+  {
+   "id": "gates_cambridge_scholarship",
+   "name": "Gates Cambridge Scholarships",
+   "country": "UK",
+   "provider": "Bill & Melinda Gates Foundation",
+   "type": "private_foundation",
+   "funding_level": "full",
+   "amount_summary": "Full funding — all costs covered",
+   "amount_gbp": 45000,
+   "covers": [
+    "Full Cambridge tuition fees",
+    "Maintenance allowance",
+    "Economy return flights",
+    "Family allowance (if applicable)",
+    "Academic development funding"
+   ],
+   "level_of_study": [
+    "Masters",
+    "PhD"
+   ],
+   "eligible_subjects": [
+    "All (at Cambridge)"
+   ],
+   "eligibility_summary": "Citizenship: Any country outside UK; Degree: Outstanding academic record — typically first class; University application: Must apply to Cambridge course simultaneously; Personal qualities: Leadership potential, commitment to improving others' lives, good fit with Cambridge",
+   "india_eligible": true,
+   "competition": "extremely_high",
+   "deadline_note": "",
+   "url": "https://www.gatescambridge.org/apply/",
+   "university": null,
+   "description": "Prestigious fully funded scholarship for exceptional non-UK students to pursue postgraduate study at the University of Cambridge. Selects scholars for academic excellence and commitment to improving lives."
+  },
+  {
+   "id": "weidenfeld_hoffmann_oxford",
+   "name": "Weidenfeld-Hoffmann Scholarships (Oxford)",
+   "country": "UK",
+   "provider": "Weidenfeld-Hoffmann Trust",
+   "type": "private_foundation",
+   "funding_level": "full",
+   "amount_summary": "Full tuition + living expenses + leadership programme",
+   "amount_gbp": 42000,
+   "covers": [
+    "Full Oxford course fees",
+    "Living expenses",
+    "Leadership development programme"
+   ],
+   "level_of_study": [
+    "Masters",
+    "PhD"
+   ],
+   "eligible_subjects": [
+    "All (at Oxford) — focus on social sciences, public policy, governance"
+   ],
+   "eligibility_summary": "Citizenship: Citizen of an eligible developing country — India included; Level: Graduate study at Oxford; Personal qualities: Leadership potential, commitment to public service and improving society",
+   "india_eligible": true,
+   "competition": "extremely_high",
+   "deadline_note": "",
+   "url": "https://www.ox.ac.uk/students/fees-funding/graduate",
+   "university": null,
+   "description": "Fully funded Oxford scholarships plus a leadership development programme. For students from developing countries with commitment to making a positive impact."
+  },
+  {
+   "id": "clarendon_fund_oxford",
+   "name": "Clarendon Fund Scholarships",
+   "country": "UK",
+   "provider": "Oxford University Press",
+   "type": "university",
+   "funding_level": "full",
+   "amount_summary": "Full tuition + living expenses",
+   "amount_gbp": 40000,
+   "covers": [
+    "Full Oxford course fees",
+    "Living expenses grant"
+   ],
+   "level_of_study": [
+    "Masters",
+    "PhD"
+   ],
+   "eligible_subjects": [
+    "All (at Oxford)"
+   ],
+   "eligibility_summary": "Citizenship: All nationalities — must be enrolled in an eligible Oxford graduate course; Degree: Outstanding academic record — typically first class; Automatic: Automatically considered during Oxford admissions — no separate application required",
+   "india_eligible": true,
+   "competition": "extremely_high",
+   "deadline_note": "",
+   "url": "https://www.ox.ac.uk/clarendon",
+   "university": null,
+   "description": "Prestigious fully funded scholarships for academically excellent graduate students at the University of Oxford."
+  },
+  {
+   "id": "edinburgh_women_stem_south_asia",
+   "name": "Women in STEM South Asia Scholarship (Edinburgh)",
+   "country": "UK",
+   "provider": "University of Edinburgh + British Council",
+   "type": "university_british_council_joint",
+   "funding_level": "full",
+   "amount_summary": "Full funding (tuition + living allowance)",
+   "amount_gbp": 38000,
+   "covers": [
+    "Full tuition fees",
+    "Living allowance"
+   ],
+   "level_of_study": [
+    "Masters"
+   ],
+   "eligible_subjects": [
+    "STEM (Science, Technology, Engineering, Mathematics)"
+   ],
+   "eligibility_summary": "Gender: Female applicants only; Citizenship: Citizen of India, Pakistan, Sri Lanka, Bangladesh, or Nepal; Level: STEM Masters at University of Edinburgh specifically; Subject: STEM fields only",
+   "india_eligible": true,
+   "competition": "very_high",
+   "deadline_note": "",
+   "url": "https://study.ed.ac.uk/postgraduate/fees-funding/scholarships",
+   "university": "University of Edinburgh",
+   "description": "Fully funded scholarship for women from South Asia studying STEM Masters at the University of Edinburgh. Covers tuition and living expenses."
+  },
+  {
+   "id": "commonwealth_masters_scholarship",
+   "name": "Commonwealth Masters Scholarships",
+   "country": "UK",
+   "provider": "UK Commonwealth Scholarship Commission (FCDO)",
+   "type": "government",
+   "funding_level": "full",
+   "amount_summary": "Full funding — all costs covered",
+   "amount_gbp": 35000,
+   "covers": [
+    "Full tuition fees",
+    "Living allowance",
+    "Economy return flights",
+    "Thesis grant",
+    "Arrival allowance",
+    "Fieldwork grant (if applicable)"
+   ],
+   "level_of_study": [
+    "Masters"
+   ],
+   "eligible_subjects": [
+    "All (priority in STEM, health, development)"
+   ],
+   "eligibility_summary": "Citizenship: Citizen of a developing Commonwealth country; Degree: First class or 2:1 equivalent (60%+ for Indian students); Residency: Must not be ordinarily resident in the UK; Financial need: Priority given to those who cannot otherwise afford UK study",
+   "india_eligible": true,
+   "competition": "very_high",
+   "deadline_note": "",
+   "url": "https://cscuk.fcdo.gov.uk/scholarships/commonwealth-masters-scholarships/",
+   "university": null,
+   "description": "Fully funded Masters for citizens of developing Commonwealth countries. Covers all costs including travel. For those who could not otherwise study in the UK."
+  },
+  {
+   "id": "chevening",
+   "name": "Chevening Scholarships",
+   "country": "UK",
+   "provider": "UK Foreign Commonwealth & Development Office (FCDO) + partner organisations",
+   "type": "government",
+   "funding_level": "full",
+   "amount_summary": "~£30,000 total package",
+   "amount_gbp": 30000,
+   "covers": [
+    "Full tuition fees",
+    "Monthly living allowance (London and outside London rates)",
+    "Economy return flights from home country",
+    "UK Student Visa fee",
+    "IHS (Immigration Health Surcharge)",
+    "Thesis grant up to £500",
+    "Study travel grant up to £500"
+   ],
+   "level_of_study": [
+    "Masters"
+   ],
+   "eligible_subjects": [
+    "All"
+   ],
+   "eligibility_summary": "Citizenship: Citizen of Chevening-eligible country (not UK); Degree: Minimum 2:1 equivalent (60%+ for Indian students); Work experience: Minimum 2 years full-time (2,800 hours) post-graduation — MANDATORY; University offers: Must have 3 UK university choices — offer required by specific deadline; Return commitment: Must return to home country for minimum 2 years after scholarship ends; Cannot appl",
+   "india_eligible": true,
+   "competition": "very_high",
+   "deadline_note": "Status: Closed — applications closed October 2025; Results announcement: June 2026; Study start: September/October 2026",
+   "url": "https://www.chevening.org/scholarships/",
+   "university": null,
+   "description": "UK Government's flagship international scholarship programme. Fully funded 1-year Masters at any UK university. Selects future leaders and decision-makers."
+  },
+  {
+   "id": "inlaks_scholarship",
+   "name": "Inlaks Shivdasani Foundation Scholarships",
+   "country": "UK",
+   "provider": "Inlaks Shivdasani Foundation",
+   "type": "private_foundation",
+   "funding_level": "full",
+   "amount_summary": "Tuition + living expenses + travel",
+   "amount_gbp": 30000,
+   "covers": [
+    "Full tuition fees",
+    "Living expenses",
+    "Travel costs"
+   ],
+   "level_of_study": [
+    "Masters",
+    "PhD"
+   ],
+   "eligible_subjects": [
+    "Arts",
+    "Sciences",
+    "Humanities",
+    "Business",
+    "Social Sciences"
+   ],
+   "eligibility_summary": "Citizenship: Indian national only; Degree: Excellent academic record; Universities: Top-ranked UK and US institutions only (Russell Group / Ivy League equivalent)",
+   "india_eligible": true,
+   "competition": "very_high",
+   "deadline_note": "",
+   "url": "https://www.inlaksfoundation.org/scholarships/",
+   "university": null,
+   "description": "Covers tuition, living expenses, and travel for Indian students studying at top UK and US universities. One of the most prestigious Indian private scholarships for overseas study."
+  },
+  {
+   "id": "goi_ies_ireland",
+   "name": "Government of Ireland International Education Scholarship (GOI-IES)",
+   "country": "Ireland",
+   "provider": "Government of Ireland + Irish Higher Education Institutions (HEIs)",
+   "type": "government",
+   "funding_level": "full",
+   "amount_summary": "Full tuition waiver + €10,000 stipend",
+   "amount_gbp": 29000,
+   "covers": [
+    "Full tuition fees (waived by host institution)",
+    "€10,000 annual stipend for living expenses"
+   ],
+   "level_of_study": [
+    "Masters",
+    "Postgraduate Diploma",
+    "PhD"
+   ],
+   "eligible_subjects": [
+    "All (check individual HEI for eligible programs)"
+   ],
+   "eligibility_summary": "Citizenship: Non-EU/EEA, non-Swiss, non-UK domicile of origin — India eligible; Offer required: Must have a conditional or unconditional offer from an eligible Irish HEI at time of applying; Level: Masters, Postgraduate Diploma, or PhD; Previous holder: Cannot apply if previously awarded a GOI-IES scholarship; Excluded: Russian and Belarusian nationals are not eligible",
+   "india_eligible": true,
+   "competition": "very_high",
+   "deadline_note": "Opens: January 29, 2026; Deadline: March 12, 2026 at 5pm Irish time; Results: Early June 2026",
+   "url": "https://hea.ie/policy/internationalisation/goi-ies/",
+   "university": null,
+   "description": "60 fully funded scholarships per year for outstanding non-EU/EEA international students studying Masters or PhD in Ireland. Full tuition waiver + €10,000 stipend. One of the best scholarships for studying in Ireland."
+  },
+  {
+   "id": "ireland_fellows_programme",
+   "name": "Ireland Fellows Programme",
+   "country": "Ireland",
+   "provider": "Irish Aid (Government of Ireland)",
+   "type": "government",
+   "funding_level": "full",
+   "amount_summary": "Full funding — all costs covered",
+   "amount_gbp": null,
+   "covers": [
+    "Full tuition fees",
+    "Monthly stipend",
+    "Travel costs",
+    "Health insurance"
+   ],
+   "level_of_study": [
+    "Masters"
+   ],
+   "eligible_subjects": [
+    "Agriculture",
+    "Food Security",
+    "Health",
+    "Governance",
+    "Education",
+    "Environment"
+   ],
+   "eligibility_summary": "Citizenship: Citizen of an eligible developing country; Experience: Typically requires relevant work experience; Level: Masters only",
+   "india_eligible": true,
+   "competition": "high",
+   "deadline_note": "",
+   "url": "https://www.irishaidfellows.gov.ie/",
+   "university": null,
+   "description": "Fully funded fellowships for candidates from select developing countries for Masters study in Ireland. Part of Ireland's overseas development aid programme."
+  },
+  {
+   "id": "bristol_think_big",
+   "name": "Think Big Scholarship (Bristol)",
+   "country": "UK",
+   "provider": "University of Bristol",
+   "type": "university",
+   "funding_level": "partial",
+   "amount_summary": "Up to £20,000 towards tuition",
+   "amount_gbp": 20000,
+   "covers": [
+    "Partial tuition fees — up to £20,000"
+   ],
+   "level_of_study": [
+    "Undergraduate",
+    "Masters"
+   ],
+   "eligible_subjects": [
+    "All (most programs at Bristol)"
+   ],
+   "eligibility_summary": "Citizenship: International students; Degree: Academic excellence; Level: UG and PG",
+   "india_eligible": true,
+   "competition": "high",
+   "deadline_note": "",
+   "url": "https://www.bristol.ac.uk/fees-funding/",
+   "university": "University of Bristol",
+   "description": "Up to £20,000 towards tuition for international students at the University of Bristol. Available for both UG and PG students."
+  },
+  {
+   "id": "nottingham_developing_solutions",
+   "name": "Nottingham Developing Solutions Scholarship",
+   "country": "UK",
+   "provider": "University of Nottingham",
+   "type": "university",
+   "funding_level": "partial",
+   "amount_summary": "50% or 100% tuition waiver",
+   "amount_gbp": 15000,
+   "covers": [
+    "50% or 100% tuition fees depending on award band"
+   ],
+   "level_of_study": [
+    "Masters"
+   ],
+   "eligible_subjects": [
+    "Most subjects — check individual program eligibility"
+   ],
+   "eligibility_summary": "Citizenship: Must be from a developing country — India eligible; Degree: Strong academic record — first class preferred; Level: Masters at University of Nottingham",
+   "india_eligible": true,
+   "competition": "high",
+   "deadline_note": "",
+   "url": "https://www.nottingham.ac.uk/scholarships/",
+   "university": "University of Nottingham",
+   "description": "50% or 100% tuition waiver for students from developing countries including India. One of the most generous university scholarships in the UK."
+  },
+  {
+   "id": "great_scholarships_uk",
+   "name": "GREAT Scholarships (India)",
+   "country": "UK",
+   "provider": "UK Government GREAT Britain Campaign + British Council + participating UK universities",
+   "type": "government_university_joint",
+   "funding_level": "partial",
+   "amount_summary": "Minimum £10,000 towards tuition",
+   "amount_gbp": 10000,
+   "covers": [
+    "Partial tuition fees — £10,000 minimum"
+   ],
+   "level_of_study": [
+    "Masters"
+   ],
+   "eligible_subjects": [
+    "All (varies by university)"
+   ],
+   "eligibility_summary": "Citizenship: Must be a citizen of India; Degree: Must hold an undergraduate degree meeting the entry requirements of the specific university; Level: Postgraduate taught (Masters) only; English: Must meet the English language requirements of the specific university",
+   "india_eligible": true,
+   "competition": "medium",
+   "deadline_note": "",
+   "url": "https://study-uk.britishcouncil.org/scholarships-funding/great-scholarships/india",
+   "university": null,
+   "description": "Minimum £10,000 towards tuition for a one-year taught postgraduate course. For students from India at participating UK universities."
+  },
+  {
+   "id": "jn_tata_endowment",
+   "name": "JN Tata Endowment Loan Scholarship",
+   "country": "UK",
+   "provider": "JN Tata Endowment",
+   "type": "private_foundation",
+   "funding_level": "partial",
+   "amount_summary": "Loan scholarship — low interest, repayable after study",
+   "amount_gbp": 10000,
+   "covers": [
+    "Partial tuition and living costs via low-interest loan"
+   ],
+   "level_of_study": [
+    "Masters",
+    "PhD",
+    "Postdoctoral"
+   ],
+   "eligible_subjects": [
+    "All"
+   ],
+   "eligibility_summary": "Citizenship: Indian national only; Degree: Good academic record; Level: Masters, Doctoral, or Postdoctoral",
+   "india_eligible": true,
+   "competition": "high",
+   "deadline_note": "",
+   "url": "https://www.jntataendowment.com/",
+   "university": null,
+   "description": "Low-interest loan scholarship for Indian students pursuing Masters, Doctoral, and Postdoctoral courses abroad, including UK. Has helped 5,600+ students."
+  },
+  {
+   "id": "manchester_global_futures_south_asia",
+   "name": "Global Futures Scholarship — South Asia (Manchester)",
+   "country": "UK",
+   "provider": "University of Manchester",
+   "type": "university",
+   "funding_level": "partial",
+   "amount_summary": "£10,000 (UG: per year for 3 years; Masters: £10,000 one-time)",
+   "amount_gbp": 10000,
+   "covers": [
+    "Partial tuition fees — £10,000"
+   ],
+   "level_of_study": [
+    "Undergraduate",
+    "Masters"
+   ],
+   "eligible_subjects": [
+    "All except Medicine, Dentistry, Architecture"
+   ],
+   "eligibility_summary": "Citizenship: Domiciled in India, Bangladesh, Pakistan, or Sri Lanka; Condition: Must have applied and received a conditional or unconditional offer; Funding: Must be self-funded (not sponsored); Exclusions: Medicine, Dentistry, Architecture not eligible",
+   "india_eligible": true,
+   "competition": "medium",
+   "deadline_note": "",
+   "url": "https://www.manchester.ac.uk/study/international/country-specific-information/india/scholarships/",
+   "university": "University of Manchester",
+   "description": "£10,000 scholarship (per year for UG, one-time for Masters) for students from South Asia including India, Bangladesh, Pakistan, Sri Lanka."
+  },
+  {
+   "id": "scotland_saltire_scholarship",
+   "name": "Scotland's Saltire Scholarships",
+   "country": "UK",
+   "provider": "Scottish Government",
+   "type": "government",
+   "funding_level": "partial",
+   "amount_summary": "£8,000 towards tuition",
+   "amount_gbp": 8000,
+   "covers": [
+    "Partial tuition fees — £8,000"
+   ],
+   "level_of_study": [
+    "Masters"
+   ],
+   "eligible_subjects": [
+    "Science",
+    "Technology",
+    "Creative Industries",
+    "Healthcare",
+    "Renewable Energy"
+   ],
+   "eligibility_summary": "Citizenship: Citizen of India, China, Canada, Japan, Pakistan, or USA; Level: Full-time Masters at a Scottish university; Subject: Science, Technology, Creative Industries, Healthcare, or Renewable Energy",
+   "india_eligible": true,
+   "competition": "medium",
+   "deadline_note": "",
+   "url": "https://www.scotland.org/study/saltire-scholarships",
+   "university": null,
+   "description": "£8,000 towards Masters tuition fees for students from selected countries studying in Scotland. Part of Scotland's strategy to attract international talent."
+  },
+  {
+   "id": "charles_wallace_india_trust",
+   "name": "Charles Wallace India Trust Scholarships",
+   "country": "UK",
+   "provider": "Charles Wallace India Trust",
+   "type": "private_foundation",
+   "funding_level": "partial",
+   "amount_summary": "Living costs + accommodation + travel",
+   "amount_gbp": 8000,
+   "covers": [
+    "Living allowance",
+    "Accommodation",
+    "International travel",
+    "Course fees (where applicable)"
+   ],
+   "level_of_study": [
+    "Short courses",
+    "Residencies",
+    "Fellowships"
+   ],
+   "eligible_subjects": [
+    "Arts",
+    "Heritage Conservation",
+    "Humanities",
+    "Music",
+    "Dance",
+    "Performing Arts"
+   ],
+   "eligibility_summary": "Citizenship: Indian national only; Career stage: Mid-career professionals — late 20s to mid-40s preferred; Subject: Arts, heritage, humanities, creative fields",
+   "india_eligible": true,
+   "competition": "medium",
+   "deadline_note": "",
+   "url": "https://www.britishcouncil.in/study-uk/scholarships/charles-wallace",
+   "university": null,
+   "description": "Scholarships and fellowships for mid-career Indian professionals in arts, heritage conservation, and humanities for short-term training or residencies in the UK."
+  },
+  {
+   "id": "ucl_global_masters_scholarship",
+   "name": "UCL Global Masters Scholarship",
+   "country": "UK",
+   "provider": "UCL",
+   "type": "university",
+   "funding_level": "partial",
+   "amount_summary": "£5,000",
+   "amount_gbp": 5000,
+   "covers": [
+    "Partial tuition fees"
+   ],
+   "level_of_study": [
+    "Masters"
+   ],
+   "eligible_subjects": [
+    "All (at UCL)"
+   ],
+   "eligibility_summary": "Degree: Academic merit — strong academic record; Condition: First Masters application only; Level: Masters at UCL",
+   "india_eligible": true,
+   "competition": "high",
+   "deadline_note": "",
+   "url": "https://www.ucl.ac.uk/scholarships/",
+   "university": "University College London (UCL)",
+   "description": "£5,000 towards tuition fees for international Masters students at UCL. Merit-based award for first Masters application."
+  },
+  {
+   "id": "edinburgh_india_scholarship",
+   "name": "University of Edinburgh India Scholarship",
+   "country": "UK",
+   "provider": "University of Edinburgh",
+   "type": "university",
+   "funding_level": "partial",
+   "amount_summary": "£5,000 towards tuition",
+   "amount_gbp": 5000,
+   "covers": [
+    "Partial tuition fees"
+   ],
+   "level_of_study": [
+    "Masters"
+   ],
+   "eligible_subjects": [
+    "All on-campus PG Masters at Edinburgh"
+   ],
+   "eligibility_summary": "Citizenship: Indian citizen; Level: On-campus PG Masters at Edinburgh; Condition: Strong academic record — automatically assessed during admissions",
+   "india_eligible": true,
+   "competition": "medium",
+   "deadline_note": "",
+   "url": "https://study.ed.ac.uk/postgraduate/fees-funding/scholarships",
+   "university": "University of Edinburgh",
+   "description": "£5,000 towards tuition for gifted Indian international Masters students. Automatically considered when you apply — no separate application."
+  },
+  {
+   "id": "tcd_global_excellence",
+   "name": "TCD Global Excellence Scholarship",
+   "country": "Ireland",
+   "provider": "Trinity College Dublin",
+   "type": "university",
+   "funding_level": "partial",
+   "amount_summary": "€5,000 towards tuition",
+   "amount_gbp": 4200,
+   "covers": [
+    "Partial tuition fees"
+   ],
+   "level_of_study": [
+    "Masters"
+   ],
+   "eligible_subjects": [
+    "All (most programs at TCD)"
+   ],
+   "eligibility_summary": "Citizenship: International students (non-EU fee status); Degree: Academic merit — strong academic record; Level: Masters at Trinity College Dublin",
+   "india_eligible": true,
+   "competition": "medium",
+   "deadline_note": "",
+   "url": "https://www.tcd.ie/study/scholarships/",
+   "university": "Trinity College Dublin (TCD)",
+   "description": "€5,000 towards tuition for academically excellent international Masters students at Trinity College Dublin."
+  },
+  {
+   "id": "queens_belfast_vice_chancellors",
+   "name": "Vice-Chancellor's International Scholarship (Queen's Belfast)",
+   "country": "UK",
+   "provider": "Queen's University Belfast",
+   "type": "university",
+   "funding_level": "partial",
+   "amount_summary": "£3,000",
+   "amount_gbp": 3000,
+   "covers": [
+    "Partial tuition fees"
+   ],
+   "level_of_study": [
+    "Masters"
+   ],
+   "eligible_subjects": [
+    "All (most programs at Queen's Belfast)"
+   ],
+   "eligibility_summary": "Citizenship: International students; Degree: Merit-based — strong academic record; Level: Masters at Queen's University Belfast",
+   "india_eligible": true,
+   "competition": "medium",
+   "deadline_note": "",
+   "url": "https://www.qub.ac.uk/directorates/sgc/scholarships/",
+   "university": "Queen's University Belfast",
+   "description": "£3,000 merit-based scholarship for international Masters students at Queen's University Belfast. One of UK's most affordable Russell Group universities."
+  },
+  {
+   "id": "ucd_global_excellence",
+   "name": "UCD Global Excellence Scholarship",
+   "country": "Ireland",
+   "provider": "University College Dublin",
+   "type": "university",
+   "funding_level": "partial",
+   "amount_summary": "€3,000 towards tuition",
+   "amount_gbp": 2500,
+   "covers": [
+    "Partial tuition fees"
+   ],
+   "level_of_study": [
+    "Masters"
+   ],
+   "eligible_subjects": [
+    "All (most programs at UCD)"
+   ],
+   "eligibility_summary": "Citizenship: International students; Degree: Academic excellence; Level: Masters at UCD",
+   "india_eligible": true,
+   "competition": "medium",
+   "deadline_note": "",
+   "url": "https://www.ucd.ie/global/scholarshipsfinances/",
+   "university": "University College Dublin (UCD)",
+   "description": "€3,000 towards tuition for academically excellent international Masters students at UCD."
+  },
+  {
+   "id": "ucc_international_scholarship",
+   "name": "UCC International Scholarship",
+   "country": "Ireland",
+   "provider": "University College Cork",
+   "type": "university",
+   "funding_level": "partial",
+   "amount_summary": "€2,000 towards tuition",
+   "amount_gbp": 1700,
+   "covers": [
+    "Partial tuition fees"
+   ],
+   "level_of_study": [
+    "Masters"
+   ],
+   "eligible_subjects": [
+    "All (most programs at UCC)"
+   ],
+   "eligibility_summary": "Citizenship: International students; Degree: Academic merit; Level: Masters at UCC",
+   "india_eligible": true,
+   "competition": "low_medium",
+   "deadline_note": "",
+   "url": "https://www.ucc.ie/en/scholarships/",
+   "university": "University College Cork (UCC)",
+   "description": "€2,000 merit-based scholarship for international Masters students at UCC. More affordable university with lower living costs than Dublin."
+  },
+  {
+   "id": "heriot_watt_dubai_merit",
+   "name": "Heriot-Watt University Dubai Merit Scholarship",
+   "country": "UAE",
+   "provider": "Heriot-Watt University Dubai",
+   "type": "university",
+   "funding_level": "partial",
+   "amount_summary": "Tuition fee reduction (% based on grades)",
+   "amount_gbp": null,
+   "covers": [
+    "Partial tuition fee reduction"
+   ],
+   "level_of_study": [
+    "Undergraduate",
+    "Masters"
+   ],
+   "eligible_subjects": [
+    "All (at Heriot-Watt Dubai)"
+   ],
+   "eligibility_summary": "Citizenship: All nationalities; Degree: Strong academic record — higher discount for higher grades; Level: UG or Masters at Heriot-Watt Dubai",
+   "india_eligible": true,
+   "competition": "low_medium",
+   "deadline_note": "",
+   "url": "https://www.hw.ac.uk/dubai/study/fees-and-funding",
+   "university": "Heriot-Watt University Dubai",
+   "description": "Tuition fee reduction based on academic performance. Percentage discount varies by grade band. Available for both UG and PG students."
+  },
+  {
+   "id": "birmingham_dubai_merit",
+   "name": "University of Birmingham Dubai Merit Scholarship",
+   "country": "UAE",
+   "provider": "University of Birmingham Dubai",
+   "type": "university",
+   "funding_level": "partial",
+   "amount_summary": "Partial tuition reduction — varies",
+   "amount_gbp": null,
+   "covers": [
+    "Partial tuition fees"
+   ],
+   "level_of_study": [
+    "Masters"
+   ],
+   "eligible_subjects": [
+    "All (at UoB Dubai)"
+   ],
+   "eligibility_summary": "Citizenship: All nationalities; Degree: Strong academic record; Level: Masters at UoB Dubai",
+   "india_eligible": true,
+   "competition": "medium",
+   "deadline_note": "",
+   "url": "https://www.birmingham.ac.uk/dubai/study/fees-and-funding",
+   "university": "University of Birmingham Dubai",
+   "description": "Partial tuition reduction for high-achieving international Masters students at the University of Birmingham Dubai campus."
+  }
+ ],
+ "cities": [
+  {
+   "id": "london",
+   "city": "London",
+   "country": "UK",
+   "currency": "GBP",
+   "monthly": {
+    "min": 1529,
+    "realistic": 1700,
+    "comfortable": 2200
+   },
+   "breakdown": {
+    "rent_shared": "600-800",
+    "rent_private": "900-1200",
+    "food": "200-300",
+    "transport": "50-60",
+    "utilities": "50-70",
+    "entertainment": "100-150"
+   }
+  },
+  {
+   "id": "birmingham",
+   "city": "Birmingham",
+   "country": "UK",
+   "currency": "GBP",
+   "monthly": {
+    "min": 1171,
+    "realistic": 1200,
+    "comfortable": 1500
+   },
+   "breakdown": {
+    "rent_shared": "400-550",
+    "rent_private": "650-850",
+    "food": "150-200",
+    "transport": "30-50",
+    "utilities": "40-60",
+    "entertainment": "80-120"
+   }
+  },
+  {
+   "id": "manchester",
+   "city": "Manchester",
+   "country": "UK",
+   "currency": "GBP",
+   "monthly": {
+    "min": 1171,
+    "realistic": 1200,
+    "comfortable": 1500
+   },
+   "breakdown": {
+    "rent_shared": "400-550",
+    "rent_private": "650-850",
+    "food": "150-200",
+    "transport": "30-50",
+    "utilities": "40-60",
+    "entertainment": "80-120"
+   }
+  },
+  {
+   "id": "bristol",
+   "city": "Bristol",
+   "country": "UK",
+   "currency": "GBP",
+   "monthly": {
+    "min": 1171,
+    "realistic": 1250,
+    "comfortable": 1600
+   },
+   "breakdown": {
+    "rent_shared": "450-600",
+    "rent_private": "700-900",
+    "food": "160-220",
+    "transport": "40-60",
+    "utilities": "45-65",
+    "entertainment": "90-130"
+   }
+  },
+  {
+   "id": "edinburgh",
+   "city": "Edinburgh",
+   "country": "UK",
+   "currency": "GBP",
+   "monthly": {
+    "min": 1171,
+    "realistic": 1250,
+    "comfortable": 1600
+   },
+   "breakdown": {
+    "rent_shared": "450-600",
+    "rent_private": "700-900",
+    "food": "160-220",
+    "transport": "40-60",
+    "utilities": "45-65",
+    "entertainment": "90-130"
+   }
+  },
+  {
+   "id": "glasgow",
+   "city": "Glasgow",
+   "country": "UK",
+   "currency": "GBP",
+   "monthly": {
+    "min": 1171,
+    "realistic": 1000,
+    "comfortable": 1400
+   },
+   "breakdown": {
+    "rent_shared": "350-500",
+    "rent_private": "550-750",
+    "food": "140-190",
+    "transport": "30-50",
+    "utilities": "40-60",
+    "entertainment": "70-110"
+   }
+  },
+  {
+   "id": "leeds",
+   "city": "Leeds",
+   "country": "UK",
+   "currency": "GBP",
+   "monthly": {
+    "min": 1171,
+    "realistic": 1100,
+    "comfortable": 1400
+   },
+   "breakdown": {
+    "rent_shared": "380-520",
+    "rent_private": "600-800",
+    "food": "150-200",
+    "transport": "30-50",
+    "utilities": "40-60",
+    "entertainment": "75-115"
+   }
+  },
+  {
+   "id": "sheffield",
+   "city": "Sheffield",
+   "country": "UK",
+   "currency": "GBP",
+   "monthly": {
+    "min": 1171,
+    "realistic": 1100,
+    "comfortable": 1400
+   },
+   "breakdown": {
+    "rent_shared": "380-520",
+    "rent_private": "600-800",
+    "food": "150-200",
+    "transport": "30-50",
+    "utilities": "40-60",
+    "entertainment": "75-115"
+   }
+  },
+  {
+   "id": "nottingham",
+   "city": "Nottingham",
+   "country": "UK",
+   "currency": "GBP",
+   "monthly": {
+    "min": 1171,
+    "realistic": 1100,
+    "comfortable": 1400
+   },
+   "breakdown": {
+    "rent_shared": "380-520",
+    "rent_private": "600-800",
+    "food": "150-200",
+    "transport": "30-50",
+    "utilities": "40-60",
+    "entertainment": "75-115"
+   }
+  },
+  {
+   "id": "coventry",
+   "city": "Coventry",
+   "country": "UK",
+   "currency": "GBP",
+   "monthly": {
+    "min": 1171,
+    "realistic": 1200,
+    "comfortable": 1500
+   },
+   "breakdown": {
+    "rent_shared": "400-550",
+    "rent_private": "650-850",
+    "food": "150-200",
+    "transport": "30-50",
+    "utilities": "40-60",
+    "entertainment": "80-120"
+   }
+  },
+  {
+   "id": "cardiff",
+   "city": "Cardiff",
+   "country": "UK",
+   "currency": "GBP",
+   "monthly": {
+    "min": 1171,
+    "realistic": 1000,
+    "comfortable": 1300
+   },
+   "breakdown": {
+    "rent_shared": "350-480",
+    "rent_private": "550-750",
+    "food": "140-190",
+    "transport": "30-50",
+    "utilities": "40-60",
+    "entertainment": "70-100"
+   }
+  },
+  {
+   "id": "belfast",
+   "city": "Belfast",
+   "country": "UK",
+   "currency": "GBP",
+   "monthly": {
+    "min": 1171,
+    "realistic": 950,
+    "comfortable": 1200
+   },
+   "breakdown": {
+    "rent_shared": "320-450",
+    "rent_private": "500-700",
+    "food": "130-180",
+    "transport": "25-40",
+    "utilities": "35-55",
+    "entertainment": "60-90"
+   }
+  },
+  {
+   "id": "dublin",
+   "city": "Dublin",
+   "country": "Ireland",
+   "currency": "EUR",
+   "monthly": {
+    "min": 1200,
+    "realistic": 1400,
+    "comfortable": 2000
+   },
+   "breakdown": {
+    "rent_shared": "500-700",
+    "rent_private": "800-1100",
+    "food": "200-280",
+    "transport": "40-60",
+    "utilities": "60-80",
+    "entertainment": "100-150"
+   }
+  },
+  {
+   "id": "cork",
+   "city": "Cork",
+   "country": "Ireland",
+   "currency": "EUR",
+   "monthly": {
+    "min": 900,
+    "realistic": 1100,
+    "comfortable": 1400
+   },
+   "breakdown": {
+    "rent_shared": "350-480",
+    "rent_private": "550-750",
+    "food": "140-190",
+    "transport": "30-50",
+    "utilities": "40-60",
+    "entertainment": "70-110"
+   }
+  },
+  {
+   "id": "galway",
+   "city": "Galway",
+   "country": "Ireland",
+   "currency": "EUR",
+   "monthly": {
+    "min": 800,
+    "realistic": 1000,
+    "comfortable": 1300
+   },
+   "breakdown": {
+    "rent_shared": "300-420",
+    "rent_private": "480-680",
+    "food": "130-180",
+    "transport": "25-40",
+    "utilities": "35-55",
+    "entertainment": "60-90"
+   }
+  },
+  {
+   "id": "limerick",
+   "city": "Limerick",
+   "country": "Ireland",
+   "currency": "EUR",
+   "monthly": {
+    "min": 700,
+    "realistic": 950,
+    "comfortable": 1200
+   },
+   "breakdown": {
+    "rent_shared": "250-350",
+    "rent_private": "400-600",
+    "food": "120-170",
+    "transport": "20-35",
+    "utilities": "30-50",
+    "entertainment": "50-80"
+   }
+  },
+  {
+   "id": "dubai",
+   "city": "Dubai",
+   "country": "UAE",
+   "currency": "AED",
+   "monthly": {
+    "min": 3000,
+    "realistic": 4500,
+    "comfortable": 7000
+   },
+   "breakdown": {
+    "rent_shared": "1200-1800",
+    "rent_private": "2000-3500",
+    "food": "600-900",
+    "transport": "200-300",
+    "utilities": "200-300",
+    "entertainment": "300-500"
+   }
+  }
+ ]
+}

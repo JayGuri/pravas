@@ -8,6 +8,7 @@ from datetime import date, datetime, timedelta, timezone
 import pytest
 from twilio.request_validator import RequestValidator
 
+from app.ai import engine
 from app.config import settings
 from tests.conftest import PASSWORD, login, make_user
 
@@ -196,7 +197,8 @@ async def test_chat_flow_extracts_answers_logs_gaps_and_briefs(client, student, 
     ended = (await client.post(f"/api/chat/conversations/{conv['id']}/end")).json()
     assert ended["status"] == "completed"
     brief = ended["brief"]
-    assert brief["generated_by"] == "rules" and brief["headline"] and brief["key_facts"]
+    assert brief["generated_by"] == "rules" and brief["summary"] and brief["key_facts"]
+    assert not {"headline", "objections", "recommended_actions", "sentiment"} & set(brief)  # staff only
     assert (await client.post(url, json={"text": "hello?"})).status_code == 409
 
     history = (await client.get("/api/me/conversations")).json()["items"]
@@ -309,6 +311,40 @@ async def test_catalog(client):
     assert est.status_code == 200 and est.json()["total_inr"] > 0
     bad = await client.post("/api/catalog/estimate", json={"university_id": "ucl", "course_name": "BA Basket Weaving"})
     assert bad.status_code == 422
+
+
+async def test_visitors_can_ask_priya_without_an_account(client, db):
+    async def ask(q):
+        return await client.post("/api/catalog/ask", json={"question": q})
+
+    r = (await ask("Can I work part time on a UK student visa?")).json()
+    assert r["grounded"] is True and r["sources"] and "20 hours" in r["answer"]
+    r = (await ask("I have 72% and want an MSc in Data Science in Ireland, budget 30 lakh")).json()
+    assert r["profile"]["gpa_percent"] == 72 and r["profile"]["budget_lakh"] == 30 and r["budget_check"]
+    r = (await ask("Who won the cricket world cup?")).json()
+    assert r["grounded"] is False and not r["sources"] and "won't guess" in r["answer"]
+    assert (await ask("  a ")).status_code == 422
+    # Nothing a visitor types is stored.
+    assert not await db.leads.count_documents({}) and not await db.kb_gaps.count_documents({})
+    codes = [(await ask("How much is rent in Dublin?")).status_code for _ in range(30)]
+    assert codes[0] == 200 and codes[-1] == 429
+
+
+async def test_uncovered_questions_never_reach_the_model(client, student, monkeypatch):
+    seen = []
+
+    async def fake(system, messages, **kw):
+        seen.append(messages[-1]["content"])
+        return engine.llm.LLMResult("from the model", "fake", "fake-1")
+
+    monkeypatch.setattr(engine.llm, "complete", fake)
+    conv = (await client.post("/api/chat/conversations", json={"language": "en-IN"})).json()
+    url = f"/api/chat/conversations/{conv['id']}/messages"
+    covered = (await client.post(url, json={"text": "Can I work part time while studying in the UK?"})).json()
+    uncovered = (await client.post(url, json={"text": "Can I take my pet dog with me?"})).json()
+    assert covered["turn"]["text"] == "from the model"
+    assert uncovered["turn"]["provider"] == "rules" and "guess" in uncovered["turn"]["text"]
+    assert seen == ["Can I work part time while studying in the UK?"]
 
 
 # ── Console ─────────────────────────────────────────────────────────────

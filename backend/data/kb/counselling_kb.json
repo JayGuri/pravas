@@ -360,13 +360,13 @@
         ],
         "application_fee_gbp": 0,
         "deposit_gbp": 2000,
-        "notable": "One of highest-ranked universities accepting 3-year Indian degrees. Strong Indian alumni network.",
+        "notable": "One of the highest-ranked universities accepting 3-year Indian degrees. Strong Indian alumni network.",
         "acceptance_rate_approx": "20-30% for Masters",
         "slug": "ucl",
         "_embed_as": [
           "University College London is in London, UK. QS 2026 rank: 9. Type: Russell Group.",
           "University College London Masters courses: msc computer science: £38700/yr, IELTS 7.0, min 70%+; msc data science: £38700/yr, IELTS 7.0, min 70%+; msc financial risk management: £33600/yr, IELTS 7.0, min 65%+; msc management: £38200/yr, IELTS 7.0, min 65%+; msc machine learning: £38700/yr, IELTS 7.0, min 70%+; mba: £54000/yr, IELTS 7.5, min 65%+",
-          "University College London: One of highest-ranked universities accepting 3-year Indian degrees. Strong Indian alumni network.",
+          "University College London: One of the highest-ranked universities accepting 3-year Indian degrees. Strong Indian alumni network.",
           "University College London deposit £2000. Application fee £0."
         ]
       },
@@ -4513,9 +4513,7 @@
           "visa_fee": 558,
           "ihs": 1164,
           "biometric": 19.2,
-          "total_gbp": 1741.2,
-          "total_inr_approx": 186000,
-          "note": "Calculated at £1 = ₹107 (April 2026 approximate)"
+          "total_gbp": 1741.2
         }
       },
       "pre_departure": {
@@ -5207,15 +5205,15 @@
     },
     "total_cost_first_year_uk_outside_london": {
       "question": "What is the total cost for the first year in UK outside London?",
-      "answer": "Total first year cost outside London = Tuition fee + £10,539 living (9 months UKVI rate) + £1,741 visa costs (visa £558 + IHS £1,164 + biometrics £19) + £150,000–200,000 INR pre-departure (IELTS, documents, flights, forex). Example: University of Manchester MSc Data Science = £31,500 tuition + £10,539 living + £1,741 visa = ~£43,780 (≈ ₹47 lakh) in UK spend, plus ~₹2.5 lakh pre-departure India costs. Total: approximately ₹49–50 lakh first year."
+      "answer": "Total first year cost outside London = Tuition fee + £10,539 living (9 months UKVI rate) + £1,741 visa costs (visa £558 + IHS £1,164 + biometrics £19) + ₹1.5–2 lakh pre-departure (IELTS, documents, flights, forex). Example: University of Manchester MSc Data Science = £31,500 tuition + £10,539 living + £1,741 visa = ~£43,780, plus pre-departure costs in India."
     },
     "total_cost_first_year_uk_london": {
       "question": "What is the total cost for the first year in London UK?",
-      "answer": "Total first year cost in London = Tuition fee + £13,761 living (9 months UKVI rate for London) + £1,741 visa costs + ₹2–3 lakh pre-departure India costs. Example: UCL MSc Data Science = £38,700 tuition + £13,761 living + £1,741 visa = ~£54,202 (≈ ₹58 lakh) in UK spend, plus ~₹2.5 lakh India costs. Total: approximately ₹60–62 lakh first year for top London universities."
+      "answer": "Total first year cost in London = Tuition fee + £13,761 living (9 months UKVI rate for London) + £1,741 visa costs + ₹2–3 lakh pre-departure India costs. Example: UCL MSc Data Science = £38,700 tuition + £13,761 living + £1,741 visa = ~£54,202, plus pre-departure costs in India."
     },
     "total_cost_first_year_ireland": {
       "question": "What is the total cost for the first year in Ireland?",
-      "answer": "Total first year Ireland = Tuition fee + €12,000–15,000 living (Dublin, ~€1,000–1,250/month x 12 months) or €9,600–12,000 (outside Dublin) + €360 visa + €300 GNIB registration + ₹1.5–2.5 lakh pre-departure. Example: UCD MSc Computer Science = €20,000 tuition + €14,400 living (Dublin) + €660 visa/GNIB = €35,060 (≈ ₹32 lakh) + ₹2 lakh India costs = approximately ₹34–36 lakh first year. Ireland is typically ₹10–15 lakh cheaper than equivalent UK program."
+      "answer": "Total first year Ireland = Tuition fee + €12,000–15,000 living (Dublin, ~€1,000–1,250/month x 12 months) or €9,600–12,000 (outside Dublin) + €360 visa + €300 GNIB registration + ₹1.5–2.5 lakh pre-departure. Example: UCD MSc Computer Science = €20,000 tuition + €14,400 living (Dublin) + €660 visa/GNIB = €35,060, plus pre-departure costs in India. Ireland is typically ₹10–15 lakh cheaper than equivalent UK program."
     },
     "living_cost_breakdown_uk": {
       "question": "What are the monthly living costs in the UK?",
@@ -5476,7 +5474,6 @@
     "eur_inr_approx_april_2026": 91.8,
     "ucas_ug_application_fee_gbp": 28.5,
     "total_visa_cost_1yr_masters_approx_gbp": 1741,
-    "total_visa_cost_1yr_masters_approx_inr": 187000,
     "_note": "Exchange rate fields (gbp_inr_approx, eur_inr_approx) are STATIC FALLBACKS only. Always prefer live_metrics.exchange_rates.gbp_inr for any real calculation.",
     "total_uk_universities_in_kb": 32,
     "total_ireland_universities_in_kb": 10,
@@ -6378,9 +6375,7 @@
         "tuition_gbp": 31500,
         "living_annual_gbp": 14000,
         "visa_gbp": 1741,
-        "total_gbp": 47241,
-        "total_inr_at_107": 5064777,
-        "total_inr_readable": "approx ₹50-55 lakh first year (incl. pre-departure)"
+        "total_gbp": 47241
       }
     },
     "total_first_year_uk_london": {
@@ -6389,9 +6384,7 @@
         "tuition_gbp": 38700,
         "living_annual_gbp": 22000,
         "visa_gbp": 1741,
-        "total_gbp": 62441,
-        "total_inr_at_107": 6681187,
-        "total_inr_readable": "approx ₹70-75 lakh first year (incl. pre-departure)"
+        "total_gbp": 62441
       }
     },
     "visa_bank_balance_required": {
@@ -6466,58 +6459,48 @@
   },
   "cost_comparison_table": {
     "_description": "Quick cost comparison for voice agent to reference during budget conversations",
-    "uk_outside_london_total_first_year_inr": {
+    "uk_outside_london_yearly_tuition": {
       "budget_tier": {
         "university": "Northumbria / Newcastle / Sheffield",
-        "tuition_gbp": "23000-27000",
-        "total_approx_inr": "38-45 lakh"
+        "tuition_gbp": "23000-27000"
       },
       "mid_tier": {
         "university": "Manchester / Leeds / Glasgow",
-        "tuition_gbp": "28000-32000",
-        "total_approx_inr": "45-52 lakh"
+        "tuition_gbp": "28000-32000"
       },
       "premium_tier": {
         "university": "Edinburgh / Bristol / Warwick",
-        "tuition_gbp": "33000-39000",
-        "total_approx_inr": "52-60 lakh"
+        "tuition_gbp": "33000-39000"
       }
     },
-    "uk_london_total_first_year_inr": {
+    "uk_london_yearly_tuition": {
       "budget_london": {
         "university": "QMUL / Brunel / Middlesex",
-        "tuition_gbp": "19000-27000",
-        "total_approx_inr": "48-58 lakh"
+        "tuition_gbp": "19000-27000"
       },
       "mid_london": {
         "university": "KCL / City / Brunel",
-        "tuition_gbp": "28000-36000",
-        "total_approx_inr": "58-68 lakh"
+        "tuition_gbp": "28000-36000"
       },
       "premium_london": {
         "university": "UCL / Imperial / LSE",
-        "tuition_gbp": "37000-45000",
-        "total_approx_inr": "68-80 lakh"
+        "tuition_gbp": "37000-45000"
       }
     },
-    "ireland_total_first_year_inr": {
+    "ireland_yearly_tuition": {
       "budget_ireland": {
         "university": "ATU / TU Dublin / DCU",
-        "tuition_eur": "9000-14000",
-        "total_approx_inr": "22-30 lakh"
+        "tuition_eur": "9000-14000"
       },
       "mid_ireland": {
         "university": "UCC / Galway / Limerick",
-        "tuition_eur": "14000-18000",
-        "total_approx_inr": "30-38 lakh"
+        "tuition_eur": "14000-18000"
       },
       "premium_ireland": {
         "university": "UCD / TCD",
-        "tuition_eur": "20000-30000",
-        "total_approx_inr": "38-52 lakh"
+        "tuition_eur": "20000-30000"
       }
-    },
-    "conversion_note": "1 GBP ≈ ₹107.5 | 1 EUR ≈ ₹91.8 (April 2026 rates; the cost calculator uses current rates)"
+    }
   },
   "university_finder_by_profile": {
     "_description": "Voice agent uses this to quickly recommend universities based on student's GPA, budget and field",

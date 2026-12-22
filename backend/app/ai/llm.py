@@ -15,8 +15,8 @@ import json
 import re
 import time
 from dataclasses import dataclass
+from typing import Any
 
-import anthropic
 import httpx
 from loguru import logger
 
@@ -43,7 +43,7 @@ class ProviderError(Exception):
 
 
 _cooldown: dict[str, float] = {}
-_anthropic_client: anthropic.AsyncAnthropic | None = None
+_anthropic_client: Any | None = None
 _http: httpx.AsyncClient | None = None
 
 
@@ -77,6 +77,8 @@ async def aclose() -> None:
 
 
 async def _call_anthropic(system: str, messages: list[dict], max_tokens: int) -> LLMResult:
+    import anthropic  # here, not at the top: the SDK is hundreds of modules and most installs start without a key
+
     global _anthropic_client
     if _anthropic_client is None:
         _anthropic_client = anthropic.AsyncAnthropic(

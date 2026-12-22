@@ -43,7 +43,12 @@ def _reset_link(route) -> str:
 
 
 async def test_options_reflect_configuration(client, monkeypatch):
-    assert (await client.get("/api/auth/options")).json() == {"google": False, "password_reset": False, "demo": False}
+    assert (await client.get("/api/auth/options")).json() == {
+        "google": False,
+        "password_reset": False,
+        "demo": False,
+        "calls": False,
+    }
     monkeypatch.setattr(settings, "DEMO_MODE", True)
     assert (await client.get("/api/auth/options")).json()["demo"] is True
 

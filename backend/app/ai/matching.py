@@ -151,7 +151,7 @@ def match_university(uni: dict, profile: dict, fx: dict[str, float]) -> dict:
             fit_score += 5
             reasons.append(f"About ₹{gap_l:.0f} L above budget; scholarships or a loan could bridge it")
         else:
-            fit_score -= 10
+            fit_score -= min(35, 10 + gap_l)  # the further out of reach the money is, the lower it ranks
             reasons.append(f"About ₹{gap_l:.0f} L above your budget")
 
     tier = uni.get("acceptance_tier")
@@ -164,6 +164,7 @@ def match_university(uni: dict, profile: dict, fx: dict[str, float]) -> dict:
     else:
         fit = "safe"
     base = {k: v for k, v in uni.items() if k != "courses"}
+    over = est["total_inr"] / 1e5 - budget if budget and est["total_inr"] else 0
     return {
         **base,
         "fit": fit,
@@ -171,6 +172,7 @@ def match_university(uni: dict, profile: dict, fx: dict[str, float]) -> dict:
         "reasons": reasons,
         "course": course,
         "estimate": est,
+        "over_budget_lakh": round(over, 1) if over > 0.5 else None,
     }
 
 
@@ -205,7 +207,7 @@ def recommend_universities(profile: dict, fx: dict[str, float], limit: int = 8) 
                 break
             drop = min((x for x in picked if x["country"] == over), key=lambda x: x["fit_score"])
             picked[picked.index(drop)] = best
-    order = {"reach": 0, "match": 1, "safe": 2}
+    order = {"safe": 0, "match": 1, "reach": 2}  # realistic options first
     return sorted(picked, key=lambda m: (order[m["fit"]], -m["fit_score"]))
 
 

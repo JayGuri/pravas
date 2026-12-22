@@ -85,3 +85,6 @@ Desktop.ini
 
 # Local-only notes and planning docs (not published)
 .local-notes/
+
+# Git Bash crash dumps
+*.stackdump

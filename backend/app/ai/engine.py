@@ -17,7 +17,8 @@ from pymongo.errors import DuplicateKeyError
 
 from app import live
 from app.ai import llm
-from app.ai.matching import recommend_universities
+from app.ai.kb import public_sources
+from app.ai.matching import first_year_costs_lakh, recommend_universities
 from app.ai.nlu import PERSONAS, TurnFacts, classify_intent, detect_persona, detect_sentiment, extract_facts
 from app.ai.retrieval import Hit, best_lines, is_grounded, most_relevant, passages_for, search
 from app.ai.scoring import ALL_FIELDS, PROFILE_FIELDS, budget_fit, completeness, empty_profile, months_until, score_lead
@@ -168,6 +169,47 @@ def apply_turn_facts(lead: dict, facts: TurnFacts, source: str) -> list[str]:
     return merge_fields(lead, facts.values(), {k: v.confidence for k, v in facts.fields.items()}, source)
 
 
+# ── Figures computed from the knowledge base at today's exchange rates ────
+def budget_verdict(lead: dict) -> str | None:
+    if not lead.get("budget_lakh"):
+        return None
+    return budget_fit(lead["budget_lakh"], lead.get("target_countries") or [])[1].replace(" L)", " lakh)")
+
+
+def first_year_line(countries: list[str]) -> str:
+    costs = first_year_costs_lakh(fx_rates())
+    names = {"UK": "the UK", "UAE": "Dubai"}
+    parts = [f"{names.get(c, c)} about ₹{costs[c][1]:.0f} lakh" for c in countries if c in costs]
+    return f"Typical first year at today's exchange rates, all in: {', '.join(parts)}." if parts else ""
+
+
+_STUDY_COST = re.compile(r"\b(study\w*|degree|masters?|msc|mba|course|total|overall|(one|a|first) year)\b", re.I)
+
+
+_COST_TERMS = "total cost first year"  # how the sources phrase it
+
+
+def is_study_cost(text: str, intent: str) -> bool:
+    """'What does a master's in Ireland cost?', not 'How much money must I show for the visa?'"""
+    return intent == "cost_inquiry" and bool(_STUDY_COST.search(text)) and not re.search(r"\bvisa\b", text, re.I)
+
+
+def matched_options(lead: dict, limit: int = 3) -> str:
+    """Universities that teach the student's subject and that they qualify for, cheapest first year first."""
+    if not (lead.get("target_countries") and (lead.get("course_interest") or lead.get("field"))):
+        return ""
+    picks = [
+        m
+        for m in recommend_universities(lead, fx_rates())
+        if m["course"] and m["fit"] != "reach" and any(r.startswith("Offers ") for r in m["reasons"])
+    ]
+    picks.sort(key=lambda m: m["estimate"]["total_inr"])
+    return "; ".join(
+        f"{m['name']} ({m['course']['name']}, about ₹{m['estimate']['total_inr'] / 1e5:.0f} lakh)"
+        for m in picks[:limit]
+    )
+
+
 # ── Prompting ────────────────────────────────────────────────────────────
 def _profile_brief(lead: dict) -> dict:
     return {f: lead.get(f) for f in ALL_FIELDS if lead.get(f) not in (None, "", [])}
@@ -212,10 +254,12 @@ def build_system_prompt(lead: dict, conv: dict, passages: list[Hit], next_q: tup
     )
     memory = f"\nSummary of earlier conversations: {lead['memory_summary']}" if lead.get("memory_summary") else ""
     known = _profile_brief(lead)
+    # The model can't do FX maths reliably, so it gets the scorer's verdict and ready-made rupee totals.
     budget = ""
-    if lead.get("budget_lakh"):  # the model can't do FX maths reliably, so it gets the scorer's verdict
-        verdict = budget_fit(lead["budget_lakh"], lead.get("target_countries") or [])[1]
+    if verdict := budget_verdict(lead):
         budget = f"\nBudget check (from current first-year costs, trust it): {verdict}"
+    if options := matched_options(lead):
+        budget += f"\nMatched options, first-year cost all in at today's rates: {options}"
     privacy = ""
     if phone:  # caller ID is unverifiable: use stored facts to avoid re-asking, never to disclose them
         # An account's web-entered profile never reaches a phone prompt; phone-only leads keep their call facts.
@@ -231,8 +275,9 @@ helping Indian students plan studies in the UK, Ireland and Dubai.
 
 Rules:
 - Base every factual claim (fees, visa rules, deadlines, rankings, scholarship amounts, salaries) on the
-  KNOWLEDGE passages and the budget check. If they don't cover the question, say so and offer a Pravas
-  counsellor to confirm. Never invent numbers, and never say you'll look something up or get back to them.
+  KNOWLEDGE passages, the budget check, matched options and first-year costs given here. If they don't cover
+  the question, say so and offer a Pravas counsellor to confirm. Never invent numbers,
+  and never say you'll look something up or get back to them.
 - Length: {style}
 - Ask at most one question per reply. {ask}
 - {_language_rule(conv.get("language", "en-IN"))}
@@ -242,6 +287,7 @@ Rules:
 
 Student persona: {PERSONAS.get(lead.get("persona", "explorer"))}
 Known about the student: {json.dumps(known, ensure_ascii=False, default=str)}{budget}{memory}
+First-year costs: {first_year_line(["UK", "Ireland", "UAE"])}
 
 KNOWLEDGE:
 {knowledge}"""
@@ -299,8 +345,21 @@ def fallback_reply(
             "I'd be glad to set that up. You can pick a free 30-minute slot with a Pravas counsellor on the "
             "Sessions page, and they'll have this conversation's notes ready."
         )
+    personal = not (phone and lead.get("user_id"))  # a caller never hears figures drawn from an account's profile
+    if personal and {"budget_lakh", "gpa_percent"} & set(updated) and (options := matched_options(lead)):
+        verdict = budget_verdict(lead)
+        lead_in = f"Your {verdict}. " if verdict else ""
+        return f"{lead_in}Worth looking at for your marks and subject: {options}.{follow}"
     if informational and passages:
         best = most_relevant(passages, text)
+        targets = lead.get("target_countries") or []
+        if personal and is_study_cost(text, intent) and (costs := first_year_line(targets)):
+            # Lead with the rupee total, and only quote a cost passage about that country next to it.
+            best = most_relevant(passages, f"{text} {_COST_TERMS}")
+            title = best.chunk.title
+            if "cost" not in title.lower() or not any(c in title for c in targets):
+                return f"{costs}{follow}"
+            return f"{costs} {best_lines(best, text, 360)}{follow}"
         snippet = best_lines(best, text, 200 if phone else 360)
         title = best.chunk.title.split(" › ")[0]
         if title.endswith("?"):  # an FAQ: its answer reads on its own, the source chip shows where it's from
@@ -339,8 +398,10 @@ async def _log_gap(db, question: str, lead: dict, conv: dict) -> None:
 # ── Conversation lifecycle ──────────────────────────────────────────────
 def greeting_for(lead: dict, language: str, channel: str = "web", returning: bool = False) -> str:
     # Caller ID can be spoofed, so a phone greeting never reveals who we think is calling.
-    if returning and lead.get("name") and language == "en-IN" and channel != "phone":
+    if lead.get("name") and language == "en-IN" and channel != "phone":
         first = lead["name"].split()[0]
+        if not returning:
+            return f"Hi {first}, I'm Priya. Ask me about universities, costs, visas or scholarships."
         topic = f" Last time we talked about {lead['course_interest']}." if lead.get("course_interest") else ""
         return f"Welcome back, {first}!{topic} What would you like to look at today?"
     return GREETINGS.get(language, GREETINGS["en-IN"])
@@ -419,6 +480,8 @@ async def handle_turn(db, conv: dict, text: str) -> dict:
     query = text
     if informational and len(text.split()) <= 4 and len(user_texts) > 1:
         query = f"{user_texts[-2]} {text}"  # short follow-ups ("and in Dublin?") inherit the previous topic
+    if is_study_cost(text, intent):
+        query += f" {_COST_TERMS}"
     hits = search(query, k=4, intent=intent, countries=lead.get("target_countries"))
     grounded = is_grounded(hits, settings.RETRIEVAL_MIN_SCORE)
     passages = passages_for(hits, settings.RETRIEVAL_MIN_SCORE) if grounded else []
@@ -427,11 +490,15 @@ async def handle_turn(db, conv: dict, text: str) -> dict:
 
     next_q = pick_next_question(lead, conv)
     working = {**conv, "turns": [*conv["turns"], user_turn]}
-    result = await llm.complete(
-        build_system_prompt(lead, working, passages, next_q),
-        _history(working),
-        max_tokens=400 if conv["channel"] == "phone" else 700,
-    )
+    # The gate runs before the model: an uncovered question never reaches it. The sources are in English, so
+    # Hindi and Marathi chats, which match them less reliably, still go to the model with the no-guessing rules.
+    result = None
+    if grounded or not informational or conv.get("language", "en-IN") != "en-IN":
+        result = await llm.complete(
+            build_system_prompt(lead, working, passages, next_q),
+            _history(working),
+            max_tokens=400 if conv["channel"] == "phone" else 700,
+        )
     if result:
         reply, provider = result.text, result.provider
     else:
@@ -440,7 +507,7 @@ async def handle_turn(db, conv: dict, text: str) -> dict:
     assistant_turn: dict = {"role": "assistant", "text": reply, "at": now(), "intent": intent, "provider": provider}
     if informational:
         assistant_turn["grounded"] = grounded
-        assistant_turn["sources"] = [{"id": h.chunk.id, "title": h.chunk.title} for h in passages]
+        assistant_turn["sources"] = public_sources([h.chunk for h in passages])
 
     lead["engagement_turns"] = max(len(user_texts), int(lead.get("engagement_turns") or 0))
     lead["score"] = score_lead(lead, lead["flags"], len(user_texts), await has_booked_appointment(db, lead))
@@ -475,6 +542,46 @@ async def handle_turn(db, conv: dict, text: str) -> dict:
             }
         )
     return {"user_turn": user_turn, "turn": assistant_turn, "lead": lead, "updated_fields": updated}
+
+
+async def guest_answer(question: str) -> dict:
+    """One answer for a visitor without an account: same extraction, gate and sources, and nothing is stored."""
+    lead = new_lead()
+    apply_turn_facts(lead, extract_facts(question, ""), "web_chat")
+    intent, _ = classify_intent(question)
+    informational = _is_question(question) and intent not in _NO_GAP_INTENTS
+    query = f"{question} {_COST_TERMS}" if is_study_cost(question, intent) else question
+    hits = search(query, k=4, intent=intent, countries=lead.get("target_countries"))
+    grounded = is_grounded(hits, settings.RETRIEVAL_MIN_SCORE)
+    passages = passages_for(hits, settings.RETRIEVAL_MIN_SCORE) if grounded else []
+    conv = {
+        "channel": "web",
+        "language": "en-IN",
+        "turns": [{"role": "user", "text": question}],
+        "asked": ["name"],  # a visitor isn't asked who they are
+    }
+    noted = _profile_brief(lead)
+    if informational and not grounded:
+        reply = (
+            "I don't have a verified source for that, so I won't guess. With a free account I can pass it to a "
+            "counsellor. I can answer now on courses, fees, visas, living costs, IELTS and scholarships."
+        )
+    else:
+        # Answers stand alone here, so only someone who described themselves gets a follow-up question.
+        next_q = None if informational else pick_next_question(lead, conv)
+        result = await llm.complete(build_system_prompt(lead, conv, passages, next_q), _history(conv), max_tokens=700)
+        reply = (
+            result.text
+            if result
+            else fallback_reply(intent, question, lead, conv, passages, informational, list(noted), next_q)
+        )
+    return {
+        "answer": reply,
+        "grounded": grounded if informational else None,
+        "sources": public_sources([h.chunk for h in passages]) if informational else [],
+        "profile": noted,
+        "budget_check": budget_verdict(lead),
+    }
 
 
 # ── Briefs ───────────────────────────────────────────────────────────────
@@ -589,7 +696,7 @@ def rules_brief(lead: dict, conv: dict, shortlist: list[str]) -> dict:
     user_turns = sum(1 for t in conv["turns"] if t["role"] == "user")
     summary = (
         f"{name} spoke with Priya over {'phone' if conv['channel'] == 'phone' else 'web chat'} "
-        f"({user_turns} messages)" + (": " + "; ".join(bits) if bits else "") + "."
+        f"({user_turns} message{'' if user_turns == 1 else 's'} sent)" + (": " + "; ".join(bits) if bits else "") + "."
     )
     objections = [label for pattern, label in _OBJECTIONS if re.search(pattern, user_text)]
     flags = lead.get("flags", {})

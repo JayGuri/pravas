@@ -90,7 +90,7 @@ def budget_fit(budget: float, targets: list[str]) -> tuple[int, str]:
         return 12, f"budget covers a typical first year in {country} (about ₹{typical:.0f} L)"
     if budget >= cheapest:
         return 7, f"budget covers the more affordable {country} options (typical about ₹{typical:.0f} L)"
-    return 2, f"budget below the cheapest {country} options (from about ₹{cheapest:.0f} L)"
+    return 2, f"budget is below the cheapest {country} options (from about ₹{cheapest:.0f} L)"
 
 
 def score_lead(

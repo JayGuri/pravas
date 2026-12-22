@@ -345,11 +345,44 @@ def _comprehensive_chunks(kb: dict, known_names: set[str]) -> list[Chunk]:
                         continue
                     clean = {k: v for k, v in uni.items() if k not in {"slug", "full_name"}}
                     chunks.extend(_split(f"kbuni:{uni_key}", name, clean, "university", country))
-            elif key not in {"_description", "_note"}:
+            elif key not in {"_description", "_note"} and not key.startswith("_voice_agent"):
                 rest[key] = value
         if rest:
             chunks.extend(_split(f"guide:{section}", humanize(section), rest, "guide", country))
     return chunks
+
+
+# What a student sees on a source chip, instead of the knowledge base's own section keys.
+_SOURCE_LABELS = {
+    "uk": "UK guide",
+    "ireland": "Ireland guide",
+    "scholarships": "Scholarship guide",
+    "all_expenses_complete": "Full cost breakdown",
+    "financial_calculator": "First-year cost guide",
+    "cost_comparison_table": "Tuition comparison",
+    "visa_financial_requirements_calculator": "Visa funds rules",
+    "quick_reference": "Key figures",
+    "course_comparison_by_field": "Courses by field",
+    "university_finder_by_profile": "Universities by profile",
+    "sop_guidance": "Statement of purpose guide",
+    "ielts_pte_preparation": "IELTS and PTE guide",
+    "genuine_student_assessment": "Visa interview guide",
+    "consultant_identity": "About Pravas",
+}
+
+
+def public_sources(chunks: list[Chunk], limit: int = 3) -> list[dict]:
+    """The passages behind an answer as readable, de-duplicated sources."""
+    out: dict[str, dict] = {}
+    for c in chunks:
+        kind, _, key = c.id.partition(":")
+        title = c.title
+        if kind in ("guide", "kbuni"):
+            title = c.title.split(" › ")[0]
+        if kind == "guide":
+            title = _SOURCE_LABELS.get(key.split(".")[0], title)
+        out.setdefault(title, {"id": c.id, "title": title})
+    return list(out.values())[:limit]
 
 
 def custom_chunk(entry: dict) -> Chunk:

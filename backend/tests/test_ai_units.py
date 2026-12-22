@@ -2,7 +2,9 @@
 
 from __future__ import annotations
 
+import asyncio
 import json
+import re
 from datetime import date
 
 import httpx
@@ -10,7 +12,7 @@ import pytest
 import respx
 
 from app.ai import engine, llm
-from app.ai.kb import load_kb
+from app.ai.kb import load_kb, public_sources
 from app.ai.matching import estimate, next_steps, recommend_scholarships, recommend_universities
 from app.ai.nlu import classify_intent, detect_persona, detect_sentiment, extract_facts
 from app.ai.retrieval import best_lines, is_grounded, search
@@ -378,3 +380,31 @@ def test_prompt_carries_the_budget_verdict_and_no_get_back_promise():
     assert "Budget check" not in engine.build_system_prompt({}, conv, [], None)
     phone = {"channel": "phone", "language": "en-IN", "turns": []}
     assert "Budget check" not in engine.build_system_prompt({**lead, "user_id": "u1"}, phone, [], None)
+
+
+def test_prerendered_catalogue_is_up_to_date():
+    from scripts.export_catalog import OUT, snapshot
+
+    assert json.loads(OUT.read_text(encoding="utf-8")) == json.loads(snapshot()), "run python -m scripts.export_catalog"
+
+
+def test_sources_shown_to_students_are_readable():
+    chunks = [c for c in load_kb().chunks if c.id.startswith("guide:financial_calculator")]
+    assert [s["title"] for s in public_sources(chunks)] == ["First-year cost guide"]
+    titles = [s["title"] for s in public_sources(load_kb().chunks, limit=1000)]
+    assert not any(" › " in t or "voice agent" in t.lower() for t in titles)
+
+
+def test_answers_start_from_the_students_own_numbers(monkeypatch):
+    async def no_llm(*_, **__):
+        return None
+
+    monkeypatch.setattr(engine.llm, "complete", no_llm)
+    reply = asyncio.run(engine.guest_answer("I have 72% and ₹30 lakh. MSc Data Science in Ireland?"))["answer"]
+    assert reply.startswith("Your budget ") and "about ₹" in reply and "University" in reply
+
+
+def test_kb_has_no_rupee_totals_frozen_at_an_old_rate():
+    """Pound and euro totals are converted at answer time, so an answer can't contradict the calculator."""
+    faqs = [c.text for c in load_kb().chunks if "total cost for the first year" in c.title]
+    assert len(faqs) >= 3 and not any(re.search(r"≈ ₹|approximately ₹", t) for t in faqs)

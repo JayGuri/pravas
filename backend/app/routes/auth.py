@@ -129,6 +129,7 @@ async def options():
         "google": settings.google_configured,
         "password_reset": integrations.email_configured() or settings.is_dev,
         "demo": settings.DEMO_MODE,
+        "calls": settings.twilio_configured,
     }
 
 

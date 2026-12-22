@@ -207,6 +207,7 @@ def sitemap():
 
 # ── SPA ─────────────────────────────────────────────────────────────────
 DIST = Path(settings.FRONTEND_DIST)
+SHELL_ROUTES = {"login", "signup", "forgot-password", "reset-password", "app", "console"}
 
 
 @app.api_route("/{path:path}", methods=["GET", "HEAD"], include_in_schema=False)
@@ -223,4 +224,10 @@ def spa(path: str):
     if path and candidate.is_file() and DIST.resolve() in candidate.parents:
         cache = "public, max-age=31536000, immutable" if path.startswith("assets/") else "no-cache"
         return FileResponse(candidate, headers={"Cache-Control": cache})
-    return FileResponse(DIST / "index.html", headers={"Cache-Control": "no-cache"})
+    # Same routing as frontend/vercel.json: prerendered page, then the app shell, then a real 404.
+    page = candidate / "index.html"
+    if page.is_file() and (page == DIST.resolve() / "index.html" or DIST.resolve() in candidate.parents):
+        return FileResponse(page, headers={"Cache-Control": "no-cache"})
+    if path.split("/")[0] in SHELL_ROUTES:
+        return FileResponse(DIST / "shell.html", headers={"Cache-Control": "no-cache"})
+    return FileResponse(DIST / "404.html", 404, headers={"Cache-Control": "no-cache"})

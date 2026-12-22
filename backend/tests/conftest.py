@@ -31,7 +31,15 @@ from pymongo import AsyncMongoClient  # noqa: E402
 
 from app import db as database  # noqa: E402
 from app.config import settings  # noqa: E402
-from app.core import chat_limiter, hash_password, login_limiter, now, phone_limiter  # noqa: E402
+from app.core import (  # noqa: E402
+    chat_limiter,
+    guest_daily_limiter,
+    guest_limiter,
+    hash_password,
+    login_limiter,
+    now,
+    phone_limiter,
+)
 
 assert "test" in settings.MONGODB_URI, "refusing to run tests against a non-test database"
 
@@ -64,7 +72,7 @@ async def _database():
 async def clean(_database):
     for name in COLLECTIONS:
         await _database[name].delete_many({})
-    for limiter in (login_limiter, chat_limiter, phone_limiter):
+    for limiter in (login_limiter, chat_limiter, phone_limiter, guest_limiter, guest_daily_limiter):
         limiter.reset()
     from app.ai import retrieval
 

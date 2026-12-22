@@ -285,6 +285,8 @@ def client_key(request: Request) -> str:
 login_limiter = RateLimiter(limit=10, window_sec=300)
 chat_limiter = RateLimiter(limit=30, window_sec=60)
 phone_limiter = RateLimiter(limit=5, window_sec=600)
+guest_limiter = RateLimiter(limit=30, window_sec=600)  # visitors behind one Vercel edge share it
+guest_daily_limiter = RateLimiter(limit=300, window_sec=86400)  # all visitors together: protects the LLM quota
 
 
 # ── Logging ─────────────────────────────────────────────────────────────
