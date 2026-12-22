@@ -43,7 +43,7 @@ export function useAuth(): AuthState {
   return v;
 }
 
-const NO_OPTIONS: AuthOptions = { google: false, password_reset: false, demo: false };
+const NO_OPTIONS: AuthOptions = { google: false, password_reset: false, demo: false, calls: false };
 
 /** Which sign-in features this server has configured; while loading (or if it fails) nothing optional shows. */
 // eslint-disable-next-line react-refresh/only-export-components

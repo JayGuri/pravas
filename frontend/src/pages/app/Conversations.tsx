@@ -9,7 +9,7 @@ import NotFound from "@/pages/public/NotFound";
 import { ApiError } from "@/lib/api";
 
 const langLabel = (v: string) => LANGUAGES.find((l) => l.value === v)?.label ?? v;
-const statusLabel = { active: "In progress", completed: "Ended", dropped: "Dropped" } as const;
+const statusLabel = { active: "In progress", completed: "Ended" } as const;
 
 function Detail({ id }: { id: string }) {
   const q = useQuery({ queryKey: ["my-conversation", id], queryFn: () => api.me.conversation(id) });
@@ -20,7 +20,7 @@ function Detail({ id }: { id: string }) {
     <div className="space-y-6">
       <Link to="/app/conversations" className="inline-flex items-center gap-1.5 text-sm text-muted hover:text-ink"><ArrowLeft className="size-4" aria-hidden /> All conversations</Link>
       <PageHeader
-        title={c.brief?.headline ?? `Conversation on ${dateTime(c.started_at)}`}
+        title={`Conversation on ${dateTime(c.started_at)}`}
         description={<span className="flex flex-wrap items-center gap-2"><ChannelBadge channel={c.channel} /><Badge tone="outline">{langLabel(c.language)}</Badge><Badge tone={c.status === "active" ? "brass" : "neutral"}>{statusLabel[c.status]}</Badge><span className="text-[13px]">{dateTime(c.started_at)}</span></span>}
         actions={c.status === "active" && c.channel === "web" ? <ButtonLink to="/app/chat">Continue</ButtonLink> : undefined}
       />
@@ -31,7 +31,7 @@ function Detail({ id }: { id: string }) {
         </Panel>
         <Panel as="aside" className="h-fit">
           <PanelHeader title="Summary" />
-          <div className="px-5 py-5">{c.brief ? <BriefView brief={c.brief} /> : <p className="text-sm text-muted">{c.status === "active" ? "A summary is written when the conversation ends." : "No summary was saved for this conversation."}</p>}</div>
+          <div className="px-5 py-5">{c.brief ? <BriefView brief={c.brief} audience="student" /> : <p className="text-sm text-muted">{c.status === "active" ? "A summary is written when the conversation ends." : "No summary was saved for this conversation."}</p>}</div>
         </Panel>
       </div>
     </div>

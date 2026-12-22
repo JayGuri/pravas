@@ -14,12 +14,9 @@ test("signup, fill profile, chat with Priya, see the plan on the dashboard", asy
   await page.getByRole("button", { name: "Save changes" }).click();
   await expect(page.getByText("Profile saved")).toBeVisible();
 
-  // Chat: start, ask, get a reply.
+  // Chat: the box is ready at once, and the first message opens the conversation.
   await page.getByRole("navigation").getByRole("link", { name: "Talk to Priya" }).click();
-  const start = page.getByRole("button", { name: "Start conversation" });
   const input = page.getByLabel("Message Priya");
-  await expect(start.or(input)).toBeVisible();
-  if (await start.isVisible()) await start.click();
   await expect(input).toBeVisible();
   await input.fill("My IELTS score is 7 and I want to start in September 2027. What would Leeds cost?");
   await input.press("Enter");

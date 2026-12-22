@@ -10,6 +10,7 @@ import { Badge, Button, ButtonLink, Dialog, ErrorState, Panel, PanelHeader, Sele
 import { BriefView, TurnBubble } from "@/components/domain";
 import { useToast } from "@/components/Toast";
 import { cn } from "@/lib/cn";
+import { takeQuestion } from "@/lib/firstQuestion";
 
 const SUGGESTIONS = [
   "What would an MSc in the UK cost me in total?",
@@ -52,9 +53,9 @@ export default function Chat() {
   const toast = useToast();
   const [conv, setConv] = useState<Conversation | null>(null);
   const [language, setLanguage] = useState<Language>("en-IN");
-  const [text, setText] = useState("");
+  const [text, setText] = useState(takeQuestion); // a question asked on the landing page before signing up
   const [sending, setSending] = useState(false);
-  const [starting, setStarting] = useState(false);
+  const [pending, setPending] = useState<Turn | null>(null);
   const [ending, setEnding] = useState(false);
   const [profile, setProfile] = useState<Profile | null>(null);
   const [fresh, setFresh] = useState<Set<string>>(new Set());
@@ -62,7 +63,7 @@ export default function Chat() {
   const [voiceOn, setVoiceOn] = useState(false);
   const [ended, setEnded] = useState<Conversation | null>(null);
   const stopRef = useRef<(() => void) | null>(null);
-  const endRef = useRef<HTMLDivElement>(null);
+  const listRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLTextAreaElement>(null);
 
   // Resume the latest active web conversation if there is one.
@@ -88,39 +89,30 @@ export default function Chat() {
   const shownProfile = profile ?? me.data?.profile ?? null;
 
   useEffect(() => {
-    endRef.current?.scrollIntoView({ behavior: "smooth", block: "end" });
-  }, [conv?.turns.length, sending]);
+    const list = listRef.current; // only the message list moves, never the page
+    if (conv || pending) list?.scrollTo({ top: list.scrollHeight, behavior: "smooth" });
+  }, [conv, pending]);
   useEffect(() => () => {
     stopRef.current?.();
     stopSpeaking();
   }, []);
 
-  const start = async () => {
-    setStarting(true);
-    try {
-      const c = await api.chat.start(language);
-      setConv(c);
-      setEnded(null);
-      const greet = c.turns.at(-1);
-      if (voiceOn && greet) speak(greet.text, language);
-      setTimeout(() => inputRef.current?.focus(), 50);
-    } catch (e) {
-      toast(errorMessage(e), "error");
-    } finally {
-      setStarting(false);
-    }
-  };
-
   const send = async (raw: string) => {
     const msg = raw.trim();
-    if (!msg || !conv || sending) return;
+    if (!msg || sending) return;
     const optimistic: Turn = { role: "user", text: msg, at: new Date().toISOString() };
-    setConv({ ...conv, turns: [...conv.turns, optimistic] });
+    setPending(optimistic);
     setText("");
     setSending(true);
     try {
-      const r = await api.chat.send(conv.id, msg);
-      setConv((c) => (c ? { ...c, turns: [...c.turns.slice(0, -1), r.user_turn, r.turn] } : c));
+      // The first message opens the conversation, so there is nothing to click before typing.
+      let current = conv;
+      if (!current) {
+        current = await api.chat.start(language);
+        setConv(current);
+      }
+      const r = await api.chat.send(current.id, msg);
+      setConv((c) => (c ? { ...c, turns: [...c.turns, r.user_turn, r.turn] } : c));
       setProfile(r.profile);
       setFresh(new Set(r.updated_fields));
       if (r.updated_fields.length) {
@@ -129,12 +121,11 @@ export default function Chat() {
       }
       if (voiceOn) speak(r.turn.text, language);
     } catch (e) {
-      // Roll back the optimistic turn and give the text back so nothing is lost.
-      setConv((c) => (c ? { ...c, turns: c.turns.slice(0, -1) } : c));
-      setText(msg);
+      setText(msg); // give the text back so nothing is lost
       const message = e instanceof ApiError && e.status === 429 ? "You're sending messages quickly. Wait a few seconds and try again." : errorMessage(e);
       toast(message, "error");
     } finally {
+      setPending(null);
       setSending(false);
       inputRef.current?.focus();
     }
@@ -186,6 +177,8 @@ export default function Chat() {
     }
   };
 
+  const turns = [...(conv?.turns ?? []), ...(pending ? [pending] : [])];
+
   if (resume.isPending) {
     return <div className="space-y-4"><Skeleton className="h-10 w-1/3" /><Skeleton className="h-[60vh]" /></div>;
   }
@@ -193,13 +186,18 @@ export default function Chat() {
 
   return (
     <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_20rem]">
-      <section aria-labelledby="chat-title" className="flex min-h-[calc(100dvh-8rem)] flex-col rounded-[var(--radius-panel)] border border-line bg-card lg:min-h-[calc(100dvh-5rem)]">
+      <section aria-labelledby="chat-title" className="flex h-[calc(100dvh-6.5rem)] min-h-96 flex-col overflow-hidden rounded-[var(--radius-panel)] border border-line bg-card lg:h-[calc(100dvh-4.5rem)]">
         <header className="flex items-center gap-3 border-b border-line px-4 py-3.5 sm:px-5">
           <span className="grid size-9 place-items-center rounded-full bg-ink font-display text-lg font-semibold text-brass-light" aria-hidden>P</span>
           <div className="min-w-0 flex-1">
             <h1 id="chat-title" className="font-sans text-[15px] font-semibold tracking-normal">Priya</h1>
-            <p className="truncate text-[12.5px] text-muted">AI counsellor, answering from the knowledge base</p>
+            <p className="truncate text-[12.5px] text-muted">AI counsellor. Every answer shows its sources.</p>
           </div>
+          {!conv && (
+            <Select aria-label="Language" className="h-9 w-28" value={language} onChange={(e) => setLanguage(e.target.value as Language)}>
+              {LANGUAGES.map((l) => <option key={l.value} value={l.value}>{l.label}</option>)}
+            </Select>
+          )}
           {canSpeak() && (
             <Button variant="ghost" size="sm" onClick={() => { if (voiceOn) stopSpeaking(); setVoiceOn(!voiceOn); }} aria-pressed={voiceOn} title={voiceOn ? "Stop reading replies aloud" : "Read replies aloud"}>
               {voiceOn ? <Volume2 className="size-4" aria-hidden /> : <VolumeX className="size-4" aria-hidden />}
@@ -208,54 +206,40 @@ export default function Chat() {
           )}
           {conv && (
             <Button variant="secondary" size="sm" onClick={end} loading={ending} disabled={sending} aria-label="End conversation">
-              End<span className="hidden sm:inline">&nbsp;conversation</span>
+              <span>End<span className="hidden sm:inline"> conversation</span></span>
             </Button>
           )}
         </header>
 
-        {!conv ? (
-          <div className="flex flex-1 flex-col items-center justify-center px-6 py-14 text-center">
-            <p className="font-display text-[2rem] leading-tight">Ask Priya anything about studying abroad</p>
-            <p className="mt-2 max-w-md text-muted">Courses, fees, visas, IELTS, loans and scholarships. She'll note what you tell her so your plan fills in.</p>
-            <div className="mt-6 flex flex-wrap items-end justify-center gap-3">
-              <label className="flex flex-col items-start gap-1.5 text-left text-[13px] font-medium">
-                Language
-                <Select className="w-40" value={language} onChange={(e) => setLanguage(e.target.value as Language)}>
-                  {LANGUAGES.map((l) => <option key={l.value} value={l.value}>{l.label}</option>)}
-                </Select>
-              </label>
-              <Button size="lg" onClick={start} loading={starting}>Start conversation</Button>
-            </div>
-          </div>
-        ) : (
-          <>
-            <div className="flex-1 overflow-y-auto px-4 py-5 sm:px-6" aria-live="polite" aria-busy={sending}>
-              <ol className="space-y-4">
-                {conv.turns.map((t, i) => (
-                  <li key={`${t.at}-${i}`}><TurnBubble turn={t} /></li>
+        <div ref={listRef} className="min-h-0 flex-1 overflow-y-auto px-4 py-5 sm:px-6" aria-live="polite" aria-busy={sending}>
+          {turns.length <= 1 && (
+            <div className="mx-auto max-w-xl pb-6 sm:pt-8 sm:pb-8">
+              <p className="font-display text-[2.1rem] leading-[1.05] font-bold">What would you like to know?</p>
+              <p className="mt-2 text-muted">Ask about courses, fees, visas, IELTS, loans or scholarships. Anything you mention about yourself goes into your plan.</p>
+              <ul className="mt-6 grid gap-2 sm:grid-cols-2">
+                {SUGGESTIONS.map((x) => (
+                  <li key={x}>
+                    <button type="button" onClick={() => void send(x)} className="h-full w-full rounded-xl bg-stock px-4 py-3 text-left text-[14.5px] leading-snug transition-colors hover:bg-amber-soft">
+                      {x}
+                    </button>
+                  </li>
                 ))}
-              </ol>
-              {sending && (
-                <div className="mt-4 inline-flex items-center gap-1.5 rounded-2xl rounded-bl-md border border-line bg-card px-4 py-3" role="status" aria-label="Priya is replying">
-                  {[0, 1, 2].map((i) => (
-                    <span key={i} className="size-1.5 animate-pulse rounded-full bg-muted" style={{ animationDelay: `${i * 160}ms` }} />
-                  ))}
-                </div>
-              )}
-              {conv.turns.length <= 1 && !sending && (
-                <div className="mt-6">
-                  <p className="mb-2 text-[13px] text-muted">Try asking:</p>
-                  <div className="flex flex-wrap gap-2">
-                    {SUGGESTIONS.map((s) => (
-                      <button key={s} type="button" onClick={() => void send(s)} className="rounded-full border border-line-strong bg-paper px-3 py-1.5 text-left text-[13.5px] transition-colors hover:border-ink/40">
-                        {s}
-                      </button>
-                    ))}
-                  </div>
-                </div>
-              )}
-              <div ref={endRef} />
+              </ul>
             </div>
+          )}
+          <ol className="space-y-4">
+            {turns.map((t, i) => (
+              <li key={`${t.at}-${i}`}><TurnBubble turn={t} /></li>
+            ))}
+          </ol>
+          {sending && (
+            <div className="mt-4 inline-flex items-center gap-1.5 rounded-2xl rounded-bl-md border border-line bg-card px-4 py-3" role="status" aria-label="Priya is replying">
+              {[0, 1, 2].map((i) => (
+                <span key={i} className="size-1.5 animate-pulse rounded-full bg-muted" style={{ animationDelay: `${i * 160}ms` }} />
+              ))}
+            </div>
+          )}
+        </div>
 
             <form onSubmit={onSubmit} className="border-t border-line p-3 sm:p-4">
               <div className="flex items-end gap-2 rounded-[12px] border border-line-strong bg-paper p-2 focus-within:border-ink">
@@ -281,12 +265,10 @@ export default function Chat() {
                   <SendHorizontal className="size-4" />
                 </Button>
               </div>
-              <p className="mt-2 px-1 text-[12px] text-faint">
+              <p className="mt-2 px-1 text-[12px] text-faint max-sm:hidden">
                 Enter to send, Shift+Enter for a new line.{!canListen() && " Voice input isn't supported in this browser."}
               </p>
             </form>
-          </>
-        )}
       </section>
 
       <div className="space-y-4">
@@ -305,7 +287,7 @@ export default function Chat() {
         footer={
           <>
             <ButtonLink to="/app" variant="secondary">See my plan</ButtonLink>
-            <Button onClick={() => { setEnded(null); void start(); }}>Start a new one</Button>
+            <Button onClick={() => { setEnded(null); inputRef.current?.focus(); }}>Ask something else</Button>
           </>
         }
       >
@@ -315,7 +297,7 @@ export default function Chat() {
         </div>
         {ended?.brief ? (
           <div className="mt-4 max-h-[50vh] overflow-y-auto rounded-md border border-line bg-paper p-4">
-            <BriefView brief={ended.brief} />
+            <BriefView brief={ended.brief} audience="student" />
           </div>
         ) : (
           <div className="mt-4"><Spinner label="Preparing summary" /></div>

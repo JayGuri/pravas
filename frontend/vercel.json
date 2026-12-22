@@ -8,7 +8,8 @@
     { "source": "/api/:path*", "destination": "https://pravas-api-8leg.onrender.com/api/:path*" },
     { "source": "/robots.txt", "destination": "https://pravas-api-8leg.onrender.com/robots.txt" },
     { "source": "/sitemap.xml", "destination": "https://pravas-api-8leg.onrender.com/sitemap.xml" },
-    { "source": "/(.*)", "destination": "/index.html" }
+    { "source": "/(login|signup|forgot-password|reset-password|app|console)", "destination": "/shell.html" },
+    { "source": "/(app|console)/:path*", "destination": "/shell.html" }
   ],
   "headers": [
     {

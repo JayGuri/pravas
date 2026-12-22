@@ -5,7 +5,7 @@ import { api, ApiError } from "@/lib/api";
 import type { Country, Profile as ProfileT, ProfileResponse } from "@/lib/types";
 import { COUNTRIES } from "@/lib/countries";
 import { normalizePhone, validateProfile, type Errors } from "@/lib/validation";
-import { useAuth } from "@/lib/auth";
+import { useAuth, useAuthOptions } from "@/lib/auth";
 import { Badge, Button, ErrorState, Field, FormError, Input, PageHeader, Panel, PanelHeader, Select, Skeleton } from "@/components/ui";
 import { ProvenanceBadge } from "@/components/domain";
 import { useToast } from "@/components/Toast";
@@ -228,6 +228,7 @@ function ProfileForm({ data }: { data: ProfileResponse }) {
 }
 
 export default function Profile() {
+  const { calls } = useAuthOptions();
   const q = useQuery({ queryKey: ["my-profile"], queryFn: api.me.profile });
   return (
     <div className="mx-auto max-w-3xl">
@@ -238,10 +239,12 @@ export default function Profile() {
       />
       <div className="space-y-6">
         {q.isPending ? <Skeleton className="h-96" /> : q.error ? <Panel><ErrorState error={q.error} onRetry={() => q.refetch()} /></Panel> : <ProfileForm key={q.dataUpdatedAt} data={q.data} />}
-        <Panel>
-          <PanelHeader title="Phone verification" description="Counsellors call verified numbers first." />
-          <PhoneVerify />
-        </Panel>
+        {calls && (
+          <Panel>
+            <PanelHeader title="Phone verification" description="Counsellors call verified numbers first." />
+            <PhoneVerify />
+          </Panel>
+        )}
         <AccountSecurity allowDelete />
       </div>
     </div>

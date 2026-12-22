@@ -1,8 +1,9 @@
 import { BookMarked, CircleHelp, Phone, Globe2 } from "lucide-react";
-import type { Brief, Classification, Confidence, FieldMeta, Score, Turn, UniversityMatch } from "@/lib/types";
+import type { Brief, Classification, Confidence, FieldMeta, Score, SourceRef, Turn, UniversityMatch } from "@/lib/types";
+import { Link } from "react-router-dom";
 import { Badge } from "./ui";
 import { cn } from "@/lib/cn";
-import { STATUS_LABELS, time } from "@/lib/format";
+import { PERSONA_LABELS, STATUS_LABELS, time } from "@/lib/format";
 
 /* ---------- Lead classification & status ---------- */
 
@@ -132,6 +133,28 @@ export function ProvenanceBadge({ meta }: { meta?: FieldMeta }) {
 
 /* ---------- Conversation ---------- */
 
+/** Where a source can be read in full, when the site has a page for it. */
+function sourceHref(id: string): string | null {
+  const [kind, key] = id.split(":");
+  if (kind === "uni" || kind === "course") return `/universities/${key}`;
+  if (kind === "scholarship") return "/scholarships";
+  if (kind === "cost") return "/costs";
+  return null;
+}
+
+export function SourceChips({ sources }: { sources: SourceRef[] }) {
+  const chip = "inline-flex items-center gap-1.5 rounded-full border border-line-strong bg-card px-2.5 py-1 text-[12px] leading-snug text-muted";
+  return (
+    <ul className="flex flex-wrap gap-1.5" aria-label="Sources">
+      {sources.map((s) => {
+        const href = sourceHref(s.id);
+        const body = <><BookMarked className="size-3 shrink-0 text-brass" aria-hidden />{s.title}</>;
+        return <li key={s.id}>{href ? <Link to={href} className={cn(chip, "transition-colors hover:border-ink hover:text-ink")}>{body}</Link> : <span className={chip}>{body}</span>}</li>;
+      })}
+    </ul>
+  );
+}
+
 export function TurnBubble({ turn, assistantName = "Priya" }: { turn: Turn; assistantName?: string }) {
   const mine = turn.role === "user";
   return (
@@ -152,11 +175,7 @@ export function TurnBubble({ turn, assistantName = "Priya" }: { turn: Turn; assi
               <CircleHelp className="size-3" aria-hidden /> Passed to a counsellor
             </Badge>
           ) : (
-            turn.sources?.map((s) => (
-              <Badge key={s.id} tone="neutral" title="Knowledge base source" className="max-w-full whitespace-normal text-left">
-                <BookMarked className="size-3 shrink-0" aria-hidden /> {s.title}
-              </Badge>
-            ))
+            <SourceChips sources={turn.sources ?? []} />
           )}
         </div>
       ) : null}
@@ -180,7 +199,9 @@ export function Transcript({ turns, assistantName }: { turns: Turn[]; assistantN
 
 /* ---------- Brief ---------- */
 
-export function BriefView({ brief }: { brief: Brief }) {
+/** Students get the summary, facts and shortlist; the sales-side assessment stays with counsellors. */
+export function BriefView({ brief, audience = "counsellor" }: { brief: Brief; audience?: "student" | "counsellor" }) {
+  const student = audience === "student";
   const section = (title: string, items: string[]) =>
     items.length ? (
       <div>
@@ -196,13 +217,13 @@ export function BriefView({ brief }: { brief: Brief }) {
   return (
     <div className="space-y-5">
       <div>
-        <p className="font-display text-xl leading-snug font-semibold">{brief.headline}</p>
+        {!student && <p className="font-display text-xl leading-snug font-semibold">{brief.headline}</p>}
         <p className="mt-1.5 text-sm text-muted">{brief.summary}</p>
-        <div className="mt-3 flex flex-wrap gap-1.5">
-          {brief.persona && <Badge tone="ink">{brief.persona}</Badge>}
+        {!student && <div className="mt-3 flex flex-wrap gap-1.5">
+          {brief.persona && <Badge tone="ink">{PERSONA_LABELS[brief.persona] ?? brief.persona}</Badge>}
           {brief.sentiment && <Badge tone="outline">Mood: {brief.sentiment}</Badge>}
           <Badge tone="outline" title="How this brief was produced">{brief.generated_by === "llm" ? "AI-written" : "Rule-based"}</Badge>
-        </div>
+        </div>}
       </div>
       {brief.key_facts.length > 0 && (
         <dl className="grid grid-cols-1 gap-x-6 gap-y-2 sm:grid-cols-2">
@@ -215,8 +236,8 @@ export function BriefView({ brief }: { brief: Brief }) {
         </dl>
       )}
       <div className="grid gap-5 sm:grid-cols-2">
-        {section("Recommended next actions", brief.recommended_actions)}
-        {section("Objections raised", brief.objections)}
+        {section("Recommended next actions", brief.recommended_actions ?? [])}
+        {section("Objections raised", brief.objections ?? [])}
         {section("Suggested shortlist", brief.shortlist)}
         {section("Still to find out", brief.open_questions)}
       </div>

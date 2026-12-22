@@ -56,6 +56,17 @@ function useLiveFeed() {
       };
     };
     void connect();
+    // Chats that were already going when the page opened. The database has no "still typing" signal, so a
+    // conversation counts as live if its last message is under half an hour old.
+    void api.console.conversations({ status: "active", limit: 6 })
+      .then(({ items }) => Promise.all(items.map((c) => api.console.conversation(c.id).then((full) => ({ ...full, name: c.lead_name })))))
+      .then((open) => {
+        if (stopped) return;
+        const recent = open.map((c) => ({ id: c.id, lead_id: c.lead_id, name: c.name, channel: c.channel, turns: c.turns.slice(-20), ended: false, updated: Date.parse(c.turns.at(-1)?.at ?? c.started_at) }))
+          .filter((c) => Date.now() - c.updated < 30 * 60_000);
+        setConvs((prev) => ({ ...Object.fromEntries(recent.map((c) => [c.id, c])), ...prev }));
+      })
+      .catch(() => undefined); // the feed itself still works
     return () => { stopped = true; clearTimeout(timer); ws?.close(); };
   }, []);
   return { status, convs: Object.values(convs).sort((a, b) => Number(a.ended) - Number(b.ended) || b.updated - a.updated) };
@@ -68,7 +79,7 @@ export default function Live() {
     <div>
       <PageHeader
         title="Live"
-        description="Conversations as they happen, by phone and on the web. New messages appear without refreshing."
+        description="Conversations as they happen. New messages appear without refreshing."
         actions={
           <span role="status" className="inline-flex items-center gap-2 text-sm">
             <span className={`size-2 rounded-full ${status === "open" ? "bg-moss" : status === "connecting" ? "animate-pulse bg-brass" : "bg-brick"}`} aria-hidden />
@@ -79,7 +90,7 @@ export default function Live() {
       {convs.length === 0 ? (
         <Panel>
           <EmptyState icon={<Radio className="size-5" />} title="Nothing live right now">
-            {status === "open" ? "When a student starts a chat or calls in, it shows up here. Conversations that started before you opened this page aren't shown." : "Waiting for the connection to the server."}
+            {status === "open" ? "When a student starts a chat, it shows up here as it happens." : "Waiting for the connection to the server."}
           </EmptyState>
         </Panel>
       ) : (

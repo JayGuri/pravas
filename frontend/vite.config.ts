@@ -4,7 +4,7 @@ import react from "@vitejs/plugin-react";
 import tailwindcss from "@tailwindcss/vite";
 import { fileURLToPath, URL } from "node:url";
 
-const backend = "http://127.0.0.1:8000";
+const backend = process.env.API_URL ?? "http://127.0.0.1:8000";
 
 /** Absolute URLs in index.html (social cards need them); empty VITE_SITE_URL keeps them relative. */
 function siteUrl(url: string): Plugin {

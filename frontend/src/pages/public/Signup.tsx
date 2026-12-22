@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from "react";
-import { Link, Navigate, useNavigate } from "react-router-dom";
+import { Link, Navigate } from "react-router-dom";
 import { Check } from "lucide-react";
 import { api, ApiError } from "@/lib/api";
 import { homeFor, useAuth, useAuthOptions } from "@/lib/auth";
@@ -16,14 +16,14 @@ const PERKS = [
 
 export default function Signup() {
   const { user, setUser } = useAuth();
-  const navigate = useNavigate();
   const options = useAuthOptions();
   const [form, setForm] = useState({ name: "", email: "", password: "", phone: "" });
   const [errors, setErrors] = useState<Errors>({});
   const [formError, setFormError] = useState<unknown>(null);
   const [busy, setBusy] = useState(false);
 
-  if (user) return <Navigate to={homeFor(user)} replace />;
+  // Straight into the conversation: this also catches the render right after signing up.
+  if (user) return <Navigate to={user.role === "student" ? "/app/chat" : homeFor(user)} replace />;
 
   const submit = async (e: FormEvent) => {
     e.preventDefault();
@@ -36,7 +36,6 @@ export default function Signup() {
       const phone = form.phone.trim() ? normalizePhone(form.phone) ?? undefined : undefined;
       const u = await api.auth.signup({ name: form.name.trim(), email: form.email.trim(), password: form.password, phone });
       setUser(u);
-      navigate("/app/chat", { replace: true });
     } catch (err) {
       if (err instanceof ApiError && err.code === "email_taken") setErrors({ email: "An account with this email already exists. Sign in instead." });
       else {
@@ -65,7 +64,7 @@ export default function Signup() {
               </li>
             ))}
           </ul>
-          <p className="mt-6 text-sm text-paper/55">Free. We only use your number to link calls with Priya to your profile.</p>
+          <p className="mt-6 text-sm text-paper/55">Free, and you can delete your account and everything in it at any time.</p>
         </>
       }
     >
@@ -91,9 +90,11 @@ export default function Signup() {
         <Field label="Password" error={errors.password} hint="At least 8 characters.">
           {(p) => <Input {...p} type="password" autoComplete="new-password" value={form.password} onChange={set("password")} />}
         </Field>
-        <Field label="Mobile number" optional error={errors.phone} hint="Lets you link phone calls with Priya to this account after you verify it.">
-          {(p) => <Input {...p} type="tel" inputMode="tel" autoComplete="tel" placeholder="98765 43210" value={form.phone} onChange={set("phone")} />}
-        </Field>
+        {options.calls && (
+          <Field label="Mobile number" optional error={errors.phone} hint="Lets you link phone calls with Priya to this account after you verify it.">
+            {(p) => <Input {...p} type="tel" inputMode="tel" autoComplete="tel" placeholder="98765 43210" value={form.phone} onChange={set("phone")} />}
+          </Field>
+        )}
         <Button type="submit" size="lg" className="w-full" loading={busy}>Create account</Button>
         <p className="text-center text-[12.5px] text-faint">
           By creating an account you agree to the <Link to="/terms" className="link">terms</Link> and the <Link to="/privacy" className="link">privacy policy</Link>.

@@ -1,99 +1,57 @@
-import { motion, useReducedMotion } from "framer-motion";
 import { Link } from "react-router-dom";
-import { BookMarked, CalendarCheck2, CircleHelp, Landmark, MessagesSquare, PhoneCall, Calculator, GraduationCap } from "lucide-react";
-import { ButtonLink } from "@/components/ui";
+import { useQuery } from "@tanstack/react-query";
+import { ArrowRight, CircleHelp } from "lucide-react";
+import { api } from "@/lib/api";
+import { money } from "@/lib/format";
 import { useAuth, homeFor } from "@/lib/auth";
+import type { Country } from "@/lib/types";
+import { AskPriya } from "@/components/AskPriya";
+import { Toran } from "@/components/Toran";
+import { ButtonLink } from "@/components/ui";
 
-/** Illustrative exchange shown in the hero. Labelled as an example; not a real student. */
-const EXAMPLE = [
-  { who: "student", text: "I finished BTech at a Pune college with 72%. Is an MSc in Data Science in the UK realistic on about 35 lakh?" },
-  { who: "priya", text: "Yes. With 72% you meet the entry bar at Leeds, Sheffield and Birmingham, where the course runs about £29,000–£33,000 a year. Outside London, plan for £1,171 a month in living costs for the visa. Have you taken IELTS yet?", sources: ["Leeds · MSc Data Science", "UK visa funds rule"] },
-  { who: "student", text: "Not yet, I'm aiming for September next year." },
+const PLACES: { value: Country; name: string; currency: string; cities: string; line: string; style: string }[] = [
+  { value: "UK", name: "United Kingdom", currency: "GBP", cities: "London, Leeds, Manchester, Glasgow", line: "One-year master's degrees and the widest choice of courses.", style: "bg-ink text-paper" },
+  { value: "Ireland", name: "Ireland", currency: "EUR", cities: "Dublin, Cork, Galway, Limerick", line: "Smaller cities, strong tech and pharma, English everywhere.", style: "bg-moss text-white" },
+  { value: "UAE", name: "Dubai", currency: "AED", cities: "Dubai", line: "British and Australian degrees, three hours from Mumbai.", style: "bg-brass text-white" },
 ];
 
-const FIELDS = [
-  { label: "Background", value: "BTech, Pune", at: 0 },
-  { label: "Academic score", value: "72%", at: 0 },
-  { label: "Course", value: "MSc Data Science", at: 0 },
-  { label: "Budget", value: "₹35 lakh", at: 0 },
-  { label: "Destination", value: "United Kingdom", at: 1 },
-  { label: "English test", value: "Not taken yet", at: 2 },
-  { label: "Intake", value: "September", at: 2 },
-];
-
-function HeroArtifact() {
-  const reduce = useReducedMotion();
-  const turnDelay = (i: number) => (reduce ? 0 : 0.5 + i * 1.1);
-  const appear = (delay: number) =>
-    reduce ? {} : { initial: { opacity: 0, y: 8 }, animate: { opacity: 1, y: 0 }, transition: { delay, duration: 0.45, ease: [0.2, 0.7, 0.2, 1] as const } };
-
+function Places() {
+  const { data } = useQuery({ queryKey: ["universities"], queryFn: () => api.catalog.universities() });
   return (
-    <figure className="relative" aria-label="Example: a conversation with Priya and the profile it builds">
-      <div className="grid gap-3 md:grid-cols-[1.25fr_1fr]">
-        {/* Conversation */}
-        <div className="rounded-[14px] border border-white/10 bg-white/[0.04] p-4 sm:p-5">
-          <div className="mb-4 flex items-center justify-between text-[12px] text-paper/55">
-            <span className="flex items-center gap-2">
-              <span className="grid size-6 place-items-center rounded-full bg-brass font-display text-[13px] font-semibold text-white">P</span>
-              Priya, AI counsellor
-            </span>
-            <span>Example conversation</span>
-          </div>
-          <ol className="space-y-3">
-            {EXAMPLE.map((t, i) => (
-              <motion.li key={i} {...appear(turnDelay(i))} className={t.who === "student" ? "flex justify-end" : "flex flex-col items-start gap-1.5"}>
-                <p className={t.who === "student" ? "max-w-[85%] rounded-2xl rounded-br-md bg-paper px-3.5 py-2 text-[14px] leading-relaxed text-ink" : "max-w-[92%] rounded-2xl rounded-bl-md border border-white/12 bg-ink-2 px-3.5 py-2 text-[14px] leading-relaxed text-paper/90"}>
-                  {t.text}
-                </p>
-                {t.sources && (
-                  <span className="flex flex-wrap gap-1.5">
-                    {t.sources.map((s) => (
-                      <span key={s} className="inline-flex items-center gap-1 rounded-full border border-brass-light/25 px-2 py-0.5 text-[11.5px] text-brass-light">
-                        <BookMarked className="size-3" aria-hidden />
-                        {s}
-                      </span>
-                    ))}
-                  </span>
+    <ul className="mt-10 grid gap-4 md:grid-cols-3">
+      {PLACES.map((p) => {
+        const unis = (data ?? []).filter((u) => u.country === p.value);
+        const fees = unis.flatMap((u) => u.fee_from ?? []);
+        return (
+          <li key={p.value}>
+            <Link to={`/universities?country=${p.value}`} className={`group flex h-full min-h-72 flex-col rounded-[20px] p-6 transition-transform duration-200 hover:-translate-y-1 ${p.style}`}>
+              <span className="font-display text-[2rem] leading-none font-bold">{p.name}</span>
+              <span className="mt-3 text-[15px]">{p.line}</span>
+              <span className="mt-auto pt-8 text-[14px]">
+                {unis.length > 0 && (
+                  <>
+                    <span className="num block font-display text-[1.7rem] leading-tight font-bold">From {money(Math.min(...fees), p.currency)}</span>
+                    <span className="block">yearly tuition, across {unis.length} universities</span>
+                  </>
                 )}
-              </motion.li>
-            ))}
-          </ol>
-        </div>
-
-        {/* The dossier it fills in */}
-        <div className="rounded-[14px] bg-paper p-4 text-ink shadow-[0_30px_60px_-30px_rgb(0_0_0/0.6)] sm:p-5">
-          <div className="border-b border-line pb-2.5">
-            <p className="font-display text-lg font-semibold leading-tight">Student profile</p>
-            <p className="text-[12px] text-muted">Built from the conversation</p>
-          </div>
-          <dl className="mt-2 divide-y divide-line/70 text-[13.5px]">
-            {FIELDS.map((f) => (
-              <motion.div key={f.label} {...appear(turnDelay(f.at) + 0.35)} className="flex justify-between gap-3 py-1.5">
-                <dt className="text-muted">{f.label}</dt>
-                <dd className="text-right font-medium">{f.value}</dd>
-              </motion.div>
-            ))}
-          </dl>
-          <motion.div {...appear(turnDelay(2) + 0.8)} className="mt-3 flex items-center justify-between rounded-lg bg-stock px-3 py-2">
-            <span className="text-[13px] text-muted">Next step</span>
-            <span className="text-[13px] font-medium">Book IELTS by March</span>
-          </motion.div>
-        </div>
-      </div>
-    </figure>
+              </span>
+              <span className="mt-4 inline-flex items-center gap-2 border-t border-current/25 pt-4 text-[14px] font-medium">
+                {p.cities}
+                <ArrowRight className="ml-auto size-4 transition-transform group-hover:translate-x-1" aria-hidden />
+              </span>
+            </Link>
+          </li>
+        );
+      })}
+    </ul>
   );
 }
 
-const STEPS = [
-  { icon: MessagesSquare, title: "Talk it through", body: "Call Priya, or chat here in English, Hindi or Marathi. Ask about courses, fees, visas, IELTS, loans or scholarships. No forms." },
-  { icon: GraduationCap, title: "Get a plan built from your profile", body: "Universities sorted into reach, match and safe for your marks and budget, with first-year costs in rupees and scholarships you qualify for." },
-  { icon: CalendarCheck2, title: "Decide with a counsellor", body: "Book a session. Your counsellor already has the brief, so you start from your questions instead of your marksheet." },
-];
-
-const TOOLS = [
-  { to: "/universities", icon: Landmark, title: "Universities and courses", body: "Fees, entry scores and IELTS minimums for each course." },
-  { to: "/scholarships", icon: GraduationCap, title: "Scholarships", body: "Government and university awards open to Indian students." },
-  { to: "/costs", icon: Calculator, title: "Cost calculator", body: "Tuition, living and visa costs for the first year, converted at today's rate." },
+const PLAN = [
+  { title: "Universities sorted by your chances", body: "Reach, match and safe, worked out from your marks and budget." },
+  { title: "The first year in rupees", body: "Tuition, living, visa and health costs at the current exchange rate." },
+  { title: "Scholarships you can apply for", body: "Matched to your level, country and marks, with deadlines." },
+  { title: "A counsellor who has read it all", body: "Book a free 30-minute session and skip the retelling." },
 ];
 
 export default function Landing() {
@@ -102,91 +60,79 @@ export default function Landing() {
 
   return (
     <>
-      <section className="relative overflow-hidden bg-ink text-paper">
-        <div aria-hidden className="pointer-events-none absolute inset-0 bg-[radial-gradient(60%_50%_at_85%_10%,rgb(168_123_47/0.18),transparent_70%)]" />
-        <div className="relative mx-auto grid max-w-6xl items-center gap-12 px-5 pt-14 pb-20 lg:grid-cols-[1fr_1.15fr] lg:pt-20 lg:pb-28">
+      <section className="relative overflow-hidden bg-marigold">
+        <Toran className="absolute inset-x-0 top-0 origin-top motion-safe:animate-sway" />
+        <div className="relative mx-auto grid max-w-6xl gap-10 px-5 pt-36 pb-16 lg:grid-cols-[1.05fr_1fr] lg:gap-14 lg:pt-44 lg:pb-24">
           <div>
-            <h1 className="text-[2.75rem] leading-[1.02] font-semibold text-paper sm:text-[3.6rem] lg:text-[4.1rem]">
-              Your degree abroad, planned in one conversation.
+            <h1 className="text-[2.9rem] leading-[0.98] font-extrabold tracking-[-0.03em] sm:text-[4rem] lg:text-[4.9rem]">
+              Ask anything about studying abroad
             </h1>
-            <p className="mt-5 max-w-lg text-[17px] leading-relaxed text-paper/75">
-              Priya is an AI counsellor for students heading to the UK, Ireland or Dubai. She answers from a checked knowledge base, says so when she doesn't know, and hands everything she learns to a human counsellor.
+            <p className="mt-5 max-w-lg text-[18px] leading-relaxed text-ink">
+              Priya is an AI counsellor for Indian students heading to the UK, Ireland or Dubai. She answers on courses, fees, visas and scholarships, and shows where each answer comes from.
             </p>
-            <div className="mt-8 flex flex-wrap items-center gap-3">
-              <ButtonLink to={start} variant="brass" size="lg">{user ? "Continue my plan" : "Talk to Priya"}</ButtonLink>
-              <ButtonLink to="/universities" size="lg" className="border border-white/20 bg-transparent text-paper hover:bg-white/10">
-                Browse universities
-              </ButtonLink>
-            </div>
-            <p className="mt-6 flex items-center gap-2 text-sm text-paper/55">
-              <PhoneCall className="size-4" aria-hidden />
-              Prefer the phone? Priya also takes calls, and both channels share one profile.
-            </p>
+            <p className="mt-4 text-[15px] font-medium text-ink">Free. Try it here, no account needed.</p>
           </div>
-          <HeroArtifact />
+          <AskPriya />
         </div>
       </section>
 
-      <section className="mx-auto max-w-6xl px-5 py-20 lg:py-24" aria-labelledby="how">
-        <h2 id="how" className="max-w-xl text-[2.2rem] leading-tight sm:text-[2.6rem]">From first question to a shortlist you trust</h2>
-        <ol className="mt-12 grid gap-10 md:grid-cols-3 md:gap-8">
-          {STEPS.map((s, i) => (
-            <li key={s.title} className="relative border-t border-line-strong pt-6">
-              <span className="num absolute -top-3 left-0 bg-paper pr-3 font-display text-lg font-semibold text-brass">{i + 1}</span>
-              <s.icon className="size-5 text-ink-3" aria-hidden />
-              <h3 className="mt-3 text-[1.45rem] leading-snug">{s.title}</h3>
-              <p className="mt-2 text-muted">{s.body}</p>
-            </li>
-          ))}
-        </ol>
+      <section className="mx-auto max-w-6xl px-5 py-20 lg:py-28" aria-labelledby="places">
+        <h2 id="places" className="max-w-2xl text-[2.3rem] leading-[1.05] sm:text-[3rem]">Three places, priced honestly</h2>
+        <p className="mt-3 max-w-xl text-[17px] text-muted">Every university lists its fees, IELTS score and minimum marks. No account, no brochure request.</p>
+        <Places />
+        <p className="mt-6 flex flex-wrap gap-x-6 gap-y-2">
+          <Link to="/costs" className="link">Work out a first-year budget</Link>
+          <Link to="/scholarships" className="link">Browse scholarships</Link>
+        </p>
       </section>
 
-      <section className="border-y border-line bg-stock/50" aria-labelledby="honest">
-        <div className="mx-auto grid max-w-6xl items-center gap-10 px-5 py-20 lg:grid-cols-2">
+      <section className="bg-stock" aria-labelledby="plan">
+        <div className="mx-auto grid max-w-6xl items-center gap-12 px-5 py-20 lg:grid-cols-[1fr_1.25fr] lg:py-28">
           <div>
-            <h2 id="honest" className="text-[2.2rem] leading-tight sm:text-[2.6rem]">She won't guess about your money</h2>
-            <p className="mt-4 max-w-lg text-muted">
-              Fees, visa funds, deadlines and scholarship rules come from a curated knowledge base, and each answer shows its source. When a question isn't covered, Priya tells you, and the question goes to a counsellor who answers it. That answer is then available for the next student who asks.
-            </p>
+            <h2 id="plan" className="text-[2.3rem] leading-[1.05] sm:text-[3rem]">Talk for ten minutes, leave with a plan</h2>
+            <p className="mt-3 text-[17px] text-muted">There's no form to fill in. Mention your marks or budget while you chat and the plan fills itself in.</p>
+            <dl className="mt-8 space-y-5">
+              {PLAN.map((x) => (
+                <div key={x.title} className="border-l-4 border-marigold pl-4">
+                  <dt className="font-medium">{x.title}</dt>
+                  <dd className="text-muted">{x.body}</dd>
+                </div>
+              ))}
+            </dl>
           </div>
-          <div className="space-y-3">
-            <div className="ml-auto max-w-sm rounded-2xl rounded-br-md bg-ink px-4 py-2.5 text-[15px] text-paper">
-              Can I count my uncle's fixed deposit for the visa funds?
-            </div>
-            <div className="max-w-md rounded-2xl rounded-bl-md border border-line bg-card px-4 py-2.5 text-[15px]">
-              Funds held by parents are accepted, but I don't have a verified rule for other relatives' deposits. I've passed this to your counsellor so you get a definite answer rather than my guess.
-            </div>
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-line-strong px-2.5 py-1 text-[12px] text-muted">
-              <CircleHelp className="size-3.5" aria-hidden /> Passed to a counsellor
-            </span>
-          </div>
+          <img
+            src="/plan.webp"
+            width={1280}
+            height={960}
+            loading="lazy"
+            decoding="async"
+            alt="A student's plan in Pravas: profile progress, a readiness score with its reasons, and universities matched to their marks"
+            className="h-auto w-full rounded-[16px] border border-line-strong shadow-[0_30px_60px_-36px_rgb(16_48_31/0.6)]"
+          />
         </div>
       </section>
 
-      <section className="mx-auto max-w-6xl px-5 py-20" aria-labelledby="tools">
-        <div className="flex flex-wrap items-end justify-between gap-4">
-          <h2 id="tools" className="text-[2.2rem] leading-tight">Look things up yourself</h2>
-          <p className="text-muted">No account needed.</p>
+      <section className="mx-auto grid max-w-6xl items-center gap-10 px-5 py-20 lg:grid-cols-2 lg:py-28" aria-labelledby="honest">
+        <div>
+          <h2 id="honest" className="text-[2.3rem] leading-[1.05] sm:text-[3rem]">She won't guess with your money</h2>
+          <p className="mt-4 max-w-lg text-[17px] text-muted">
+            A wrong visa figure can cost lakhs. If Priya's sources don't cover your question she says so and passes it to a counsellor. Their answer goes into her sources for the next student who asks.
+          </p>
         </div>
-        <ul className="mt-8 grid gap-4 md:grid-cols-3">
-          {TOOLS.map((t) => (
-            <li key={t.to}>
-              <Link to={t.to} className="group flex h-full flex-col rounded-[var(--radius-panel)] border border-line bg-card p-6 transition-colors hover:border-ink/30">
-                <t.icon className="size-5 text-brass" aria-hidden />
-                <span className="mt-4 font-display text-[1.45rem] leading-snug font-semibold">{t.title}</span>
-                <span className="mt-1.5 text-muted">{t.body}</span>
-                <span className="mt-auto pt-5 text-sm font-medium underline decoration-brass/50 underline-offset-4 group-hover:decoration-brass">Open</span>
-              </Link>
-            </li>
-          ))}
-        </ul>
+        <figure className="space-y-3">
+          <p className="ml-auto w-fit max-w-sm rounded-2xl rounded-br-md bg-ink px-4 py-2.5 text-[15px] text-paper">Can I take my pet dog with me?</p>
+          <p className="max-w-md rounded-2xl rounded-bl-md border border-line bg-card px-4 py-2.5 text-[15px]">
+            That's a good question, and I don't want to guess. I've passed it to our counsellors so they can get back to you with a verified answer.
+          </p>
+          <figcaption className="flex items-center gap-1.5 text-[13px] text-muted"><CircleHelp className="size-4 text-brass" aria-hidden /> A real reply to a question she has no source for</figcaption>
+        </figure>
       </section>
 
       <section className="bg-ink text-paper" aria-labelledby="cta">
-        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-6 px-5 py-16">
+        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-8 px-5 py-16 lg:py-20">
           <div>
-            <h2 id="cta" className="text-[2rem] leading-tight text-paper">Start with what you already know</h2>
-            <p className="mt-2 text-paper/70">Your marks, a rough budget and where you'd like to study are enough for a first plan.</p>
+            <h2 id="cta" className="max-w-xl text-[2.3rem] leading-[1.05] text-paper sm:text-[3rem]">Know your marks and a rough budget? That's enough.</h2>
+            <p className="mt-3 text-paper/80">Chat in English, Hindi or Marathi.</p>
           </div>
           <ButtonLink to={start} variant="brass" size="lg">{user ? "Continue my plan" : "Create a free account"}</ButtonLink>
         </div>

@@ -1,9 +1,12 @@
 import { lazy, Suspense, useEffect } from "react";
 import { Route, Routes, useLocation } from "react-router-dom";
+import { useQueryClient } from "@tanstack/react-query";
 import { AppLayout, ConsoleLayout, PublicLayout, RequireAuth } from "./components/layouts";
 import { Spinner } from "./components/ui";
 import Landing from "./pages/public/Landing";
 import NotFound from "./pages/public/NotFound";
+import { metaFor } from "./lib/meta";
+import type { University } from "./lib/types";
 
 const Universities = lazy(() => import("./pages/public/Universities"));
 const UniversityDetail = lazy(() => import("./pages/public/UniversityDetail"));
@@ -34,41 +37,6 @@ const Messages = lazy(() => import("./pages/console/Messages"));
 const Team = lazy(() => import("./pages/console/Team"));
 const Account = lazy(() => import("./pages/console/Account"));
 
-const DEFAULT_DESCRIPTION =
-  "Talk to Priya, an AI study-abroad counsellor, by phone or chat. Universities, costs in rupees, scholarships and a plan for the UK, Ireland and Dubai.";
-
-/** [path, title, description]. Public pages are indexable; signed-in areas and one-off pages are not. */
-const META: [RegExp, string, string?][] = [
-  [/^\/$/, "Study in the UK, Ireland and Dubai", DEFAULT_DESCRIPTION],
-  [/^\/universities\/./, "University", "Courses, entry requirements and first-year costs in rupees."],
-  [/^\/universities/, "Universities", "Compare universities in the UK, Ireland and Dubai by subject, ranking and first-year cost in rupees."],
-  [/^\/scholarships/, "Scholarships", "Scholarships for Indian students in the UK, Ireland and Dubai, with eligibility and deadlines."],
-  [/^\/costs/, "Cost calculator", "Estimate tuition and living costs for your first year abroad, in rupees at today's exchange rate."],
-  [/^\/privacy/, "Privacy policy", "What Pravas stores, who can see it, and how to delete it."],
-  [/^\/terms/, "Terms of use", "The terms for using Pravas and its AI counsellor."],
-  [/^\/login/, "Sign in"],
-  [/^\/signup/, "Create an account", "Create a free account and get a personal study-abroad plan from Priya."],
-  [/^\/forgot-password/, "Reset your password"],
-  [/^\/reset-password/, "Choose a new password"],
-  [/^\/app\/chat/, "Talk to Priya"],
-  [/^\/app\/profile/, "Profile"],
-  [/^\/app\/sessions/, "Sessions"],
-  [/^\/app\/conversations/, "History"],
-  [/^\/app\/?$/, "My plan"],
-  [/^\/console\/leads\/./, "Lead"],
-  [/^\/console\/leads/, "Leads"],
-  [/^\/console\/live/, "Live"],
-  [/^\/console\/conversations/, "Conversations"],
-  [/^\/console\/knowledge/, "Knowledge"],
-  [/^\/console\/appointments/, "Appointments"],
-  [/^\/console\/analytics/, "Analytics"],
-  [/^\/console\/messages/, "Messages"],
-  [/^\/console\/team/, "Team"],
-  [/^\/console\/account/, "Your account"],
-  [/^\/console\/?$/, "Console"],
-];
-const INDEXABLE = /^\/$|^\/(universities(\/[\w-]+)?|scholarships|costs|privacy|terms|signup)$/;
-
 function setMeta(selector: string, attr: "content" | "href", value: string, create: () => HTMLElement) {
   let el = document.head.querySelector<HTMLElement>(selector);
   if (!el) document.head.appendChild((el = create()));
@@ -77,19 +45,17 @@ function setMeta(selector: string, attr: "content" | "href", value: string, crea
 
 function useDocumentMeta() {
   const { pathname } = useLocation();
+  const qc = useQueryClient();
   useEffect(() => {
-    const hit = META.find(([re]) => re.test(pathname));
-    const title = hit?.[1] ?? "Page not found";
-    document.title = `${title} · Pravas`;
-    const description = hit?.[2] ?? DEFAULT_DESCRIPTION;
+    const { title, description, indexable } = metaFor(pathname, qc.getQueryData<University>(["university", pathname.split("/")[2]]));
+    document.title = title;
     setMeta('meta[name="description"]', "content", description, () => Object.assign(document.createElement("meta"), { name: "description" }));
-    setMeta('meta[property="og:title"]', "content", `${title} · Pravas`, () => { const m = document.createElement("meta"); m.setAttribute("property", "og:title"); return m; });
+    setMeta('meta[property="og:title"]', "content", title, () => { const m = document.createElement("meta"); m.setAttribute("property", "og:title"); return m; });
     setMeta('meta[property="og:description"]', "content", description, () => { const m = document.createElement("meta"); m.setAttribute("property", "og:description"); return m; });
-    const indexable = !!hit && INDEXABLE.test(pathname);
     setMeta('meta[name="robots"]', "content", indexable ? "index, follow" : "noindex, follow", () => Object.assign(document.createElement("meta"), { name: "robots" }));
     setMeta('link[rel="canonical"]', "href", `${window.location.origin}${pathname === "/" ? "/" : pathname.replace(/\/$/, "")}`, () => Object.assign(document.createElement("link"), { rel: "canonical" }));
     window.scrollTo(0, 0);
-  }, [pathname]);
+  }, [pathname, qc]);
 }
 
 const fallback = (

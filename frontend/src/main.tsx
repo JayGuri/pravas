@@ -1,7 +1,7 @@
 import { StrictMode } from "react";
-import { createRoot } from "react-dom/client";
+import { createRoot, hydrateRoot } from "react-dom/client";
 import { BrowserRouter } from "react-router-dom";
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { QueryClient, QueryClientProvider, hydrate } from "@tanstack/react-query";
 import { ApiError } from "./lib/api";
 import { AuthProvider } from "./lib/auth";
 import { ToastProvider } from "./components/Toast";
@@ -20,7 +20,7 @@ const queryClient = new QueryClient({
   },
 });
 
-createRoot(document.getElementById("root")!).render(
+const app = (
   <StrictMode>
     <ErrorBoundary>
     <QueryClientProvider client={queryClient}>
@@ -33,5 +33,15 @@ createRoot(document.getElementById("root")!).render(
       </BrowserRouter>
     </QueryClientProvider>
     </ErrorBoundary>
-  </StrictMode>,
+  </StrictMode>
 );
+
+const root = document.getElementById("root")!;
+// Prerendered pages arrive as finished HTML plus the catalogue data they were rendered from.
+if (root.dataset.path !== undefined) {
+  const state = document.getElementById("query-state")?.textContent;
+  if (state) hydrate(queryClient, JSON.parse(state));
+  hydrateRoot(root, app);
+} else {
+  createRoot(root).render(app);
+}

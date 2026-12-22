@@ -9,7 +9,7 @@ import { ApiError } from "@/lib/api";
 type Variant = "primary" | "secondary" | "ghost" | "danger" | "brass";
 const variants: Record<Variant, string> = {
   primary: "bg-ink text-paper hover:bg-ink-2 active:bg-ink-3",
-  brass: "bg-brass text-white hover:bg-brass-deep",
+  brass: "bg-marigold text-ink hover:bg-marigold-deep",
   secondary: "border border-line-strong bg-card text-ink hover:border-ink/40 hover:bg-white",
   ghost: "text-ink hover:bg-stock",
   danger: "border border-brick/30 bg-card text-brick hover:bg-brick-soft",
@@ -104,7 +104,7 @@ export const Input = forwardRef<HTMLInputElement, InputHTMLAttributes<HTMLInputE
 });
 
 export const Select = forwardRef<HTMLSelectElement, SelectHTMLAttributes<HTMLSelectElement>>(function Select({ className, ...p }, ref) {
-  return <select ref={ref} className={cn(control, "h-10 appearance-none bg-[url('data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%2212%22 height=%2212%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%2314213a%22 stroke-width=%222%22><path d=%22m6 9 6 6 6-6%22/></svg>')] bg-[length:12px] bg-[right_12px_center] bg-no-repeat pr-9", className)} {...p} />;
+  return <select ref={ref} className={cn(control, "select h-10 pr-9", className)} {...p} />;
 });
 
 export const Textarea = forwardRef<HTMLTextAreaElement, TextareaHTMLAttributes<HTMLTextAreaElement>>(function Textarea({ className, ...p }, ref) {

@@ -5,7 +5,7 @@ import { ArrowLeft, CalendarDays, Mail, MessageSquareText, Phone, Send } from "l
 import { api, ApiError } from "@/lib/api";
 import { useAuth } from "@/lib/auth";
 import type { Lead, LeadStatus } from "@/lib/types";
-import { FIELD_LABELS, STATUS_LABELS, dateTime, fieldValue, initials, relative } from "@/lib/format";
+import { PERSONA_LABELS, FIELD_LABELS, STATUS_LABELS, dateTime, fieldValue, initials, relative } from "@/lib/format";
 import { Badge, Button, EmptyState, ErrorState, Field, FormError, PageHeader, Panel, PanelHeader, Select, Skeleton, Spinner, Textarea } from "@/components/ui";
 import { BriefView, ChannelBadge, ClassificationBadge, ProvenanceBadge, ScoreBreakdown, Transcript } from "@/components/domain";
 import { useToast } from "@/components/Toast";
@@ -134,7 +134,7 @@ export default function LeadDetail() {
             <ClassificationBadge value={lead.score.classification} />
             {lead.phone && <a href={`tel:${lead.phone}`} className="num inline-flex items-center gap-1.5 hover:text-ink"><Phone className="size-3.5" aria-hidden />{lead.phone}</a>}
             {lead.email && <a href={`mailto:${lead.email}`} className="inline-flex items-center gap-1.5 hover:text-ink"><Mail className="size-3.5" aria-hidden />{lead.email}</a>}
-            {lead.persona && <Badge tone="outline">{lead.persona}</Badge>}
+            {lead.persona && <Badge tone="outline">{PERSONA_LABELS[lead.persona] ?? lead.persona}</Badge>}
             <span className="text-faint">First seen {relative(lead.created_at)}</span>
           </span>
         }

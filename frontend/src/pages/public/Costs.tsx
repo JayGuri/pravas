@@ -3,7 +3,7 @@ import { useSearchParams } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
 import { api } from "@/lib/api";
 import { countryLabel } from "@/lib/countries";
-import { date, lakh, money } from "@/lib/format";
+import { date, fxSource, lakh, money } from "@/lib/format";
 import type { Estimate } from "@/lib/types";
 import { Badge, ErrorState, Field, PageHeader, Panel, PanelHeader, Segmented, Select, Skeleton } from "@/components/ui";
 
@@ -44,7 +44,7 @@ function EstimateView({ e }: { e: Estimate }) {
 
 export default function Costs() {
   const [params, setParams] = useSearchParams();
-  const uniId = params.get("university") ?? "";
+  const uniId = params.get("university") ?? "university_of_manchester"; // open on a worked example, not an empty panel
   const [course, setCourse] = useState("");
   const [tier, setTier] = useState<Tier>("realistic");
 
@@ -81,12 +81,11 @@ export default function Costs() {
                   }}
                   disabled={unis.isPending}
                 >
-                  <option value="">Choose a university</option>
                   {sorted.map((u) => <option key={u.id} value={u.id}>{u.name}</option>)}
                 </Select>
               )}
             </Field>
-            <Field label="Course" optional hint={uniId ? undefined : "Choose a university first."}>
+            <Field label="Course" optional >
               {(p) => (
                 <Select {...p} value={course} onChange={(e) => setCourse(e.target.value)} disabled={!uni.data?.courses?.length}>
                   <option value="">Typical course fee</option>
@@ -103,7 +102,7 @@ export default function Costs() {
             <div className="mt-6 border-t border-line pt-4 text-[13px] text-muted">
               <p className="num">£1 = ₹{fx.data.rates.GBP.toFixed(2)} · €1 = ₹{fx.data.rates.EUR.toFixed(2)}{fx.data.rates.AED ? ` · AED 1 = ₹${fx.data.rates.AED.toFixed(2)}` : ""}</p>
               <p className="mt-1">
-                {fx.data.source}
+                {fxSource(fx.data.source)}
                 {fx.data.fetched_at && `, updated ${date(fx.data.fetched_at)}`}
                 {fx.data.stale && <Badge tone="brass" className="ml-2">May be out of date</Badge>}
               </p>
@@ -114,9 +113,7 @@ export default function Costs() {
         <Panel>
           <PanelHeader title={uni.data ? uni.data.name : "Your estimate"} description={uni.data ? `${uni.data.city}, ${countryLabel(uni.data.country)}` : undefined} />
           <div className="px-5 py-4">
-            {!uniId ? (
-              <p className="py-8 text-center text-muted">Choose a university to see a first-year estimate.</p>
-            ) : estimate.error ? (
+            {estimate.error ? (
               <ErrorState error={estimate.error} onRetry={() => estimate.refetch()} title="Couldn't calculate this estimate" />
             ) : estimate.isPending ? (
               <div className="space-y-3 py-2">{Array.from({ length: 4 }).map((_, i) => <Skeleton key={i} className="h-8" />)}</div>
@@ -136,18 +133,18 @@ export default function Costs() {
           ) : cities.isPending ? (
             <div className="space-y-2 p-5">{Array.from({ length: 5 }).map((_, i) => <Skeleton key={i} className="h-7" />)}</div>
           ) : (
-            <table className="w-full min-w-[34rem] text-sm">
+            <table className="w-full text-[13px] sm:text-sm">
               <thead className="text-left text-[12.5px] text-muted">
                 <tr className="border-b border-line">
-                  <th scope="col" className="px-5 py-2.5 font-medium">City</th>
-                  {TIERS.map((t) => <th key={t.value} scope="col" className="px-5 py-2.5 text-right font-medium">{t.label}</th>)}
+                  <th scope="col" className="px-2.5 py-2.5 first:pl-4 last:pr-4 sm:px-5 font-medium">City</th>
+                  {TIERS.map((t) => <th key={t.value} scope="col" className="px-2.5 py-2.5 first:pl-4 last:pr-4 sm:px-5 text-right font-medium">{t.label}</th>)}
                 </tr>
               </thead>
               <tbody>
                 {cities.data?.map((c) => (
                   <tr key={c.id} className="border-b border-line/70 last:border-0">
-                    <th scope="row" className="px-5 py-3 text-left font-medium">{c.city} <span className="font-normal text-muted">· {countryLabel(c.country)}</span></th>
-                    {TIERS.map((t) => <td key={t.value} className="num px-5 py-3 text-right">{money(c.monthly[t.value], c.currency)}</td>)}
+                    <th scope="row" className="py-3 pr-2 pl-4 text-left sm:px-5 font-medium">{c.city} <span className="block font-normal text-muted">{countryLabel(c.country)}</span></th>
+                    {TIERS.map((t) => <td key={t.value} className="num px-2.5 py-3 last:pr-4 sm:px-5 text-right">{money(c.monthly[t.value], c.currency)}</td>)}
                   </tr>
                 ))}
               </tbody>

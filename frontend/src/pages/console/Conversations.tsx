@@ -8,7 +8,7 @@ import { BriefView, ChannelBadge, ClassificationBadge, Transcript } from "@/comp
 import { useToast } from "@/components/Toast";
 import NotFound from "@/pages/public/NotFound";
 
-const statusLabel = { active: "In progress", completed: "Ended", dropped: "Dropped" } as const;
+const statusLabel = { active: "In progress", completed: "Ended" } as const;
 const langLabel = (v: string) => LANGUAGES.find((l) => l.value === v)?.label ?? v;
 
 function Detail({ id }: { id: string }) {
@@ -47,7 +47,7 @@ function Detail({ id }: { id: string }) {
 
 function List() {
   const [params, setParams] = useSearchParams();
-  const status = (["active", "completed", "dropped"].includes(params.get("status") ?? "") ? params.get("status") : "") as "" | "active" | "completed" | "dropped";
+  const status = (["active", "completed"].includes(params.get("status") ?? "") ? params.get("status") : "") as "" | "active" | "completed" | "dropped";
   const channel = (["phone", "web"].includes(params.get("channel") ?? "") ? params.get("channel") : "") as "" | "phone" | "web";
   const page = Math.max(1, Number(params.get("page")) || 1);
   const set = (patch: Record<string, string>) => {
@@ -64,7 +64,7 @@ function List() {
       <PageHeader title="Conversations" description="Every phone call and web chat, newest first." />
       <Panel>
         <div className="flex flex-wrap gap-3 border-b border-line px-4 py-3">
-          <Segmented label="Status" value={status || "all"} onChange={(v) => set({ status: v === "all" ? "" : v })} options={[{ value: "all", label: "All" }, { value: "active", label: "In progress" }, { value: "completed", label: "Ended" }, { value: "dropped", label: "Dropped" }]} />
+          <Segmented label="Status" value={status || "all"} onChange={(v) => set({ status: v === "all" ? "" : v })} options={[{ value: "all", label: "All" }, { value: "active", label: "In progress" }, { value: "completed", label: "Ended" }]} />
           <Segmented label="Channel" value={channel || "all"} onChange={(v) => set({ channel: v === "all" ? "" : v })} options={[{ value: "all", label: "Both" }, { value: "phone", label: "Phone" }, { value: "web", label: "Web" }]} />
         </div>
         {q.isPending ? (

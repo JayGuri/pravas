@@ -79,7 +79,7 @@ export default function Overview() {
             <Stat label="Hot leads" value={q.data.leads.hot} to="/console/leads?classification=Hot" detail={`${q.data.leads.warm} warm, ${q.data.leads.cold} cold, ${q.data.leads.total} in all`} />
             <Stat label="New leads this week" value={q.data.leads.new_this_week} to="/console/leads?sort=recent" />
             <Stat label="Conversations today" value={q.data.conversations.today} to="/console/conversations" detail={`${q.data.conversations.active} in progress, ${q.data.conversations.avg_turns.toFixed(1)} messages on average`} />
-            <Stat label="Unanswered questions" value={q.data.kb_gaps.open} to="/console/knowledge" detail={`${q.data.appointments.upcoming} upcoming sessions`} />
+            <Stat label="Unanswered questions" value={q.data.kb_gaps.open} to="/console/knowledge" detail={`${q.data.appointments.upcoming} upcoming session${q.data.appointments.upcoming === 1 ? "" : "s"}`} />
           </div>
           <Panel>
             <PanelHeader title="Hot leads to call" description="Highest scores first. Hot means a clear plan, funding and a near intake." action={<Link to="/console/leads?classification=Hot" className="link text-sm">All hot leads</Link>} />

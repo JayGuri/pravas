@@ -5,6 +5,7 @@ import { ArrowLeft, ExternalLink } from "lucide-react";
 import { api, ApiError } from "@/lib/api";
 import { countryLabel } from "@/lib/countries";
 import { money } from "@/lib/format";
+import { metaFor } from "@/lib/meta";
 import { useAuth } from "@/lib/auth";
 import { Badge, ButtonLink, EmptyState, ErrorState, Panel, PanelHeader, Skeleton } from "@/components/ui";
 
@@ -13,19 +14,14 @@ export default function UniversityDetail() {
   const { user } = useAuth();
   const { data: u, isPending, error, refetch } = useQuery({ queryKey: ["university", id], queryFn: () => api.catalog.university(id) });
 
-  // Name the page after the university. The timeout runs after App's route-level meta effect, which
-  // would otherwise overwrite this with the generic "University" title when the data is already cached.
+  // App sets the meta on navigation; this covers the case where the university arrives after that.
   useEffect(() => {
     if (!u) return;
-    const t = setTimeout(() => {
-      const title = `${u.name} · Pravas`;
-      const description = `${u.name}, ${u.city}: courses, entry requirements and first-year costs in rupees for Indian students.`;
-      document.title = title;
-      document.querySelector('meta[property="og:title"]')?.setAttribute("content", title);
-      document.querySelector('meta[name="description"]')?.setAttribute("content", description);
-      document.querySelector('meta[property="og:description"]')?.setAttribute("content", description);
-    });
-    return () => clearTimeout(t);
+    const { title, description } = metaFor(`/universities/${u.id}`, u);
+    document.title = title;
+    document.querySelector('meta[property="og:title"]')?.setAttribute("content", title);
+    document.querySelector('meta[name="description"]')?.setAttribute("content", description);
+    document.querySelector('meta[property="og:description"]')?.setAttribute("content", description);
   }, [u]);
 
   if (error instanceof ApiError && error.status === 404) {

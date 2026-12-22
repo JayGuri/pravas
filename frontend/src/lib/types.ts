@@ -26,6 +26,8 @@ export interface AuthOptions {
   google: boolean;
   password_reset: boolean;
   demo: boolean;
+  /** The phone line is connected, so calls and number verification can be offered. */
+  calls: boolean;
 }
 
 export interface FieldMeta {
@@ -132,13 +134,13 @@ export interface Turn {
 }
 
 export interface Brief {
-  headline: string;
+  headline?: string;
   summary: string;
-  persona: string | null;
-  sentiment: string | null;
+  persona?: string | null;
+  sentiment?: string | null;
   key_facts: { label: string; value: string; confidence?: Confidence | string }[];
-  objections: string[];
-  recommended_actions: string[];
+  objections?: string[];
+  recommended_actions?: string[];
   shortlist: string[];
   open_questions: string[];
   generated_by: "llm" | "rules";
@@ -150,7 +152,7 @@ export interface Conversation {
   lead_id: string;
   channel: "phone" | "web";
   language: Language;
-  status: "active" | "completed" | "dropped";
+  status: "active" | "completed";
   started_at: string;
   ended_at: string | null;
   turns: Turn[];
@@ -164,7 +166,7 @@ export interface ConversationSummary {
   lead_name: string | null;
   channel: "phone" | "web";
   language: Language;
-  status: "active" | "completed" | "dropped";
+  status: "active" | "completed";
   started_at: string;
   ended_at: string | null;
   turn_count: number;
@@ -204,6 +206,11 @@ export interface University {
   intakes: string[];
   deposit_gbp: number | null;
   courses?: Course[];
+  /** On list results only. */
+  course_count?: number;
+  fee_from?: number | null;
+  ielts_from?: number | null;
+  percent_from?: number | null;
 }
 
 export interface Estimate {
@@ -224,6 +231,7 @@ export interface UniversityMatch extends University {
   reasons: string[];
   course: Course | null;
   estimate: Estimate;
+  over_budget_lakh: number | null;
 }
 
 export interface Scholarship {
@@ -369,4 +377,13 @@ export interface LiveEvent {
   channel: "phone" | "web";
   lead_name?: string | null;
   turn?: Turn;
+}
+
+/** One answer for a visitor without an account; the server keeps nothing. */
+export interface GuestAnswer {
+  answer: string;
+  grounded: boolean | null;
+  sources: { id: string; title: string }[];
+  profile: Partial<Profile>;
+  budget_check: string | null;
 }

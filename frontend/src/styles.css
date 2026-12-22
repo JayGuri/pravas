@@ -1,37 +1,37 @@
 @import "@fontsource-variable/dm-sans/wght.css";
-@import "@fontsource/cormorant-garamond/500.css";
-@import "@fontsource/cormorant-garamond/600.css";
-@import "@fontsource/cormorant-garamond/500-italic.css";
+@import "@fontsource-variable/anek-latin/wght.css";
 @import "tailwindcss";
 
 @theme {
   --font-sans: "DM Sans Variable", ui-sans-serif, system-ui, sans-serif;
-  --font-display: "Cormorant Garamond", "Iowan Old Style", Georgia, serif;
+  --font-display: "Anek Latin Variable", "DM Sans Variable", ui-sans-serif, system-ui, sans-serif;
 
-  /* Ink and paper: an admissions dossier, not a dashboard template. */
-  --color-ink: #14213a;
-  --color-ink-2: #22355a;
-  --color-ink-3: #34486e;
-  --color-paper: #f5f0e6;
-  --color-card: #fcfaf5;
-  --color-stock: #ece3d2;
-  --color-line: #ddd3c0;
-  --color-line-strong: #c4b79e;
-  --color-muted: #586174;
-  --color-faint: #5d6577;
-  --color-brass: #94691f;
-  --color-brass-deep: #7e5a1c;
-  --color-brass-light: #e7cf9b;
-  --color-moss: #3f6b4e;
-  --color-moss-soft: #e2ebe0;
-  --color-brick: #9a3b2e;
-  --color-brick-soft: #f3e1dc;
-  --color-amber-soft: #f4e7c9;
+  /* Marigold and mango leaf: the toran hung over the doorway when someone leaves for a journey (pravas). */
+  --color-ink: #10301f;
+  --color-ink-2: #1c4631;
+  --color-ink-3: #3a614c;
+  --color-paper: #f6f8f3;
+  --color-card: #ffffff;
+  --color-stock: #e8eee2;
+  --color-line: #d8e0d1;
+  --color-line-strong: #afbda8;
+  --color-muted: #4a5d52;
+  --color-faint: #58695f;
+  --color-marigold: #ffb81c;
+  --color-marigold-deep: #f5a300;
+  --color-brass: #b4470a; /* burnt marigold: accents that must read as text or carry white */
+  --color-brass-deep: #933806;
+  --color-brass-light: #ffcf5c;
+  --color-moss: #22713f;
+  --color-moss-soft: #dcf0dd;
+  --color-brick: #a8322a;
+  --color-brick-soft: #fbe3df;
+  --color-amber-soft: #fff0c8;
 
-  --radius-control: 6px;
-  --radius-panel: 10px;
+  --radius-control: 8px;
+  --radius-panel: 14px;
 
-  --shadow-lift: 0 1px 0 rgb(20 33 58 / 0.04), 0 8px 24px -12px rgb(20 33 58 / 0.18);
+  --shadow-lift: 0 1px 0 rgb(16 48 31 / 0.04), 0 8px 24px -12px rgb(16 48 31 / 0.18);
 
   --animate-rise: rise 420ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
   --animate-fade: fade 200ms ease both;
@@ -39,6 +39,12 @@
   @keyframes rise {
     from { opacity: 0; transform: translateY(10px); }
     to { opacity: 1; transform: none; }
+  }
+  --animate-sway: sway 7s ease-in-out infinite alternate;
+
+  @keyframes sway {
+    from { transform: skewX(-1.6deg); }
+    to { transform: skewX(1.6deg); }
   }
   @keyframes fade {
     from { opacity: 0; }
@@ -56,7 +62,7 @@
     font-feature-settings: "ss01", "cv11";
   }
   h1, h2, h3 {
-    @apply font-display font-semibold tracking-tight text-ink;
+    @apply font-display font-bold tracking-tight text-ink;
     text-wrap: balance;
   }
   p {
@@ -81,12 +87,19 @@
     font: inherit;
   }
   dialog::backdrop {
-    background: rgb(20 33 58 / 0.45);
+    background: rgb(16 48 31 / 0.45);
     backdrop-filter: blur(2px);
   }
 }
 
 @layer components {
+  .select {
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2310301f' stroke-width='2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    background-position: right 12px center;
+    background-repeat: no-repeat;
+    background-size: 14px;
+  }
   /* Tabular figures for anything numeric that lines up. */
   .num {
     font-variant-numeric: tabular-nums;

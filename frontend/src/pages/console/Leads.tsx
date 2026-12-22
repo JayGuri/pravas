@@ -46,15 +46,16 @@ function Row({ l }: { l: LeadSummary }) {
     <tr className="cursor-pointer border-b border-line/70 last:border-0 hover:bg-stock/40" onClick={() => nav(`/console/leads/${l.id}`)}>
       <td className="px-4 py-3">
         <Link to={`/console/leads/${l.id}`} className="font-medium hover:underline" onClick={(e) => e.stopPropagation()}>{l.name ?? "Unnamed lead"}</Link>
-        <p className="num text-[12.5px] text-muted">{l.phone ?? l.email ?? "No contact"}</p>
+        <p className="num text-[12.5px] break-all text-muted">{l.phone ?? l.email ?? "No contact"}</p>
+        <p className="mt-0.5 text-[12.5px] text-muted sm:hidden">{l.score.classification}, {STATUS_LABELS[l.status] ?? l.status}, {relative(l.last_contact_at)}</p>
       </td>
       <td className="num px-4 py-3 font-display text-xl">{l.score.total}</td>
-      <td className="px-4 py-3"><ClassificationBadge value={l.score.classification} /></td>
+      <td className="hidden px-4 py-3 sm:table-cell"><ClassificationBadge value={l.score.classification} /></td>
       <td className="hidden px-4 py-3 md:table-cell">
         <p className="max-w-56 truncate">{l.course_interest ?? <span className="text-faint">Not known</span>}</p>
         <p className="text-[12.5px] text-muted">{l.target_countries.join(", ") || "No country yet"}</p>
       </td>
-      <td className="px-4 py-3"><StatusBadge value={l.status} /></td>
+      <td className="hidden px-4 py-3 sm:table-cell"><StatusBadge value={l.status} /></td>
       <td className="hidden px-4 py-3 text-[13px] lg:table-cell">{l.assigned_to?.name ?? <span className="text-faint">Unassigned</span>}</td>
       <td className="hidden px-4 py-3 lg:table-cell">
         <div className="flex items-center gap-2" title={`${l.completeness}% of profile known`}>
@@ -76,7 +77,7 @@ export default function Leads() {
 
   return (
     <div>
-      <PageHeader title="Leads" description="Everyone who has spoken to Priya by phone or on the web." />
+      <PageHeader title="Leads" description="Everyone who has spoken to Priya, with a score you can check." />
       <Panel>
         <LeadFilters query={query} onChange={set} />
         {res.isPending ? (
@@ -96,9 +97,9 @@ export default function Leads() {
                   <tr>
                     <th scope="col" className="px-4 py-2.5 font-medium">Lead</th>
                     <th scope="col" className="px-4 py-2.5 font-medium" aria-sort={query.sort === "score" ? "descending" : "none"}>Score</th>
-                    <th scope="col" className="px-4 py-2.5 font-medium">Class</th>
+                    <th scope="col" className="hidden px-4 py-2.5 font-medium sm:table-cell">Class</th>
                     <th scope="col" className="hidden px-4 py-2.5 font-medium md:table-cell">Interest</th>
-                    <th scope="col" className="px-4 py-2.5 font-medium">Status</th>
+                    <th scope="col" className="hidden px-4 py-2.5 font-medium sm:table-cell">Status</th>
                     <th scope="col" className="hidden px-4 py-2.5 font-medium lg:table-cell">Owner</th>
                     <th scope="col" className="hidden px-4 py-2.5 font-medium lg:table-cell">Profile</th>
                     <th scope="col" className="hidden px-4 py-2.5 text-right font-medium sm:table-cell" aria-sort={query.sort === "recent" ? "descending" : "none"}>Last contact</th>

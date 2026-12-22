@@ -19,13 +19,23 @@ export function RequireAuth({ roles, children }: { roles?: Role[]; children: Rea
   if (loading) {
     return (
       <div className="grid min-h-dvh place-items-center">
-        <Spinner label="Checking your session" />
+        <SlowSpinner />
       </div>
     );
   }
   if (!user) return <Navigate to="/login" replace state={{ from: loc.pathname + loc.search }} />;
   if (roles && !roles.includes(user.role)) return <Navigate to={homeFor(user)} replace />;
   return <>{children}</>;
+}
+
+/** The free API host can need a moment to wake; say so instead of leaving a bare spinner. */
+function SlowSpinner() {
+  const [slow, setSlow] = useState(false);
+  useEffect(() => {
+    const t = setTimeout(() => setSlow(true), 4000);
+    return () => clearTimeout(t);
+  }, []);
+  return <Spinner label={slow ? "Waking up the server, this can take up to a minute" : "Checking your session"} />;
 }
 
 /** Close a menu when the route changes, without an effect (render-time state sync). */
@@ -53,19 +63,19 @@ export function PublicLayout() {
   const { user } = useAuth();
   const [open, setOpen] = useState(false);
   const loc = useLocation();
-  const dark = loc.pathname === "/";
+  const home = loc.pathname === "/";
   useCloseOnNavigate(setOpen);
 
   const primary = user
     ? { to: homeFor(user), label: user.role === "student" ? "My plan" : "Open console" }
-    : { to: "/signup", label: "Talk to Priya" };
+    : { to: "/signup", label: "Create account" };
 
   return (
     <div className="flex min-h-dvh flex-col">
       <a href="#main" className={skipLink}>Skip to content</a>
-      <header className={cn("sticky top-0 z-40 border-b backdrop-blur", dark ? "border-white/10 bg-ink/92 text-paper" : "border-line bg-paper/92")}>
+      <header className={cn("sticky top-0 z-40 border-b backdrop-blur", home ? "border-transparent bg-marigold" : "border-line bg-paper/92")}>
         <div className="mx-auto flex h-16 max-w-6xl items-center gap-6 px-5">
-          <Brand tone={dark ? "paper" : "ink"} />
+          <Brand />
           <nav aria-label="Main" className="hidden flex-1 items-center gap-1 md:flex">
             {publicNav.map((n) => (
               <NavLink
@@ -74,8 +84,8 @@ export function PublicLayout() {
                 className={({ isActive }) =>
                   cn(
                     "rounded-md px-3 py-1.5 text-sm transition-colors",
-                    dark ? "text-paper/75 hover:text-paper" : "text-muted hover:text-ink",
-                    isActive && (dark ? "text-paper" : "bg-stock text-ink"),
+                    home ? "text-ink hover:bg-ink/8" : "text-muted hover:text-ink",
+                    isActive && "bg-stock text-ink",
                   )
                 }
               >
@@ -85,11 +95,11 @@ export function PublicLayout() {
           </nav>
           <div className="ml-auto hidden items-center gap-2 md:flex">
             {!user && (
-              <Link to="/login" className={cn("rounded-md px-3 py-2 text-sm", dark ? "text-paper/80 hover:text-paper" : "text-muted hover:text-ink")}>
+              <Link to="/login" className={cn("rounded-md px-3 py-2 text-sm", home ? "text-ink hover:bg-ink/8" : "text-muted hover:text-ink")}>
                 Sign in
               </Link>
             )}
-            <Link to={primary.to} className={cn("rounded-md px-4 py-2 text-sm font-medium transition-colors", dark ? "bg-brass text-white hover:bg-brass-deep" : "bg-ink text-paper hover:bg-ink-2")}>
+            <Link to={primary.to} className={cn("rounded-md px-4 py-2 text-sm font-medium transition-colors", "bg-ink text-paper hover:bg-ink-2")}>
               {primary.label}
             </Link>
           </div>
@@ -98,7 +108,7 @@ export function PublicLayout() {
           </button>
         </div>
         {open && (
-          <nav id="mobile-nav" aria-label="Mobile" className={cn("border-t px-5 pt-2 pb-4 md:hidden", dark ? "border-white/10" : "border-line")}>
+          <nav id="mobile-nav" aria-label="Mobile" className={cn("border-t px-5 pt-2 pb-4 md:hidden", home ? "border-ink/15" : "border-line")}>
             <ul className="flex flex-col">
               {publicNav.map((n) => (
                 <li key={n.to}>
@@ -107,7 +117,7 @@ export function PublicLayout() {
               ))}
             </ul>
             <div className="mt-3 flex gap-2">
-              <Link to={primary.to} className="rounded-md bg-brass px-4 py-2 text-sm font-medium text-white">{primary.label}</Link>
+              <Link to={primary.to} className="rounded-md bg-ink px-4 py-2 text-sm font-medium text-paper">{primary.label}</Link>
               {!user && <Link to="/login" className="rounded-md px-3 py-2 text-sm">Sign in</Link>}
             </div>
           </nav>
@@ -232,7 +242,7 @@ function Shell({ nav, area }: { nav: NavItem[]; area: string }) {
       <div className="border-t border-white/10 p-3">
         <div className="flex items-center gap-1 rounded-md">
           <Link to={accountPath} className="flex min-w-0 flex-1 items-center gap-3 rounded-md px-2 py-2 hover:bg-white/5" title="Your account">
-            <span className="grid size-8 shrink-0 place-items-center rounded-full bg-brass/90 text-[12px] font-semibold text-white" aria-hidden>
+            <span className="grid size-8 shrink-0 place-items-center rounded-full bg-marigold text-[12px] font-semibold text-ink" aria-hidden>
               {initials(user?.name)}
             </span>
             <span className="min-w-0 flex-1">

@@ -1,5 +1,5 @@
 import type {
-  Analytics, AuthOptions, Appointment, ChatReply, CityCost, Conversation, ConversationSummary, Estimate, Fx,
+  Analytics, AuthOptions, Appointment, ChatReply, CityCost, Conversation, ConversationSummary, Estimate, Fx, GuestAnswer,
   KbEntry, KbGap, KbSearchResult, Language, Lead, LeadSummary, OutboundMessage, Overview, Paged,
   Profile, ProfileResponse, Recommendations, Scholarship, Slot, University, User,
 } from "./types";
@@ -126,6 +126,7 @@ export const api = {
       get<{ items: Scholarship[] }>("/catalog/scholarships", q).then((r) => r.items),
     cities: () => get<{ items: CityCost[] }>("/catalog/cities").then((r) => r.items),
     fx: () => get<Fx>("/catalog/fx"),
+    ask: (question: string) => post<GuestAnswer>("/catalog/ask", { question }),
     estimate: (b: { university_id: string; course_name?: string; tier: "min" | "realistic" | "comfortable" }) =>
       post<Estimate>("/catalog/estimate", b),
   },

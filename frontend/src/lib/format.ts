@@ -101,3 +101,16 @@ export function initials(name: string | null | undefined): string {
   if (!name) return "?";
   return name.split(/\s+/).filter(Boolean).slice(0, 2).map((w) => w[0]!.toUpperCase()).join("");
 }
+
+export const PERSONA_LABELS: Record<string, string> = {
+  researched_scholar: "Well researched",
+  anxious_first_timer: "Anxious first-timer",
+  proxy_parent: "Parent or guardian",
+  budget_constrained: "Budget first",
+  returning_dropout: "Trying again",
+  explorer: "Exploring options",
+};
+
+/** How the exchange-rate service names itself, in words. */
+export const fxSource = (s: string) =>
+  s === "frankfurter_ecb" ? "European Central Bank rate, via Frankfurter" : s.replace(/_/g, " ").replace(/^./, (c) => c.toUpperCase());
