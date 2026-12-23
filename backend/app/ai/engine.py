@@ -247,6 +247,11 @@ def is_study_cost(text: str, intent: str) -> bool:
     return intent == "cost_inquiry" and bool(_STUDY_COST.search(text)) and not re.search(r"\bvisa\b", text, re.I)
 
 
+def cost_query(text: str) -> str:
+    """The search for a study-cost question: 'cost of studying in Bristol' is about Bristol, not about 'studying'."""
+    return re.sub(r"\bstud(?:y|ying|ies)\b", "", text, flags=re.I) + f" {_COST_TERMS}"
+
+
 def matched_options(lead: dict, limit: int = 3) -> str:
     """Universities that teach the student's subject and that they qualify for, cheapest first year first."""
     if not (lead.get("target_countries") and (lead.get("course_interest") or lead.get("field"))):
@@ -538,7 +543,7 @@ async def handle_turn(db, conv: dict, text: str) -> dict:
     if informational and len(text.split()) <= 4 and len(user_texts) > 1:
         query = f"{user_texts[-2]} {text}"  # short follow-ups ("and in Dublin?") inherit the previous topic
     if is_study_cost(text, intent):
-        query += f" {_COST_TERMS}"
+        query = cost_query(query)
     hits = search(query, k=4, intent=intent, countries=lead.get("target_countries"))
     grounded = is_grounded(hits, settings.RETRIEVAL_MIN_SCORE)
     passages = passages_for(hits, settings.RETRIEVAL_MIN_SCORE) if grounded else []
@@ -608,7 +613,7 @@ async def guest_answer(question: str) -> dict:
     apply_turn_facts(lead, extract_facts(question, ""), "web_chat")
     intent, _ = classify_intent(question)
     informational = _is_question(question) and intent not in _NO_GAP_INTENTS
-    query = f"{question} {_COST_TERMS}" if is_study_cost(question, intent) else question
+    query = cost_query(question) if is_study_cost(question, intent) else question
     hits = search(query, k=4, intent=intent, countries=lead.get("target_countries"))
     grounded = is_grounded(hits, settings.RETRIEVAL_MIN_SCORE)
     passages = passages_for(hits, settings.RETRIEVAL_MIN_SCORE) if grounded else []

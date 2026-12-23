@@ -224,6 +224,19 @@ def test_short_and_rupee_questions_are_answered_without_letting_off_topic_ones_i
     assert is_grounded(search(question), settings.RETRIEVAL_MIN_SCORE) is answerable
 
 
+def test_yearly_cost_questions_work_for_every_city_we_cover():
+    cities = {u["city"] for u in load_kb().universities}
+    asks = ["How much does one year in {} cost?", "How expensive is {}?", "What is the total cost of studying in {}?"]
+
+    def answerable(question):
+        intent = classify_intent(question)[0]
+        query = engine.cost_query(question) if engine.is_study_cost(question, intent) else question
+        return is_grounded(search(query, k=4, intent=intent), settings.RETRIEVAL_MIN_SCORE)
+
+    assert [q for c in cities for a in asks if not answerable(q := a.format(c))] == []
+    assert [q for c in ("Berlin", "Germany", "Australia") for a in asks if answerable(q := a.format(c))] == []
+
+
 def test_best_lines_returns_readable_relevant_text():
     hit = search("Can I work part time while studying in the UK?")[0]
     text = best_lines(hit, "work part time hours", 300)

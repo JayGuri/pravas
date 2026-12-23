@@ -169,7 +169,7 @@ held-out set that was not used while tuning. CI runs both on every push.
 | MRR | 0.92 | 0.79 |
 | Answerable questions answered | 1.00 | 0.95 |
 | Off-topic questions refused | 1.00 | 0.80 |
-| Rules mode quotes the right passage | 0.94 | 0.70 |
+| Rules mode quotes the right passage | 0.94 | 0.75 |
 
 | Extraction (`python -m evals.extraction_eval`) | Dev (48 messages) | Held-out (20 messages) |
 |---|---:|---:|
@@ -366,7 +366,7 @@ as a backup.
 
 ```bash
 cd backend
-pytest                                   # 97 tests: units + API against a real MongoDB test database
+pytest                                   # 98 tests: units + API against a real MongoDB test database
 python -m evals.retrieval_eval           # recall@5, MRR, answer/refuse rates, rules-mode quote accuracy
 python -m evals.extraction_eval          # field precision and recall
 ruff check . && ruff format --check .

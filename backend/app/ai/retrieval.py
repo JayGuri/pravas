@@ -143,6 +143,12 @@ def stem(tok: str) -> str:
     return tok
 
 
+# Query words are stemmed before the lookup, so the keys must be too ("expensive" arrives as "expensiv").
+_SYNONYMS_BY_STEM: dict[str, list[str]] = {}
+for _word, _expansions in SYNONYMS.items():
+    _SYNONYMS_BY_STEM.setdefault(stem(_word), []).extend(_expansions)
+
+
 def tokenize(text: str) -> list[str]:
     return [stem(t) for t in _TOKEN.findall(text.lower()) if t not in STOPWORDS]
 
@@ -221,7 +227,9 @@ class Index:
 # count towards coverage ("my family can arrange maybe 18 lakhs, is that enough?").
 FILLER = {
     stem(w)
-    for w in "maybe arrange arranged enough compare comparing think planning family needed rupee rupees inr rs".split()
+    for w in (
+        "maybe arrange arranged enough compare comparing think planning family needed rupee rupees inr rs one total"
+    ).split()
 }
 
 
@@ -239,7 +247,7 @@ def parse_query(query: str, index: Index) -> Query:
     for t in tokenize(query.lower()) + [x for x in tokenize(q) if x not in tokenize(query.lower())]:
         is_number = t.replace(".", "").isdigit()
         terms[t] = max(terms.get(t, 0), 0.3 if is_number else 1.0)
-        syns = [stem(s) for s in SYNONYMS.get(t, [])]
+        syns = [stem(s) for s in _SYNONYMS_BY_STEM.get(t, [])]
         for st in syns:
             terms[st] = max(terms.get(st, 0), 0.5)
         if not is_number and t not in FILLER and not index.is_generic(t) and t in asked_tokens:
