@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import { Link } from "react-router-dom";
 
-const LEGAL_UPDATED = "21 December 2026";
+const LEGAL_UPDATED = "23 December 2026";
 
 /** Shared frame for the privacy policy and terms: readable measure, numbered sections. */
 export function LegalPage({ title, intro, children }: { title: string; intro: ReactNode; children: ReactNode }) {

@@ -202,6 +202,7 @@ async def test_robots_and_sitemap(client):
     sitemap = await client.get("/sitemap.xml")
     assert sitemap.headers["content-type"].startswith("application/xml")
     assert f"<loc>{settings.app_url}/universities/" in sitemap.text and "/privacy</loc>" in sitemap.text
+    assert "/login</loc>" not in sitemap.text  # noindex pages stay out
 
 
 async def test_demo_counsellor_cannot_cause_real_side_effects(db, client, monkeypatch):

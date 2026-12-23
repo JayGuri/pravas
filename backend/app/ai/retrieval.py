@@ -219,7 +219,10 @@ class Index:
 
 # Conversational words that still help ranking but say nothing about what is being asked, so they don't
 # count towards coverage ("my family can arrange maybe 18 lakhs, is that enough?").
-FILLER = {stem(w) for w in "maybe arrange arranged enough compare comparing think planning family".split()}
+FILLER = {
+    stem(w)
+    for w in "maybe arrange arranged enough compare comparing think planning family needed rupee rupees inr rs".split()
+}
 
 
 def parse_query(query: str, index: Index) -> Query:
@@ -307,9 +310,12 @@ def passages_for(hits: list[Hit], min_score: float) -> list[Hit]:
 
 def is_grounded(hits: list[Hit], min_score: float) -> bool:
     """Answerable when a strong passage covers most of what was asked. A passage near-tied with the first counts
-    too: intent and country boosts can rank a narrower passage just above the one that answers the question."""
-    if not hits or hits[0].score < min_score:
+    too: intent and country boosts can rank a narrower passage just above the one that answers the question.
+    Short questions ("Is UCL good?") can't score high, so a passage covering every word passes at 80% of the bar."""
+    if not hits:
         return False
+    if hits[0].score < min_score:
+        return hits[0].score >= 0.8 * min_score and hits[0].coverage == 1.0
     return any(h.score >= 0.85 * hits[0].score and h.coverage >= MIN_COVERAGE for h in hits[:3])
 
 

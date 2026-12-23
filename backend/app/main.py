@@ -185,7 +185,7 @@ async def api_not_found(path: str):
 
 
 # ── Crawlers ────────────────────────────────────────────────────────────
-PUBLIC_PATHS = ("/", "/universities", "/scholarships", "/costs", "/signup", "/login", "/privacy", "/terms")
+PUBLIC_PATHS = ("/", "/universities", "/scholarships", "/costs", "/privacy", "/terms")
 
 
 @app.get("/robots.txt", include_in_schema=False)

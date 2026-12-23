@@ -439,7 +439,7 @@ async def kb_search(q: str = Query(min_length=2, max_length=300), _: dict = Depe
         "intent": intent,
         "intent_confidence": confidence,
         "threshold": settings.RETRIEVAL_MIN_SCORE,
-        "answerable": bool(hits) and hits[0].score >= settings.RETRIEVAL_MIN_SCORE,
+        "answerable": retrieval.is_grounded(hits, settings.RETRIEVAL_MIN_SCORE),
         "results": [
             {
                 "id": h.chunk.id,

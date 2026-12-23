@@ -209,6 +209,21 @@ def test_retrieval_finds_specific_course_and_refuses_off_topic():
     assert not is_grounded(search(dog), settings.RETRIEVAL_MIN_SCORE)
 
 
+@pytest.mark.parametrize(
+    "question,answerable",
+    [
+        ("What does a year in London cost in rupees?", True),
+        ("Is UCL good?", True),
+        ("Do I need IELTS for Ireland?", True),
+        ("How many rupees is an iPhone in Dubai?", False),
+        ("What is the price of gold in INR?", False),
+        ("What's the weather in Dublin?", False),
+    ],
+)
+def test_short_and_rupee_questions_are_answered_without_letting_off_topic_ones_in(question, answerable):
+    assert is_grounded(search(question), settings.RETRIEVAL_MIN_SCORE) is answerable
+
+
 def test_best_lines_returns_readable_relevant_text():
     hit = search("Can I work part time while studying in the UK?")[0]
     text = best_lines(hit, "work part time hours", 300)

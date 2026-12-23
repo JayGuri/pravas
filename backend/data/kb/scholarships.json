@@ -359,7 +359,7 @@
       "application_window_months": [12, 1, 2, 3],
       "application_note": "Annual cycle — check jntataendowment.com for exact dates.",
       "competition_level": "high",
-      "official_url": "https://www.jntataendowment.com/",
+      "official_url": "https://jntataendowment.org/",
       "tips": "Loan must be repaid but at very low interest. Good safety net if other scholarships don't come through."
     },
 
@@ -390,7 +390,7 @@
       },
       "application_window_months": [10, 11, 12, 1, 2],
       "competition_level": "medium",
-      "official_url": "https://www.britishcouncil.in/study-uk/scholarships/charles-wallace",
+      "official_url": "https://www.charleswallaceindiatrust.com/",
       "tips": "Not for full degree programs — suited for specific training, residencies, or fellowships."
     },
 
@@ -452,7 +452,7 @@
       "application_window_months": [9, 10, 11, 12, 1, 2, 3, 4, 5],
       "application_note": "Automatically considered when you apply to a Masters at Edinburgh. No separate scholarship application needed.",
       "competition_level": "medium",
-      "official_url": "https://study.ed.ac.uk/postgraduate/fees-funding/scholarships",
+      "official_url": "https://registryservices.ed.ac.uk/student-funding/postgraduate/international",
       "tips": "One of the best automatic scholarships for Indian students. Apply to Edinburgh Masters early to be considered."
     },
 
@@ -485,7 +485,7 @@
       },
       "application_window_months": [2, 3, 4, 5],
       "competition_level": "very_high",
-      "official_url": "https://study.ed.ac.uk/postgraduate/fees-funding/scholarships",
+      "official_url": "https://registryservices.ed.ac.uk/student-funding/postgraduate/international",
       "tips": "Highly competitive but extremely valuable if eligible. Requires STEM Masters at Edinburgh specifically."
     },
 
@@ -552,7 +552,7 @@
       "application_window_months": [1, 2, 3],
       "application_note": "Deadline typically February each year. Separate application required.",
       "competition_level": "high",
-      "official_url": "https://www.nottingham.ac.uk/scholarships/",
+      "official_url": "https://www.nottingham.ac.uk/pgstudy/funding/developing-solutions-masters-scholarship",
       "tips": "Very competitive but one of the most generous university scholarships in the UK for developing country students."
     },
 
@@ -688,20 +688,20 @@
         "Health insurance"
       ],
       "amount_eur_approx": 30000,
-      "eligible_nationalities": "Specific developing countries — check official list (India may be eligible for some cohorts)",
+      "eligible_nationalities": "Nationals of selected partner countries only. The 2026 Asia strand covers Vietnam, Cambodia and Laos",
       "india_specific": {
-        "india_eligible": "Check official list — India's eligibility may vary by year",
-        "note": "This programme targets specific developing countries. Confirm India's eligibility for current year."
+        "india_eligible": false,
+        "note": "Not open to Indian nationals: the Asia strand covers Vietnam, Cambodia and Laos (official 2026 guidance note)."
       },
       "eligibility": {
-        "citizenship": "Citizen of an eligible developing country",
+        "citizenship": "Not open to Indian nationals. The 2026 Asia strand covers Vietnam, Cambodia and Laos",
         "experience": "Typically requires relevant work experience",
         "level": "Masters only"
       },
       "application_window_months": [1, 2, 3, 4],
       "competition_level": "high",
-      "official_url": "https://www.irishaidfellows.gov.ie/",
-      "tips": "Check eligibility list each year — countries rotate. Strong development sector background helps."
+      "official_url": "https://www.ireland.ie/en/ireland-fellows-programme/",
+      "tips": "Indian students should look at the Government of Ireland International Education Scholarship (GOI-IES) instead."
     },
 
     {
@@ -730,7 +730,7 @@
       },
       "application_window_months": [1, 2, 3, 4],
       "competition_level": "medium",
-      "official_url": "https://www.tcd.ie/study/scholarships/",
+      "official_url": "https://www.tcd.ie/study/international/scholarships/postgraduate/",
       "tips": "Can be combined with GOI-IES in some cases. Apply to TCD early."
     },
 
@@ -860,7 +860,7 @@
   "quick_reference": {
     "fully_funded_uk": ["chevening", "commonwealth_masters_scholarship", "gates_cambridge_scholarship", "clarendon_fund_oxford", "weidenfeld_hoffmann_oxford", "inlaks_scholarship", "edinburgh_women_stem_south_asia"],
     "partially_funded_uk": ["great_scholarships_uk", "scotland_saltire_scholarship", "ucl_global_masters_scholarship", "edinburgh_india_scholarship", "manchester_global_futures_south_asia", "nottingham_developing_solutions", "bristol_think_big", "queens_belfast_vice_chancellors"],
-    "fully_funded_ireland": ["goi_ies_ireland", "ireland_fellows_programme"],
+    "fully_funded_ireland": ["goi_ies_ireland"],
     "partially_funded_ireland": ["tcd_global_excellence", "ucd_global_excellence", "ucc_international_scholarship"],
     "dubai_scholarships": ["heriot_watt_dubai_merit", "birmingham_dubai_merit"],
     "no_work_experience_required": ["great_scholarships_uk", "scotland_saltire_scholarship", "ucl_global_masters_scholarship", "edinburgh_india_scholarship", "goi_ies_ireland", "tcd_global_excellence", "ucd_global_excellence", "ucc_international_scholarship"],

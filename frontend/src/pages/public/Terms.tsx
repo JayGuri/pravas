@@ -5,7 +5,7 @@ export default function Terms() {
   return (
     <LegalPage
       title="Terms of use"
-      intro={<p>These terms cover your use of Pravas: the website, the student app, phone calls with Priya, and the counsellor console. By creating an account or using the service, you agree to them.</p>}
+      intro={<p>These terms cover your use of Pravas: the website, the student app, the counsellor console and, where the phone line is switched on, calls with Priya. By creating an account or using the service, you agree to them.</p>}
     >
       <Section title="What Pravas is, and isn't">
         <p>Pravas gives general guidance about studying in the UK, Ireland and Dubai: universities, costs, scholarships, English tests and visas. Priya is an AI and can be wrong or out of date. Nothing here is legal, immigration or financial advice, and we can't promise an offer, scholarship or visa.</p>

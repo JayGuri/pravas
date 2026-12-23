@@ -10,9 +10,9 @@ export default function Privacy() {
       <Section title="What we collect">
         <ul className="list-disc space-y-1.5 pl-5">
           <li><strong>Your account:</strong> name, email, and either a securely hashed password or your Google account ID if you sign in with Google.</li>
-          <li><strong>Your phone number,</strong> if you give one. It is only trusted (and linked to calls) after you verify it with a one-time code.</li>
+          <li><strong>Your phone number,</strong> if you give one. Where the phone line is switched on, it is only linked to your calls after you verify it with a one-time code.</li>
           <li><strong>Your study profile:</strong> things like your education, marks, English test, target countries, course, intake and budget. Priya fills these in from what you say, and you can edit them.</li>
-          <li><strong>Conversations:</strong> transcripts of your web chats and phone calls with Priya, with the summaries, lead score and notes counsellors use to help you.</li>
+          <li><strong>Conversations:</strong> transcripts of your web chats with Priya (and phone calls, where the phone line is switched on), with the summaries, lead score and notes counsellors use to help you.</li>
           <li><strong>Sessions</strong> you book with a counsellor, and WhatsApp messages a counsellor sends you.</li>
           <li><strong>Technical data:</strong> server logs with request times and errors. Your IP address is used briefly in memory to limit abuse (for example, repeated sign-in attempts) and is not stored with your profile.</li>
         </ul>
@@ -27,8 +27,8 @@ export default function Privacy() {
         <ul className="list-disc space-y-1.5 pl-5">
           <li><strong>Our database host,</strong> where everything above is stored.</li>
           <li><strong>AI model providers</strong> (such as Anthropic, Groq or Google, depending on configuration) receive the text of a conversation turn and the relevant knowledge passages so Priya can reply.</li>
-          <li><strong>Twilio</strong> handles phone calls (including converting your speech to text), verification codes and WhatsApp messages.</li>
-          <li><strong>Sarvam AI</strong> may turn Priya's replies (not your words) into speech on calls.</li>
+          <li><strong>Twilio</strong>, only where the phone line is switched on, handles phone calls (including converting your speech to text), verification codes and WhatsApp messages.</li>
+          <li><strong>Sarvam AI</strong>, also only with the phone line, may turn Priya's replies (not your words) into speech on calls.</li>
           <li><strong>Google</strong>, if you choose to sign in with Google, and our email provider for password-reset emails.</li>
         </ul>
       </Section>
