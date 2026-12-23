@@ -112,7 +112,7 @@ export const api = {
     end: (id: string) => post<Conversation>(`/chat/conversations/${id}/end`),
   },
   appointments: {
-    slots: (date: string) => get<{ date: string; timezone: string; slots: Slot[] }>("/appointments/slots", { date }),
+    slots: (date: string) => get<{ date: string; timezone: string; counsellors: number; slots: Slot[] }>("/appointments/slots", { date }),
     book: (b: { starts_at: string; mode: "video" | "phone"; topic: string }) => post<Appointment>("/appointments", b),
     list: () => get<{ items: Appointment[] }>("/appointments").then((r) => r.items),
     cancel: (id: string) => post<Appointment>(`/appointments/${id}/cancel`),

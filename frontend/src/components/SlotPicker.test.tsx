@@ -39,4 +39,10 @@ describe("SlotPicker", () => {
     rerender(<SlotPicker slots={slots.map((s) => ({ ...s, available: false }))} value={null} onChange={() => {}} />);
     expect(screen.getByText(/every slot on this day is booked/i)).toBeInTheDocument();
   });
+
+  it("says so when no counsellor takes sessions, instead of calling every slot booked", () => {
+    render(<SlotPicker slots={[{ starts_at: "2026-12-24T04:30:00Z", available: false }]} staffed={false} value={null} onChange={() => {}} />);
+    expect(screen.getByText(/No counsellor is taking sessions/)).toBeInTheDocument();
+    expect(screen.queryByRole("radio")).toBeNull();
+  });
 });

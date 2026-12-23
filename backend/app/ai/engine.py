@@ -333,6 +333,8 @@ Rules:
   and never say you'll look something up or get back to them.
 - Rupee amounts: only repeat ones written in this prompt. Never convert pounds, euros or dirhams to rupees
   yourself; give the foreign amount as it is.
+- A year's cost is tuition plus living costs. If the passages have no tuition for that place, say tuition is extra
+  and give the matching first-year total below. Never call a sum without tuition a total or a full cost.
 - Length: {style}
 - Ask at most one question per reply. {ask}
 - {_language_rule(conv.get("language", "en-IN"))}

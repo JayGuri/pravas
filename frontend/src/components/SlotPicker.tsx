@@ -3,13 +3,14 @@ import { time } from "@/lib/format";
 import { cn } from "@/lib/cn";
 
 /** Radio grid of time slots. Taken slots stay visible but disabled so the day's shape is clear. */
-export function SlotPicker({ slots, value, onChange, timezone }: { slots: Slot[]; value: string | null; onChange: (startsAt: string) => void; timezone?: string }) {
+export function SlotPicker({ slots, value, onChange, timezone, staffed = true }: { slots: Slot[]; staffed?: boolean; value: string | null; onChange: (startsAt: string) => void; timezone?: string }) {
+  if (!staffed) return <p className="text-sm text-muted">No counsellor is taking sessions right now, so there are no times to book. Priya can still answer your questions.</p>;
   if (slots.length === 0) return <p className="text-sm text-muted">No sessions run on this day. Pick a weekday.</p>;
   const open = slots.filter((s) => s.available).length;
   return (
     <fieldset>
       <legend className="mb-2 text-[13px] text-muted">
-        {open === 0 ? "Every slot on this day is booked. Try another date." : `${open} of ${slots.length} times free`}
+        {open === 0 ? "Every slot on this day is booked. Try another date" : `${open} of ${slots.length} times free`}
         {timezone && <span>. Times are {timezone.replace("_", " ")}.</span>}
       </legend>
       <div className="grid grid-cols-3 gap-2 sm:grid-cols-4 lg:grid-cols-6">

@@ -352,7 +352,9 @@ The live site runs on free plans: Vercel for the web app, Render for the API and
      have verified a sending domain. Until then, "Forgot password" is hidden in production.
    - *Phone, SMS and WhatsApp:* Twilio credentials. Point the number's voice webhook at
      `POST {PUBLIC_URL}/webhooks/twilio/voice`.
-5. **Public demo.** Sign in as the admin and use the switch at the top of the console to add
+5. **Counsellors.** Sign in as the admin and add at least one counsellor under Team. Students can
+   book sessions only once there is someone to take them.
+6. **Public demo.** Sign in as the admin and use the switch at the top of the console to add
    one-click demo accounts and sample students. Turn it off before real students sign up: the
    shared accounts are read-only where it matters, but they can see every lead.
 
@@ -370,7 +372,7 @@ python -m evals.extraction_eval          # field precision and recall
 ruff check . && ruff format --check .
 
 cd ../frontend
-npm run typecheck && npm run lint && npm test && npm run build    # 37 Vitest tests
+npm run typecheck && npm run lint && npm test && npm run build    # 38 Vitest tests
 npm run e2e                              # 4 Playwright journeys against a running, seeded API
 ```
 

@@ -58,7 +58,7 @@ function BookForm() {
           </div>
         </div>
         <div aria-live="polite">
-          {slots.isPending ? <Spinner label="Loading times" /> : slots.error ? <ErrorState error={slots.error} onRetry={() => slots.refetch()} /> : <SlotPicker slots={slots.data.slots} timezone={slots.data.timezone} value={slot} onChange={setSlot} />}
+          {slots.isPending ? <Spinner label="Loading times" /> : slots.error ? <ErrorState error={slots.error} onRetry={() => slots.refetch()} /> : <SlotPicker slots={slots.data.slots} staffed={slots.data.counsellors > 0} timezone={slots.data.timezone} value={slot} onChange={setSlot} />}
         </div>
         <Field label="What would you like to discuss?" error={topicError}>
           {(a) => <Textarea {...a} rows={3} maxLength={300} value={topic} onChange={(e) => setTopic(e.target.value)} placeholder="Shortlisting MSc programmes in Ireland and an education loan" />}
